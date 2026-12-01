@@ -1,0 +1,22 @@
+SKINLAB PRO — paquete completo para GitHub Pages
+
+CONTENIDO
+- index.html: aplicación web principal.
+- hero-skin.jpg y quick-1.jpg a quick-4.jpg: imágenes del diseño.
+- icon-192.png e icon-512.png: iconos de la aplicación.
+- manifest.webmanifest y sw.js: instalación PWA y caché con versión renovada.
+
+INSTALACIÓN LIMPIA
+1. Descarga y descomprime este ZIP.
+2. En GitHub, abre el repositorio depielchile/skinlab-pro.
+3. Antes de borrar nada, descarga una copia del repositorio actual si necesitas conservarlo.
+4. Elimina o reemplaza los archivos antiguos del repositorio y sube TODOS los archivos de esta carpeta a la raíz (no subas la carpeta contenedora).
+5. Asegúrate de que el archivo principal se llame exactamente index.html.
+6. Haz Commit changes.
+7. Espera a que GitHub Pages publique y abre la página. Si Chrome conserva una copia anterior, cierra la app instalada y vuelve a cargar el sitio.
+
+IMPORTANTE SOBRE LOS DATOS
+La aplicación guarda los datos en el almacenamiento local del navegador (localStorage). Borrar los datos del sitio, limpiar almacenamiento o cambiar de origen puede perder fichas de prueba. Este ZIP no contiene los datos guardados en tu teléfono.
+
+LIMITACIONES
+Esta versión es un prototipo local, no un SaaS listo para clientes. No tiene cuentas de usuario, base de datos remota ni copias de seguridad. No ingreses datos personales sensibles ni fotografías reales de clientas. La función de WhatsApp intenta abrir el enlace de envío en el mismo contexto del navegador; el resultado depende de que el dispositivo tenga WhatsApp configurado.
