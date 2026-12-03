@@ -338,11 +338,12 @@ const SUPABASE_URL='https://acgdpiwqkhasovlyxiey.supabase.co';
 const SUPABASE_KEY='sb_publishable_DyPVpWIijBm_sgvXX5Z2Kw_t-VOVkm5';
 const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 window.cloudReady=false;
-let cloudSaving=false;
+let cloudSaving=false,cloudPending=false,cloudChannel=null;
 function showCloudGate(message=''){const g=document.getElementById('cloudGate');g.style.display='flex';document.getElementById('cloudError').textContent=message}
 function hideCloudGate(){document.getElementById('cloudGate').style.display='none'}
 async function cloudSave(){
- if(!window.cloudReady||cloudSaving)return;
+ if(!window.cloudReady)return;
+ if(cloudSaving){cloudPending=true;return}
  cloudSaving=true;
  try{
   const {data:{user}}=await cloudClient.auth.getUser();
@@ -350,7 +351,7 @@ async function cloudSave(){
   const {error}=await cloudClient.from('app_records').upsert({owner_id:user.id,record_type:'settings',record_id:'app-state',payload:db,updated_at:new Date().toISOString()},{onConflict:'owner_id,record_type,record_id'});
   if(error)throw error;
  }catch(e){console.error('Cloud save:',e);toast('No se pudo sincronizar. Revisa tu conexión.')}
- finally{cloudSaving=false}
+ finally{cloudSaving=false;if(cloudPending){cloudPending=false;cloudSave()}}
 }
 async function startCloudSession(){
  try{
@@ -376,6 +377,13 @@ async function loadCloudState(){
   if(upError){showCloudGate('No se pudo crear el respaldo inicial: '+upError.message);return}
  }
  window.cloudReady=true;hideCloudGate();render();
+ if(cloudChannel)cloudClient.removeChannel(cloudChannel);
+ cloudChannel=cloudClient.channel('skinlab-app-records').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_records',filter:'owner_id=eq.'+user.id},async payload=>{
+  if(payload.new&&payload.new.record_type==='settings'&&payload.new.record_id==='app-state'){
+   const {data:latest,error:readError}=await cloudClient.from('app_records').select('payload,updated_at').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
+   if(!readError&&latest&&latest.payload){db=latest.payload;localStorage.setItem(KEY,JSON.stringify(db));render();toast('Información actualizada desde la nube')}
+  }
+ }).subscribe();
 }
 document.getElementById('cloudLogin').addEventListener('submit',async e=>{
  e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Ingresando…';
