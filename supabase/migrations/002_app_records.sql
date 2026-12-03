@@ -33,8 +33,6 @@ create index if not exists app_records_updated_at_idx
 
 alter table public.app_records enable row level security;
 
-drop policy if exists "Private owner access" on public.app_records;
-
 create policy "Private owner access"
   on public.app_records
   for all
