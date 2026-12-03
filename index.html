@@ -172,8 +172,9 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacin
 <main class="main" id="main"></main>
 </div>
 <nav class="mobilebar" id="mobilebar"></nav>
-<div id="modalroot"></div><div id="toastroot"></div>
+<div id="modalroot"></div><div id="toastroot"></div><div id="cloudGate" style="display:none;position:fixed;inset:0;z-index:99999;background:#f5f0e8;align-items:center;justify-content:center;padding:22px"><div style="width:min(100%,420px);background:#fffdf9;border:1px solid #e9dfd3;border-radius:22px;padding:26px;box-shadow:0 12px 40px #51432b18"><div style="font:26px Georgia,serif;margin-bottom:6px">SKINLAB PRO</div><p style="color:#81766a;margin:0 0 20px">Acceso privado DEPIELCHILE · Sincronización en la nube</p><form id="cloudLogin"><label style="display:block;margin:12px 0 5px">Correo</label><input id="cloudEmail" type="email" autocomplete="username" required value="depielcl@gmail.com" style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><label style="display:block;margin:12px 0 5px">Contraseña</label><input id="cloudPassword" type="password" autocomplete="current-password" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><button type="submit" style="width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#747b5c;color:white;font-weight:700">Ingresar a SKINLAB PRO</button><p id="cloudError" style="color:#a85f55;font-size:13px;margin:12px 0 0"></p></form></div></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KEY='skinlabpro_v1';
 const starterIngredients=[
@@ -227,7 +228,7 @@ let db=load();
 db.payments=db.payments||[];db.settings=db.settings||{};db.settings.vatRate=db.settings.vatRate??19;db.clients=(db.clients||[]).map(c=>({...c,photos:c.photos||[]}));db.treatments=(db.treatments||[]).map(t=>({...t,sessions:t.sessions||[{id:t.id+'_s1',date:t.date||'',notes:t.notes||'',products:t.products||'',equipment:t.equipment||'',aftercare:t.aftercare||'',photos:t.photos||[]}],total:t.total??0,vatMode:t.vatMode||'included',plannedSessions:t.plannedSessions||1}));
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
 function fresh(){return {clients:[],assessments:[],treatments:[],protocols:[],routines:[],ingredients:starterIngredients.map((x,i)=>({id:'i'+i,name:x[0],category:x[1],function:x[2],precautions:x[3],custom:false})),appointments:[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));if(window.cloudReady)cloudSave();}
 let page='dashboard';
 const navItems=[['dashboard','⌂','Inicio'],['clients','♙','Clientes'],['assessments','▤','Evaluación cutánea'],['treatments','✧','Tratamientos'],['protocols','☷','Protocolos'],['ingredients','⚗','Principios activos'],['routines','♡','Rutinas'],['appointments','▦','Agenda'],['reports','▧','Informes'],['settings','⚙','Configuración']];
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -332,7 +333,63 @@ views.protocols=protocolsRenderV23;
 drawClients=function(){let q=(document.getElementById('clientsearch')?.value||'').toLowerCase(),arr=db.clients.filter(c=>(c.name+' '+c.phone+' '+c.email).toLowerCase().includes(q)),el=document.getElementById('clienttable');if(!el)return;el.innerHTML=arr.length?`<table><thead><tr><th>Clienta</th><th>Edad</th><th>Contacto</th><th>Acciones</th></tr></thead><tbody>${arr.slice().reverse().map(c=>`<tr><td><div style="display:flex;align-items:center;gap:9px">${c.photo?`<img src="${c.photo}" style="width:38px;height:38px;object-fit:cover;border-radius:50%">`:'<span class="photo-thumb" style="width:38px;height:38px"></span>'}<span><b>${esc(c.name)}</b><small>${esc(c.city||'')}</small></span></div></td><td>${ageFromBirth(c.birth)}</td><td>${esc(c.phone||'—')}<small>${esc(c.email||'')}</small></td><td><div class="actions"><button class="btn secondary small" onclick="clientDetail('${c.id}')">Ver ficha</button><button class="btn secondary small" onclick="openClient('${c.id}')">Editar</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty"><b>No se encontraron clientas</b>Prueba otra búsqueda o registra una nueva.</div>'};
 function deleteProtocolV23(pid){if(!confirm('¿Eliminar este protocolo? Esta acción no se puede deshacer.'))return;db.protocols=db.protocols.filter(p=>p.id!==pid);save();render();toast('Protocolo eliminado')}
 
+
+const SUPABASE_URL='https://acgdpiwqkhasovlyxiey.supabase.co';
+const SUPABASE_KEY='sb_publishable_DyPVpWIijBm_sgvXX5Z2Kw_t-VOVkm5';
+const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+window.cloudReady=false;
+let cloudSaving=false;
+function showCloudGate(message=''){const g=document.getElementById('cloudGate');g.style.display='flex';document.getElementById('cloudError').textContent=message}
+function hideCloudGate(){document.getElementById('cloudGate').style.display='none'}
+async function cloudSave(){
+ if(!window.cloudReady||cloudSaving)return;
+ cloudSaving=true;
+ try{
+  const {data:{user}}=await cloudClient.auth.getUser();
+  if(!user)throw new Error('La sesión expiró. Ingresa nuevamente.');
+  const {error}=await cloudClient.from('app_records').upsert({owner_id:user.id,record_type:'settings',record_id:'app-state',payload:db,updated_at:new Date().toISOString()},{onConflict:'owner_id,record_type,record_id'});
+  if(error)throw error;
+ }catch(e){console.error('Cloud save:',e);toast('No se pudo sincronizar. Revisa tu conexión.')}
+ finally{cloudSaving=false}
+}
+async function startCloudSession(){
+ try{
+  const {data:{session},error}=await cloudClient.auth.getSession();
+  if(error)throw error;
+  if(!session){showCloudGate();return}
+  await loadCloudState();
+ }catch(e){showCloudGate('No se pudo iniciar la sesión: '+(e.message||'Error'))}
+}
+async function loadCloudState(){
+ const {data:{user}}=await cloudClient.auth.getUser();
+ if(!user){showCloudGate();return}
+ const {data,error}=await cloudClient.from('app_records').select('payload').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
+ if(error){showCloudGate('Error al consultar la nube: '+error.message);return}
+ if(data&&data.payload){
+  db=data.payload;
+  db.payments=db.payments||[];db.settings=db.settings||{};db.settings.vatRate=db.settings.vatRate??19;
+  db.clients=(db.clients||[]).map(c=>({...c,photos:c.photos||[]}));
+  db.treatments=(db.treatments||[]).map(t=>({...t,sessions:t.sessions||[{id:t.id+'_s1',date:t.date||'',notes:t.notes||'',products:t.products||'',equipment:t.equipment||'',aftercare:t.aftercare||'',photos:t.photos||[]}],total:t.total??0,vatMode:t.vatMode||'included',plannedSessions:t.plannedSessions||1}));
+  localStorage.setItem(KEY,JSON.stringify(db));
+ }else{
+  const {error:upError}=await cloudClient.from('app_records').upsert({owner_id:user.id,record_type:'settings',record_id:'app-state',payload:db},{onConflict:'owner_id,record_type,record_id'});
+  if(upError){showCloudGate('No se pudo crear el respaldo inicial: '+upError.message);return}
+ }
+ window.cloudReady=true;hideCloudGate();render();
+}
+document.getElementById('cloudLogin').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Ingresando…';
+ try{
+  const {error}=await cloudClient.auth.signInWithPassword({email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+  if(error)throw error;
+  await loadCloudState();
+ }catch(err){document.getElementById('cloudError').textContent=err.message||'No se pudo iniciar sesión'}
+ finally{btn.disabled=false;btn.textContent='Ingresar a SKINLAB PRO'}
+});
+cloudClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){window.cloudReady=false;showCloudGate()}});
+
 render();
+startCloudSession();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
