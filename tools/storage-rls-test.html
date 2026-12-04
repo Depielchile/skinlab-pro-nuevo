@@ -34,54 +34,71 @@ pre{white-space:pre-wrap;word-break:break-word;background:#f5f1eb;padding:14px;b
 <h2>Resultados</h2><pre id="out">Aún no se ha ejecutado la prueba.</pre>
 <small>La prueba crea dos archivos de texto ficticios en el bucket. No borra archivos preexistentes. Al terminar, intenta eliminarlos desde sus respectivos propietarios. Si la eliminación falla, las rutas se mostrarán aquí para borrarlas manualmente desde Storage.</small>
 </main>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+<script>
 const $=id=>document.getElementById(id), out=$('out');
-function log(s){out.textContent += s+'\n';}
-function assert(name,ok,detail=''){log((ok?'✓ ':'✗ ')+name+(detail?' — '+detail:''));return ok;}
+function log(s){out.textContent += s+'\\n';}
+function result(name,ok,detail=''){log((ok?'✓ ':'✗ ')+name+(detail?' — '+detail:''));return ok;}
+function encPath(path){return path.split('/').map(encodeURIComponent).join('/');}
+async function auth(url,key,email,password){
+ const res=await fetch(url.replace(/\\/$/,'')+'/auth/v1/token?grant_type=password',{
+  method:'POST',headers:{'apikey':key,'Content-Type':'application/json'},
+  body:JSON.stringify({email,password})
+ });
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error('Inicio de sesión '+email+': '+(data.msg||data.message||data.error_description||res.status));
+ return data;
+}
+async function storage(url,key,token,method,path,body){
+ const headers={'apikey':key,'Authorization':'Bearer '+token};
+ let endpoint=url.replace(/\\/$/,'')+'/storage/v1/object/client-photos';
+ if(method==='PUT'){headers['Content-Type']='image/png';endpoint+='/'+encPath(path);}
+ if(method==='GET')endpoint+='/'+encPath(path);
+ if(method==='DELETE'){headers['Content-Type']='application/json';}
+ const res=await fetch(endpoint,{method,headers,body:method==='PUT'?body:method==='DELETE'?JSON.stringify({prefixes:[path]}):undefined});
+ if(method==='GET' && res.ok)return {ok:true};
+ const data=method==='GET'?{}:await res.json().catch(()=>({}));
+ return {ok:res.ok,status:res.status,data};
+}
 $('clear').onclick=()=>{['url','key','emailA','passA','emailB','passB'].forEach(id=>$(id).value='');out.textContent='Campos limpiados.'};
 $('run').onclick=async()=>{
  const url=$('url').value.trim(),key=$('key').value.trim(),emailA=$('emailA').value.trim(),passA=$('passA').value,emailB=$('emailB').value.trim(),passB=$('passB').value;
  if(!url||!key||!emailA||!passA||!emailB||!passB){out.textContent='Completa todos los campos.';return}
  if(emailA===emailB){out.textContent='A y B deben ser cuentas distintas.';return}
- $('run').disabled=true;out.textContent='Iniciando…\n';
- let a,b,pathA,pathB;
+ $('run').disabled=true;out.textContent='Iniciando prueba…\\n';
+ let tokenA,tokenB,pathA,pathB,upA=false,upB=false;
+ const png=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII='),c=>c.charCodeAt(0));
+ const imageFile=new Blob([png],{type:'image/png'});
  try{
-  const make=()=>createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-  a=make();b=make();
-  let r=await a.auth.signInWithPassword({email:emailA,password:passA});
-  if(r.error)throw new Error('Inicio de sesión A: '+r.error.message);
-  const uidA=r.data.user.id;
-  assert('A inició sesión',!!uidA,'UID '+uidA);
-  r=await b.auth.signInWithPassword({email:emailB,password:passB});
-  if(r.error)throw new Error('Inicio de sesión B: '+r.error.message);
-  const uidB=r.data.user.id;
-  assert('B inició sesión',!!uidB,'UID '+uidB);
-  if(uidA===uidB)throw new Error('Las dos sesiones corresponden al mismo usuario.');
-  const nonce=crypto.randomUUID();\n  const pngBytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII='),ch=>ch.charCodeAt(0));\n  const fakeImage=new Blob([pngBytes],{type:'image/png'});
-  pathA=uidA+'/rls-storage-test-'+nonce+'-A.txt';
-  pathB=uidB+'/rls-storage-test-'+nonce+'-B.txt';
-  r=await a.storage.from('client-photos').upload(pathA,fakeImage,{contentType:'image/png',upsert:false});
-  const upA=!r.error;assert('A puede subir en su carpeta',upA,r.error?.message||pathA);
-  if(!upA)throw new Error('No se pudo completar la subida de A.');
-  r=await a.storage.from('client-photos').download(pathA);
-  assert('A puede descargar su propio archivo',!r.error,r.error?.message||'descarga permitida');
-  r=await b.storage.from('client-photos').download(pathA);
-  assert('B NO puede descargar el archivo de A',!!r.error,r.error?.message||'ERROR: B logró descargarlo');
-  r=await b.storage.from('client-photos').upload(pathB,fakeImage,{contentType:'image/png',upsert:false});
-  const upB=!r.error;assert('B puede subir en su carpeta',upB,r.error?.message||pathB);
+  const a=await auth(url,key,emailA,passA);tokenA=a.access_token;
+  result('A inició sesión',!!tokenA);
+  const b=await auth(url,key,emailB,passB);tokenB=b.access_token;
+  result('B inició sesión',!!tokenB);
+  if(a.user.id===b.user.id)throw new Error('Las dos sesiones corresponden al mismo usuario.');
+  const nonce=crypto.randomUUID();
+  pathA=a.user.id+'/rls-storage-test-'+nonce+'-A.png';
+  pathB=b.user.id+'/rls-storage-test-'+nonce+'-B.png';
+  let q=await storage(url,key,tokenA,'PUT',pathA,imageFile);upA=q.ok;
+  result('A puede subir en su carpeta',upA,upA?'':JSON.stringify(q.data));
+  if(!upA)throw new Error('La subida de A falló; revisa el permiso INSERT de Storage.');
+  q=await storage(url,key,tokenA,'GET',pathA);
+  result('A puede descargar su propio archivo',q.ok,q.ok?'':'HTTP '+q.status);
+  q=await storage(url,key,tokenB,'GET',pathA);
+  result('B NO puede descargar el archivo de A',!q.ok,q.ok?'ACCESO CRUZADO INDEBIDO':'acceso bloqueado (HTTP '+q.status+')');
+  q=await storage(url,key,tokenB,'PUT',pathB,imageFile);upB=q.ok;
+  result('B puede subir en su carpeta',upB,upB?'':JSON.stringify(q.data));
   if(upB){
-   r=await b.storage.from('client-photos').download(pathB);
-   assert('B puede descargar su propio archivo',!r.error,r.error?.message||'descarga permitida');
-   r=await a.storage.from('client-photos').download(pathB);
-   assert('A NO puede descargar el archivo de B',!!r.error,r.error?.message||'ERROR: A logró descargarlo');
+   q=await storage(url,key,tokenB,'GET',pathB);
+   result('B puede descargar su propio archivo',q.ok,q.ok?'':'HTTP '+q.status);
+   q=await storage(url,key,tokenA,'GET',pathB);
+   result('A NO puede descargar el archivo de B',!q.ok,q.ok?'ACCESO CRUZADO INDEBIDO':'acceso bloqueado (HTTP '+q.status+')');
   }
-  const delA=await a.storage.from('client-photos').remove([pathA]);
-  assert('A elimina su archivo de prueba',!delA.error,delA.error?.message||'eliminado');
-  if(upB){const delB=await b.storage.from('client-photos').remove([pathB]);assert('B elimina su archivo de prueba',!delB.error,delB.error?.message||'eliminado')}
-  log('\nPrueba terminada. Revisa que las dos pruebas cruzadas indiquen ✓ y que la descarga propia de A y B funcione.');
-  if(delA.error||(!upB?false:false))log('Si algún archivo no se eliminó, revisa Storage > client-photos > carpeta del UID indicado: '+(delA.error?pathA:'')+(pathB?' '+pathB:''));
- }catch(e){log('\nERROR: '+e.message);log('No compartas contraseñas ni claves secretas. Si quedaron archivos de prueba, revisa sus rutas en Storage.')}
- finally{if(a)await a.auth.signOut();if(b)await b.auth.signOut();$('run').disabled=false}
+ }catch(e){log('ERROR: '+e.message);}
+ finally{
+  if(upA){const d=await storage(url,key,tokenA,'DELETE',pathA);result('Limpieza archivo A',d.ok,d.ok?'eliminado':'No se pudo eliminar: '+JSON.stringify(d.data));}
+  if(upB){const d=await storage(url,key,tokenB,'DELETE',pathB);result('Limpieza archivo B',d.ok,d.ok?'eliminado':'No se pudo eliminar: '+JSON.stringify(d.data));}
+  tokenA=null;tokenB=null;
+  log('\\nNo compartas contraseñas ni claves secretas. Si falla la limpieza, revisa Storage > client-photos y elimina solo los archivos rls-storage-test indicados.');
+  $('run').disabled=false;
+ }
 };
 </script></body></html>
