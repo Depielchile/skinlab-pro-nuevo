@@ -354,6 +354,19 @@ CREATE TABLE IF NOT EXISTS public.appointments (
 -- H. Pagos, ajustes y operaciones comerciales
 -- ---------------------------------------------------------------------------
 
+-- Necesaria para FK compuesta desde ajustes. No altera la PK actual.
+DO $
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'payments_id_owner_id_key'
+      AND conrelid = 'public.payments'::regclass
+  ) THEN
+    ALTER TABLE public.payments
+      ADD CONSTRAINT payments_id_owner_id_key UNIQUE (id, owner_id);
+  END IF;
+END $;
+
 CREATE TABLE IF NOT EXISTS public.payment_adjustments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -367,19 +380,6 @@ CREATE TABLE IF NOT EXISTS public.payment_adjustments (
     FOREIGN KEY (payment_id, owner_id)
     REFERENCES public.payments(id, owner_id) ON DELETE RESTRICT
 );
-
--- Necesaria para FK compuesta desde ajustes. No altera la PK actual.
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint
-    WHERE conname = 'payments_id_owner_id_key'
-      AND conrelid = 'public.payments'::regclass
-  ) THEN
-    ALTER TABLE public.payments
-      ADD CONSTRAINT payments_id_owner_id_key UNIQUE (id, owner_id);
-  END IF;
-END $$;
 
 CREATE TABLE IF NOT EXISTS public.finance_operations (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -499,7 +499,7 @@ DECLARE
     'assessments','assessment_health_conditions','ingredients','products',
     'session_products','session_photos','protocols','protocol_steps',
     'routine_plans','routine_steps','appointments','payment_adjustments',
-    'finance_operations','app_settings','audit_log'
+    'finance_operations','app_settings'
   ];
 BEGIN
   FOREACH t IN ARRAY tables LOOP
@@ -516,6 +516,23 @@ BEGIN
     END IF;
   END LOOP;
 END $$;
+
+-- La bitácora no admite escritura directa desde el cliente.
+-- Las inserciones deben implementarse mediante funciones/triggers controlados.
+DO $
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'audit_log'
+      AND policyname = 'audit_log_owner_read'
+  ) THEN
+    CREATE POLICY audit_log_owner_read
+      ON public.audit_log
+      FOR SELECT TO authenticated
+      USING (owner_id = (SELECT auth.uid()));
+  END IF;
+END $;
 
 COMMIT;
 
