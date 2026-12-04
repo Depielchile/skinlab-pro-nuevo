@@ -450,7 +450,7 @@ document.getElementById('forgotCloudPassword').addEventListener('click', async()
 
   try{
     const {error}=await cloudClient.auth.resetPasswordForEmail(email,{
-      redirectTo:window.location.origin+window.location.pathname
+      redirectTo:'https://depielchile.github.io/skinlab-pro-nuevo/'
     });
 
     if(error)throw error;
