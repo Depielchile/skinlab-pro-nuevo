@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKINLAB PRO · Prueba privada de fotografías</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#292522;background:#f7f4ef}
+body{margin:0;padding:22px;max-width:760px;margin-inline:auto}
+main{background:#fff;border:1px solid #e8dfd4;border-radius:18px;padding:22px;box-shadow:0 8px 30px #4c392010}
+h1{font-size:1.35rem;margin:0 0 6px}p{line-height:1.5;color:#625b55}
+label{display:block;font-size:.9rem;font-weight:650;margin:14px 0 6px}
+input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #d9d0c6;border-radius:9px;font:inherit;background:#fff}
+button{padding:12px 16px;border:0;border-radius:9px;background:#6f5b49;color:white;font-weight:650;font:inherit;margin-top:14px}
+button:disabled{opacity:.5}
+small{color:#70685f}
+pre{white-space:pre-wrap;word-break:break-word;background:#f5f1eb;padding:14px;border-radius:10px;min-height:70px}
+.warning{border-left:4px solid #b58a43;padding-left:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>SKINLAB PRO · Prueba de fotografías privadas</h1>
+<p>Herramienta temporal para verificar el bucket privado <b>client-photos</b> del proyecto de desarrollo. Usa únicamente archivos ficticios.</p>
+<p class="warning"><b>Seguridad:</b> usa el Project URL y la Publishable/anon key del proyecto SKINLAB-PRO-DEV. Nunca pegues aquí la service_role key. Las contraseñas se usan solo en esta pestaña y no se guardan.</p>
+<label>Supabase Project URL</label><input id="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+<label>Publishable key / anon key</label><input id="key" placeholder="sb_publishable_… o anon key" autocomplete="off">
+<div class="grid">
+<section><h2>Usuario A</h2><label>Correo</label><input id="emailA" type="email" autocomplete="off"><label>Contraseña</label><input id="passA" type="password" autocomplete="new-password"></section>
+<section><h2>Usuario B</h2><label>Correo</label><input id="emailB" type="email" autocomplete="off"><label>Contraseña</label><input id="passB" type="password" autocomplete="new-password"></section>
+</div>
+<button id="run">Iniciar prueba de Storage</button>
+<button id="clear" type="button" style="background:#8a8179">Limpiar campos</button>
+<h2>Resultados</h2><pre id="out">Aún no se ha ejecutado la prueba.</pre>
+<small>La prueba crea dos archivos de texto ficticios en el bucket. No borra archivos preexistentes. Al terminar, intenta eliminarlos desde sus respectivos propietarios. Si la eliminación falla, las rutas se mostrarán aquí para borrarlas manualmente desde Storage.</small>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const $=id=>document.getElementById(id), out=$('out');
+function log(s){out.textContent += s+'\n';}
+function assert(name,ok,detail=''){log((ok?'✓ ':'✗ ')+name+(detail?' — '+detail:''));return ok;}
+$('clear').onclick=()=>{['url','key','emailA','passA','emailB','passB'].forEach(id=>$(id).value='');out.textContent='Campos limpiados.'};
+$('run').onclick=async()=>{
+ const url=$('url').value.trim(),key=$('key').value.trim(),emailA=$('emailA').value.trim(),passA=$('passA').value,emailB=$('emailB').value.trim(),passB=$('passB').value;
+ if(!url||!key||!emailA||!passA||!emailB||!passB){out.textContent='Completa todos los campos.';return}
+ if(emailA===emailB){out.textContent='A y B deben ser cuentas distintas.';return}
+ $('run').disabled=true;out.textContent='Iniciando…\n';
+ let a,b,pathA,pathB;
+ try{
+  const make=()=>createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  a=make();b=make();
+  let r=await a.auth.signInWithPassword({email:emailA,password:passA});
+  if(r.error)throw new Error('Inicio de sesión A: '+r.error.message);
+  const uidA=r.data.user.id;
+  assert('A inició sesión',!!uidA,'UID '+uidA);
+  r=await b.auth.signInWithPassword({email:emailB,password:passB});
+  if(r.error)throw new Error('Inicio de sesión B: '+r.error.message);
+  const uidB=r.data.user.id;
+  assert('B inició sesión',!!uidB,'UID '+uidB);
+  if(uidA===uidB)throw new Error('Las dos sesiones corresponden al mismo usuario.');
+  const nonce=crypto.randomUUID();
+  pathA=uidA+'/rls-storage-test-'+nonce+'-A.txt';
+  pathB=uidB+'/rls-storage-test-'+nonce+'-B.txt';
+  r=await a.storage.from('client-photos').upload(pathA,new Blob(['archivo ficticio del usuario A'],{type:'text/plain'}),{contentType:'text/plain',upsert:false});
+  const upA=!r.error;assert('A puede subir en su carpeta',upA,r.error?.message||pathA);
+  if(!upA)throw new Error('No se pudo completar la subida de A.');
+  r=await a.storage.from('client-photos').download(pathA);
+  assert('A puede descargar su propio archivo',!r.error,r.error?.message||'descarga permitida');
+  r=await b.storage.from('client-photos').download(pathA);
+  assert('B NO puede descargar el archivo de A',!!r.error,r.error?.message||'ERROR: B logró descargarlo');
+  r=await b.storage.from('client-photos').upload(pathB,new Blob(['archivo ficticio del usuario B'],{type:'text/plain'}),{contentType:'text/plain',upsert:false});
+  const upB=!r.error;assert('B puede subir en su carpeta',upB,r.error?.message||pathB);
+  if(upB){
+   r=await b.storage.from('client-photos').download(pathB);
+   assert('B puede descargar su propio archivo',!r.error,r.error?.message||'descarga permitida');
+   r=await a.storage.from('client-photos').download(pathB);
+   assert('A NO puede descargar el archivo de B',!!r.error,r.error?.message||'ERROR: A logró descargarlo');
+  }
+  const delA=await a.storage.from('client-photos').remove([pathA]);
+  assert('A elimina su archivo de prueba',!delA.error,delA.error?.message||'eliminado');
+  if(upB){const delB=await b.storage.from('client-photos').remove([pathB]);assert('B elimina su archivo de prueba',!delB.error,delB.error?.message||'eliminado')}
+  log('\nPrueba terminada. Revisa que las dos pruebas cruzadas indiquen ✓ y que la descarga propia de A y B funcione.');
+  if(delA.error||(!upB?false:false))log('Si algún archivo no se eliminó, revisa Storage > client-photos > carpeta del UID indicado: '+(delA.error?pathA:'')+(pathB?' '+pathB:''));
+ }catch(e){log('\nERROR: '+e.message);log('No compartas contraseñas ni claves secretas. Si quedaron archivos de prueba, revisa sus rutas en Storage.')}
+ finally{if(a)await a.auth.signOut();if(b)await b.auth.signOut();$('run').disabled=false}
+};
+</script></body></html>
