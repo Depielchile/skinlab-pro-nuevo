@@ -58,17 +58,17 @@ $('run').onclick=async()=>{
   const uidB=r.data.user.id;
   assert('B inició sesión',!!uidB,'UID '+uidB);
   if(uidA===uidB)throw new Error('Las dos sesiones corresponden al mismo usuario.');
-  const nonce=crypto.randomUUID();
+  const nonce=crypto.randomUUID();\n  const pngBytes=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII='),ch=>ch.charCodeAt(0));\n  const fakeImage=new Blob([pngBytes],{type:'image/png'});
   pathA=uidA+'/rls-storage-test-'+nonce+'-A.txt';
   pathB=uidB+'/rls-storage-test-'+nonce+'-B.txt';
-  r=await a.storage.from('client-photos').upload(pathA,new Blob(['archivo ficticio del usuario A'],{type:'text/plain'}),{contentType:'text/plain',upsert:false});
+  r=await a.storage.from('client-photos').upload(pathA,fakeImage,{contentType:'image/png',upsert:false});
   const upA=!r.error;assert('A puede subir en su carpeta',upA,r.error?.message||pathA);
   if(!upA)throw new Error('No se pudo completar la subida de A.');
   r=await a.storage.from('client-photos').download(pathA);
   assert('A puede descargar su propio archivo',!r.error,r.error?.message||'descarga permitida');
   r=await b.storage.from('client-photos').download(pathA);
   assert('B NO puede descargar el archivo de A',!!r.error,r.error?.message||'ERROR: B logró descargarlo');
-  r=await b.storage.from('client-photos').upload(pathB,new Blob(['archivo ficticio del usuario B'],{type:'text/plain'}),{contentType:'text/plain',upsert:false});
+  r=await b.storage.from('client-photos').upload(pathB,fakeImage,{contentType:'image/png',upsert:false});
   const upB=!r.error;assert('B puede subir en su carpeta',upB,r.error?.message||pathB);
   if(upB){
    r=await b.storage.from('client-photos').download(pathB);
