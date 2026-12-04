@@ -55,20 +55,18 @@ SELECT
 FROM public.clients
 WHERE id = 'a1000000-0000-4000-8000-000000000001';
 
--- B) Intento de insertar un registro atribuido a A.
--- Debe fallar por RLS. El SAVEPOINT permite continuar después del error.
-SAVEPOINT intento_insercion_cruzada;
-INSERT INTO public.clients (id, owner_id, full_name, status)
-VALUES (
-  'b2000000-0000-4000-8000-000000000002',
-  'b736cdb2-7f8d-4811-b30c-d82265aab3af',
-  'NO DEBE INSERTARSE',
-  'active'
-);
--- Si la sentencia anterior no falla, la política no está protegiendo
--- correctamente la inserción. Si falla, PostgreSQL aborta hasta el savepoint.
-ROLLBACK TO SAVEPOINT intento_insercion_cruzada;
-RELEASE SAVEPOINT intento_insercion_cruzada;
+-- B) B intenta modificar el registro de A.
+-- Resultado esperado: 0 filas modificadas.
+WITH changed AS (
+  UPDATE public.clients
+  SET full_name = 'B NO DEBE MODIFICAR A'
+  WHERE id = 'a1000000-0000-4000-8000-000000000001'
+  RETURNING id
+)
+SELECT
+  'B no puede modificar el registro de A (esperado 0)' AS prueba,
+  count(*) AS resultado
+FROM changed;
 
 -- C) Volver a A. Debe seguir viendo su registro.
 SELECT set_config('request.jwt.claim.sub', 'b736cdb2-7f8d-4811-b30c-d82265aab3af', true);
