@@ -365,7 +365,7 @@ const SUPABASE_URL='https://acgdpiwqkhasovlyxiey.supabase.co';
 const SUPABASE_KEY='sb_publishable_DyPVpWIijBm_sgvXX5Z2Kw_t-VOVkm5';
 const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 window.cloudReady=false;
-let cloudSaving=false,cloudPending=false,cloudChannel=null;
+let cloudSaving=false,cloudPending=false,cloudChannel=null,cloudUpdatedAt=null;
 function showCloudGate(message=''){const g=document.getElementById('cloudGate');g.style.display='flex';document.getElementById('cloudError').textContent=message}
 function hideCloudGate(){document.getElementById('cloudGate').style.display='none'}
 async function cloudSave(){
@@ -375,8 +375,16 @@ async function cloudSave(){
  try{
   const {data:{user}}=await cloudClient.auth.getUser();
   if(!user)throw new Error('La sesión expiró. Ingresa nuevamente.');
-  const {error}=await cloudClient.from('app_records').upsert({owner_id:user.id,record_type:'settings',record_id:'app-state',payload:db,updated_at:new Date().toISOString()},{onConflict:'owner_id,record_type,record_id'});
+  const {data,error}=await cloudClient.rpc('save_skinlab_state',{p_payload:db,p_expected_updated_at:cloudUpdatedAt});
   if(error)throw error;
+  const result=Array.isArray(data)?data[0]:data;
+  if(!result?.saved){
+   const {data:latest,error:readError}=await cloudClient.from('app_records').select('payload,updated_at').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
+   if(readError)throw readError;
+   if(latest?.payload){db=latest.payload;cloudUpdatedAt=latest.updated_at;localStorage.setItem(KEY,JSON.stringify(db));await hydratePhotoCache();render();toast('Había cambios más recientes en el otro teléfono. Se cargó la versión de la nube. Revisa tu cambio antes de volver a guardarlo.')}
+   return;
+  }
+  cloudUpdatedAt=result.current_updated_at;
  }catch(e){console.error('Cloud save:',e);toast('No se pudo sincronizar. Revisa tu conexión.')}
  finally{cloudSaving=false;if(cloudPending){cloudPending=false;cloudSave()}}
 }
@@ -391,24 +399,28 @@ async function startCloudSession(){
 async function loadCloudState(){
  const {data:{user}}=await cloudClient.auth.getUser();
  if(!user){showCloudGate();return}
- const {data,error}=await cloudClient.from('app_records').select('payload').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
+ const {data,error}=await cloudClient.from('app_records').select('payload,updated_at').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
  if(error){showCloudGate('Error al consultar la nube: '+error.message);return}
  if(data&&data.payload){
-  db=data.payload;
+  db=data.payload;cloudUpdatedAt=data.updated_at;
   db.payments=db.payments||[];db.settings=db.settings||{};db.settings.vatRate=db.settings.vatRate??19;
   db.clients=(db.clients||[]).map(c=>({...c,photos:c.photos||[]}));
   db.treatments=(db.treatments||[]).map(t=>({...t,sessions:t.sessions||[{id:t.id+'_s1',date:t.date||'',notes:t.notes||'',products:t.products||'',equipment:t.equipment||'',aftercare:t.aftercare||'',photos:t.photos||[]}],total:t.total??0,vatMode:t.vatMode||'included',plannedSessions:t.plannedSessions||1}));
   localStorage.setItem(KEY,JSON.stringify(db));
  }else{
-  const {error:upError}=await cloudClient.from('app_records').upsert({owner_id:user.id,record_type:'settings',record_id:'app-state',payload:db},{onConflict:'owner_id,record_type,record_id'});
-  if(upError){showCloudGate('No se pudo crear el respaldo inicial: '+upError.message);return}
+  cloudUpdatedAt=null;
+  const {data:initData,error:initError}=await cloudClient.rpc('save_skinlab_state',{p_payload:db,p_expected_updated_at:null});
+  if(initError){showCloudGate('No se pudo crear el respaldo inicial: '+initError.message);return}
+  const initResult=Array.isArray(initData)?initData[0]:initData;
+  if(!initResult?.saved){showCloudGate('Hay datos más recientes en la nube. Vuelve a ingresar para cargarlos.');return}
+  cloudUpdatedAt=initResult.current_updated_at;
  }
  window.cloudReady=true;hideCloudGate();await hydratePhotoCache();render();
  if(cloudChannel)cloudClient.removeChannel(cloudChannel);
  cloudChannel=cloudClient.channel('skinlab-app-records').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_records',filter:'owner_id=eq.'+user.id},async payload=>{
   if(payload.new&&payload.new.record_type==='settings'&&payload.new.record_id==='app-state'){
    const {data:latest,error:readError}=await cloudClient.from('app_records').select('payload,updated_at').eq('owner_id',user.id).eq('record_type','settings').eq('record_id','app-state').maybeSingle();
-   if(!readError&&latest&&latest.payload){db=latest.payload;localStorage.setItem(KEY,JSON.stringify(db));await hydratePhotoCache();render();toast('Información actualizada desde la nube')}
+   if(!readError&&latest&&latest.payload&&latest.updated_at!==cloudUpdatedAt){db=latest.payload;cloudUpdatedAt=latest.updated_at;localStorage.setItem(KEY,JSON.stringify(db));await hydratePhotoCache();render();toast('Información actualizada desde la nube')}
   }
  }).subscribe();
 }
