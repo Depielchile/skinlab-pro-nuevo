@@ -368,6 +368,12 @@ const SUPABASE_URL='https://acgdpiwqkhasovlyxiey.supabase.co';
 const SUPABASE_KEY='sb_publishable_DyPVpWIijBm_sgvXX5Z2Kw_t-VOVkm5';
 const cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 window.cloudReady=false;
+let recoveryMode=false;
+// Registrar el listener inmediatamente para no perder PASSWORD_RECOVERY durante la inicialización.
+cloudClient.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){recoveryMode=true;showPasswordRecovery()}
+ if(event==='SIGNED_OUT'){window.cloudReady=false;showCloudGate()}
+});
 let cloudSaving=false,cloudPending=false,cloudChannel=null,cloudUpdatedAt=null;
 function showCloudGate(message=''){const g=document.getElementById('cloudGate');g.style.display='flex';document.getElementById('cloudError').textContent=message}
 function hideCloudGate(){document.getElementById('cloudGate').style.display='none'}
@@ -473,8 +479,6 @@ document.getElementById('passwordRecoveryForm').addEventListener('submit',async 
  catch(err){document.getElementById('recoveryError').textContent=err.message||'No se pudo actualizar la contraseña.'}
  finally{btn.disabled=false;btn.textContent='Guardar nueva contraseña'}
 });
-cloudClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showPasswordRecovery()}if(event==='SIGNED_OUT'){window.cloudReady=false;showCloudGate()}});
-
 render();
 startCloudSession();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
