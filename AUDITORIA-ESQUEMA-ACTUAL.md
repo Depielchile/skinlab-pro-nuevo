@@ -1,64 +1,176 @@
-# SKINLAB PRO — Auditoría preliminar del esquema actual
+# SKINLAB PRO — Auditoría del esquema actual
 
 Fecha: 2026-12-04
-Rama revisada: `reconstruccion-v1`
+Rama de documentación: `reconstruccion-v1`
 Repositorio: `Depielchile/skinlab-pro-nuevo`
 
-## Alcance
+## 1. Alcance y fuentes
 
-Se revisaron los documentos funcionales y el contenido de la carpeta `supabase/migrations` de la rama. Esta revisión es documental; no se accedió al panel de Supabase ni se consultó el esquema remoto. Por tanto, no confirma qué tablas existen actualmente en el proyecto Supabase conectado.
+Esta auditoría combina:
+- Revisión de los archivos SQL versionados en GitHub en la rama `reconstruccion-v1`.
+- Inventario de tablas y columnas consultado por la propietaria directamente en el SQL Editor del proyecto Supabase SKINLAB-PRO y compartido en la conversación.
 
-## Hallazgos comprobados en GitHub
+La inspección de columnas es de solo lectura. No se han modificado tablas ni datos mediante esta auditoría.
 
-### Migraciones presentes
+## 2. Tablas encontradas en Supabase
 
-En `supabase/migrations` aparecen:
+La consulta de `information_schema.tables` devolvió seis tablas de tipo BASE TABLE en el esquema `public`:
+
+1. `app_records`
+2. `clients`
+3. `payments`
+4. `services`
+5. `treatment_plans`
+6. `treatment_sessions`
+
+## 3. Columnas observadas
+
+### app_records (7)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- record_type: text, NOT NULL
+- record_id: text, NOT NULL
+- payload: jsonb, NOT NULL
+- created_at: timestamp with time zone, NOT NULL
+- updated_at: timestamp with time zone, NOT NULL
+
+### clients (7)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- full_name: text, NOT NULL
+- phone: text, nullable
+- email: text, nullable
+- birth_date: date, nullable
+- notes: text, nullable
+- created_at: timestamp with time zone, NOT NULL
+
+### payments (9)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- client_id: uuid, NOT NULL
+- plan_id: uuid, nullable
+- amount: numeric, NOT NULL
+- payment_date: timestamp with time zone, NOT NULL
+- payment_method: text, nullable
+- notes: text, nullable
+- created_at: timestamp with time zone, NOT NULL
+
+### services (9)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- name: text, NOT NULL
+- description: text, nullable
+- price: numeric, NOT NULL
+- duration_minutes: integer, nullable
+- iva_mode: text, NOT NULL
+- active: boolean, NOT NULL
+- created_at: timestamp with time zone, NOT NULL
+
+### treatment_plans (11)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- client_id: uuid, NOT NULL
+- service_id: uuid, nullable
+- name: text, NOT NULL
+- status: text, NOT NULL
+- start_date: date, nullable
+- end_date: date, nullable
+- notes: text, nullable
+- created_at: timestamp with time zone, NOT NULL
+
+### treatment_sessions (8)
+- id: uuid, NOT NULL
+- owner_id: uuid, NOT NULL
+- plan_id: uuid, NOT NULL
+- session_number: integer, nullable
+- session_date: date, nullable
+- notes: text, nullable
+- photo_paths: ARRAY, NOT NULL
+- created_at: timestamp with time zone, NOT NULL
+
+Total observado: 51 columnas en seis tablas.
+
+## 4. Lectura técnica inicial
+
+### Elementos que ya existen
+- Ficha básica de clientas.
+- Catálogo básico de servicios con precio, duración e indicador `iva_mode`.
+- Planes de tratamiento vinculados a clienta y opcionalmente a un servicio.
+- Sesiones vinculadas a planes.
+- Pagos vinculados a clienta y opcionalmente a plan.
+- Campo de propietario `owner_id` en todas las tablas observadas.
+
+### Limitaciones visibles en las columnas
+- `clients` mantiene una ficha básica; no se observan campos estructurados para evaluaciones, antecedentes declarados, alergias, medicamentos ni consentimientos.
+- `treatment_plans` no muestra un campo de importe acordado ni cantidad planificada de sesiones.
+- `treatment_sessions` almacena `photo_paths` como arreglo; no se observa una entidad separada de fotografías con tipo, fecha, notas y relación propia.
+- No aparecen tablas dedicadas a productos, ingredientes/activos, detalle de productos usados en sesión, protocolos, pasos de protocolo, rutinas, pasos de rutina, citas o auditoría.
+- `payments.amount` y `services.price` son `numeric`; hay que revisar precisión, restricciones y reglas de cálculo antes de diseñar reportes.
+- `app_records.payload` es JSONB y debe tratarse como almacenamiento legado mientras se migra funcionalidad al modelo relacional.
+
+Estas son limitaciones del inventario de columnas observado; no prueban que no existan funciones o estructuras adicionales fuera de las seis tablas listadas.
+
+## 5. Migraciones versionadas en GitHub
+
+En la carpeta `supabase/migrations` de la rama revisada aparecen:
 - `002_app_records.sql`
 - `003_atomic_sync.sql`
 
-No aparece un archivo `001_*.sql` en esa carpeta de la rama revisada.
+No aparece un archivo `001_*.sql` en esa carpeta.
 
-### Qué hace 002_app_records.sql
-
+### 002_app_records.sql
 - Crea `public.app_records`.
-- Guarda registros por propietario y tipo.
-- El contenido principal se almacena en una columna `payload jsonb`.
-- Activa RLS y agrega una política que limita el acceso al propietario autenticado.
-- La lista de tipos incluye clientes, evaluaciones, tratamientos, protocolos, rutinas, ingredientes, agenda, pagos y configuración.
+- Guarda el contenido principal en `payload jsonb`.
+- Activa RLS y crea una política de acceso por `owner_id`.
+- El comentario menciona cinco tablas relacionales creadas previamente, pero el archivo correspondiente no está presente en la carpeta revisada.
 
-La migración incluye el comentario de que no elimina ni modifica cinco tablas relacionales creadas anteriormente, pero el archivo de migración que permitiría identificar esas tablas no está presente en la carpeta revisada.
+### 003_atomic_sync.sql
+- Crea o reemplaza `public.save_skinlab_state`.
+- Guarda el estado completo recibido como JSON dentro de `app_records` en el registro `settings/app-state`.
+- Compara `updated_at` para detectar cambios concurrentes.
+- No sustituye el modelo relacional necesario para los módulos de SKINLAB PRO V1.
 
-### Qué hace 003_atomic_sync.sql
+## 6. Lo que todavía NO sabemos
 
-- Crea o reemplaza la función `public.save_skinlab_state`.
-- La función guarda el estado completo recibido como JSON dentro del registro `settings/app-state` de `app_records`.
-- Compara `updated_at` para detectar que otro dispositivo haya guardado cambios antes.
-- No constituye por sí misma un modelo relacional para clientes, sesiones, productos o pagos.
+El inventario de columnas no muestra:
+- Claves primarias y foráneas realmente declaradas.
+- Restricciones CHECK y UNIQUE.
+- Índices.
+- Políticas RLS efectivamente instaladas en cada tabla.
+- Triggers.
+- Funciones existentes en la base.
+- Buckets y políticas de Storage.
+- Si hay filas reales, volumen de datos o registros JSON que deban migrarse.
 
-## Riesgos y límites
+Tampoco confirma la correspondencia exacta entre las migraciones versionadas y el estado actual de la base remota.
 
-1. No es seguro inferir el esquema remoto a partir de estos dos archivos.
-2. No se puede afirmar que las cinco tablas mencionadas por 002 estén presentes o ausentes en Supabase.
-3. La estrategia de guardar el estado completo como JSON puede ser útil para prototipos, pero no satisface el diseño relacional y la trazabilidad que requiere SKINLAB PRO V1.
-4. No debemos borrar ni modificar `app_records`, `save_skinlab_state` ni las tablas existentes durante esta etapa.
-5. No se debe ejecutar una migración nueva en el proyecto real hasta conocer su esquema y disponer de un proyecto de desarrollo separado.
+## 7. Decisión técnica
 
-## Decisión técnica propuesta
+1. No borrar ni reemplazar las seis tablas existentes.
+2. No ejecutar todavía migraciones de escritura en el proyecto Supabase actual.
+3. Diseñar extensiones relacionales que aprovechen las tablas existentes donde resulte seguro.
+4. Añadir tablas para evaluaciones, condiciones declaradas, fotos, catálogo de activos/productos, productos por sesión, protocolos, rutinas, agenda y auditoría según el alcance aprobado.
+5. Definir una estrategia de snapshots para preservar datos históricos de productos y pagos.
+6. Preparar y probar la migración primero en un proyecto Supabase de desarrollo separado.
+7. Mantener demo, desarrollo y producción aislados.
 
-- Mantener las migraciones existentes intactas como legado.
-- No reutilizar `app_records` como almacenamiento principal de la nueva aplicación.
-- Crear el esquema relacional V1 en una base Supabase de desarrollo independiente.
-- Mantener demo y producción también separadas.
-- Verificar las tablas reales, políticas RLS, funciones, buckets y usuarios del proyecto antes de planificar cualquier migración o transición.
-- Probar aislamiento de datos con dos cuentas ficticias antes de usar información real.
+## 8. Siguiente inspección de solo lectura
 
-## Próximo paso técnico
+Antes de generar SQL ejecutable, consultar:
+- PK/FK y restricciones.
+- Políticas RLS por tabla.
+- Triggers y funciones relevantes.
+- Buckets de Storage.
 
-Antes de redactar una migración ejecutable, confirmar el inventario del proyecto Supabase de desarrollo: tablas y columnas, restricciones, políticas RLS, funciones, buckets de Storage y configuración de autenticación. La inspección debe ser de solo lectura. No pegar claves secretas ni enlaces de recuperación de contraseña en el chat.
+Solo después se puede decidir cómo extender el esquema sin romper las relaciones existentes.
 
-## Estado
+## 9. Estado
 
-- Auditoría documental: realizada.
-- Esquema relacional: especificado en `MODELO-DE-DATOS-V1.md`.
-- Migración relacional SQL: todavía no creada ni ejecutada.
-- Supabase de producción: sin cambios realizados por esta auditoría.
+- Inventario de tablas: realizado.
+- Inventario de columnas: realizado (51 columnas).
+- Revisión de relaciones y restricciones: pendiente.
+- Revisión de RLS: pendiente.
+- Revisión de Storage y funciones: pendiente.
+- Diseño relacional: documentado en `MODELO-DE-DATOS-V1.md`.
+- Migración relacional V1: no creada ni ejecutada.
+- Cambios en Supabase durante esta auditoría: ninguno.
