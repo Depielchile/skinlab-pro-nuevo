@@ -36,11 +36,11 @@ pre{white-space:pre-wrap;word-break:break-word;background:#f5f1eb;padding:14px;b
 </main>
 <script>
 const $=id=>document.getElementById(id), out=$('out');
-function log(s){out.textContent += s+'\\n';}
+function log(s){out.textContent += s+'\n';}
 function result(name,ok,detail=''){log((ok?'✓ ':'✗ ')+name+(detail?' — '+detail:''));return ok;}
 function encPath(path){return path.split('/').map(encodeURIComponent).join('/');}
 async function auth(url,key,email,password){
- const res=await fetch(url.replace(/\\/$/,'')+'/auth/v1/token?grant_type=password',{
+ const res=await fetch(url.replace(/\/$/,'')+'/auth/v1/token?grant_type=password',{
   method:'POST',headers:{'apikey':key,'Content-Type':'application/json'},
   body:JSON.stringify({email,password})
  });
@@ -50,7 +50,7 @@ async function auth(url,key,email,password){
 }
 async function storage(url,key,token,method,path,body){
  const headers={'apikey':key,'Authorization':'Bearer '+token};
- let endpoint=url.replace(/\\/$/,'')+'/storage/v1/object/client-photos';
+ let endpoint=url.replace(/\/$/,'')+'/storage/v1/object/client-photos';
  if(method==='PUT'){headers['Content-Type']='image/png';endpoint+='/'+encPath(path);}
  if(method==='GET')endpoint+='/'+encPath(path);
  if(method==='DELETE'){headers['Content-Type']='application/json';}
@@ -97,7 +97,7 @@ $('run').onclick=async()=>{
   if(upA){const d=await storage(url,key,tokenA,'DELETE',pathA);result('Limpieza archivo A',d.ok,d.ok?'eliminado':'No se pudo eliminar: '+JSON.stringify(d.data));}
   if(upB){const d=await storage(url,key,tokenB,'DELETE',pathB);result('Limpieza archivo B',d.ok,d.ok?'eliminado':'No se pudo eliminar: '+JSON.stringify(d.data));}
   tokenA=null;tokenB=null;
-  log('\\nNo compartas contraseñas ni claves secretas. Si falla la limpieza, revisa Storage > client-photos y elimina solo los archivos rls-storage-test indicados.');
+  log('\nNo compartas contraseñas ni claves secretas. Si falla la limpieza, revisa Storage > client-photos y elimina solo los archivos rls-storage-test indicados.');
   $('run').disabled=false;
  }
 };
