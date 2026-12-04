@@ -307,19 +307,38 @@ function money(n){return '$'+Math.round(Number(n)||0).toLocaleString('es-CL')}
 function ageFromBirth(b){if(!b)return 'No informada';let d=new Date(b+'T12:00:00');if(isNaN(d))return 'No informada';let now=new Date(),a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a+' años'}
 function readImage(file,max=1100){return new Promise((resolve,reject)=>{if(!file){resolve('');return}if(!file.type.startsWith('image/')){reject(Error('El archivo debe ser una imagen'));return}let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*scale),h=Math.round(im.height*scale),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);resolve(cv.toDataURL('image/jpeg',.78))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
 
+// Caché de URL firmadas con vencimiento explícito: no reutilizar enlaces expirados.
 const photoUrlCache=new Map();
-function photoSrc(path){if(!path)return '';if(path.startsWith('data:')||path.startsWith('blob:')||path.startsWith('https://'))return path;return photoUrlCache.get(path)||''}
+const PHOTO_URL_TTL_MS=50*60*1000;
+function photoSrc(path){
+ if(!path)return '';
+ if(path.startsWith('data:')||path.startsWith('blob:')||path.startsWith('https://'))return path;
+ const cached=photoUrlCache.get(path);
+ if(!cached||cached.expiresAt<=Date.now()){photoUrlCache.delete(path);return ''}
+ return cached.url;
+}
+async function getPrivatePhotoUrl(path,refresh=false){
+ if(!path)throw new Error('Falta la ruta de la fotografía.');
+ const cached=photoUrlCache.get(path);
+ if(!refresh&&cached&&cached.expiresAt>Date.now())return cached.url;
+ const {data,error}=await cloudClient.storage.from('client-photos').createSignedUrl(path,3600);
+ if(error)throw error;
+ if(!data?.signedUrl)throw new Error('Storage no devolvió una URL privada.');
+ photoUrlCache.set(path,{url:data.signedUrl,expiresAt:Date.now()+PHOTO_URL_TTL_MS});
+ return data.signedUrl;
+}
 async function uploadClientPhoto(file,clientId,category){
  if(!file)return '';
+ if(!file.type||!file.type.startsWith('image/'))throw new Error('El archivo debe ser una imagen.');
  const dataUrl=await readImage(file),blob=await (await fetch(dataUrl)).blob();
  const {data:{user},error:userError}=await cloudClient.auth.getUser();
  if(userError||!user)throw new Error('Debes iniciar sesión antes de subir fotografías.');
- const ext='jpg',objectPath=user.id+'/'+clientId+'/'+category.replace(/[^a-zA-Z0-9/_-]/g,'-')+'-'+id()+'.'+ext;
+ const safeCategory=String(category||'general').split('/').map(part=>part.replace(/[^a-zA-Z0-9_-]/g,'-')).join('/');
+ const objectPath=user.id+'/'+clientId+'/'+safeCategory+'-'+id()+'.jpg';
  const {error}=await cloudClient.storage.from('client-photos').upload(objectPath,blob,{contentType:'image/jpeg',upsert:false});
  if(error)throw error;
- const {data:signed,error:signedError}=await cloudClient.storage.from('client-photos').createSignedUrl(objectPath,3600);
- if(signedError)throw signedError;
- photoUrlCache.set(objectPath,signed.signedUrl);
+ // Verifica que el objeto recién subido pueda leerse mediante una URL firmada.
+ await getPrivatePhotoUrl(objectPath,true);
  return objectPath;
 }
 async function hydratePhotoCache(){
@@ -327,9 +346,9 @@ async function hydratePhotoCache(){
  (db.clients||[]).forEach(c=>{if(c.photo&&!c.photo.startsWith('data:'))paths.push(c.photo);(c.photos||[]).forEach(p=>{if(p.data&&!p.data.startsWith('data:'))paths.push(p.data)})});
  (db.treatments||[]).forEach(t=>(t.sessions||[]).forEach(se=>(se.photos||[]).forEach(p=>{if(p.data&&!p.data.startsWith('data:'))paths.push(p.data)})));
  for(const path of [...new Set(paths)]){
-  if(photoUrlCache.has(path))continue;
-  const {data,error}=await cloudClient.storage.from('client-photos').createSignedUrl(path,3600);
-  if(!error&&data?.signedUrl)photoUrlCache.set(path,data.signedUrl);
+  const cached=photoUrlCache.get(path);
+  if(cached&&cached.expiresAt>Date.now())continue;
+  try{await getPrivatePhotoUrl(path,true)}catch(e){console.warn('No se pudo generar URL privada para fotografía:',path,e.message)}
  }
 }
 
