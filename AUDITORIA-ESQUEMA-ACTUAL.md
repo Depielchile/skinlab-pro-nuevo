@@ -6,12 +6,7 @@ Repositorio: `Depielchile/skinlab-pro-nuevo`
 
 ## 1. Alcance y fuentes
 
-Esta auditoría combina:
-- Revisión de los archivos SQL versionados en GitHub en la rama `reconstruccion-v1`.
-- Inventario de tablas y columnas consultado por la propietaria directamente en el SQL Editor del proyecto Supabase SKINLAB-PRO y compartido en la conversación.
-- Inventario de restricciones y claves consultado mediante `pg_constraint` y compartido por la propietaria.
-
-Todas las consultas ejecutadas hasta ahora son de lectura. No se han modificado tablas ni datos mediante esta auditoría.
+Esta auditoría combina archivos SQL versionados en GitHub y consultas de metadatos ejecutadas por la propietaria en el SQL Editor de Supabase. Las consultas compartidas fueron de lectura. No se han modificado tablas ni datos mediante esta auditoría.
 
 ## 2. Tablas y columnas observadas
 
@@ -71,24 +66,21 @@ Se encontraron seis tablas en `public`, con 51 columnas:
 - created_at timestamptz NOT NULL
 
 ### treatment_sessions (8)
-- id uuid NOT NULL
-- owner_id uuid NOT NULL
-- plan_id uuid NOT NULL
+- id uuid
+- owner_id uuid
+- plan_id uuid
 - session_number integer nullable
 - session_date date nullable
 - notes text nullable
 - photo_paths ARRAY NOT NULL
-- created_at timestamptz NOT NULL
+- created_at timestamptz
 
 ## 3. Restricciones y relaciones confirmadas
 
-La consulta sobre `pg_constraint` confirma las siguientes claves y restricciones:
-
 ### Identidad y propietario
-- `clients.id`, `services.id`, `treatment_plans.id`, `treatment_sessions.id`, `payments.id` y `app_records.id` son claves primarias.
-- `clients.owner_id`, `services.owner_id`, `treatment_plans.owner_id`, `treatment_sessions.owner_id`, `payments.owner_id` y `app_records.owner_id` tienen FK hacia `auth.users.id`.
-- `clients` y `services` tienen restricción UNIQUE compuesta `(id, owner_id)`.
-- `treatment_plans` tiene restricción UNIQUE compuesta `(id, owner_id)`.
+- Las seis tablas tienen clave primaria `id`.
+- El campo `owner_id` de las seis tablas referencia `auth.users(id)` con `ON DELETE CASCADE`.
+- `clients`, `services` y `treatment_plans` tienen claves únicas compuestas `(id, owner_id)`.
 
 ### Relaciones entre tablas
 - `treatment_plans(client_id, owner_id)` referencia `clients(id, owner_id)`.
@@ -97,88 +89,126 @@ La consulta sobre `pg_constraint` confirma las siguientes claves y restricciones
 - `payments(client_id, owner_id)` referencia `clients(id, owner_id)`.
 - `payments(plan_id, owner_id)` referencia `treatment_plans(id, owner_id)`.
 
-Estas claves compuestas refuerzan que una fila no pueda enlazarse con una clienta, servicio o plan de otro propietario.
+Las relaciones entre entidades usan restricciones compuestas que refuerzan la coherencia de propietario. Las FK de clienta/plan/servicio no especifican cascada; el comportamiento observado es `NO ACTION`.
 
-### Restricciones CHECK observadas
-- `services.iva_mode` tiene una restricción CHECK llamada `services_iva_mode_check`.
-- `payments.amount` tiene una restricción CHECK llamada `payments_amount_check`.
-- `app_records.record_type` tiene una restricción CHECK llamada `app_records_record_type_check`.
+### CHECK constraints confirmadas
+- `services.iva_mode`: valores permitidos `included`, `additional`, `exempt`.
+- `payments.amount`: debe ser mayor que cero.
+- `app_records.record_type`: valores permitidos `clients`, `assessments`, `treatments`, `protocols`, `routines`, `ingredients`, `appointments`, `payments`, `settings`.
 
-No se ha consultado todavía el texto de las expresiones CHECK; por tanto, no se afirma cuáles son sus valores permitidos.
+## 4. Índices observados
 
-## 4. Lectura técnica inicial
+Se encontraron índices para:
+- Unicidad de `app_records(owner_id, record_type, record_id)`, clave primaria y consultas por propietario/tipo y fecha de actualización.
+- Claves primarias y unicidad compuesta de clientas, servicios y planes.
+- Búsqueda por propietario en clientas y servicios.
+- Búsqueda de pagos por `(client_id, owner_id)`.
+- Búsqueda de planes por `(client_id, owner_id)`.
+- Búsqueda de sesiones por `(plan_id, owner_id)`.
 
-### Elementos que ya existen
+No se debe agregar índices duplicados sin revisar consultas reales y planes de ejecución.
+
+## 5. Seguridad RLS observada
+
+RLS aparece habilitado en las seis tablas públicas: `app_records`, `clients`, `payments`, `services`, `treatment_plans`, `treatment_sessions`.
+
+Cada tabla tiene una política `Private owner access`:
+- Rol: `authenticated`.
+- Comando: `ALL`.
+- `USING`: `owner_id = auth.uid()` (en `app_records` aparece como `auth.uid() = owner_id`).
+- `WITH CHECK`: la misma comparación de propietario.
+
+Esto indica que las operaciones realizadas con el rol autenticado quedan limitadas a filas cuyo `owner_id` coincide con el usuario autenticado. RLS no está marcado como FORCE en estas tablas; eso no equivale a una exposición pública: los roles privilegiados y propietarios de tabla tienen comportamiento especial y deben mantenerse fuera del cliente.
+
+### Storage de fotografías
+Se observó un bucket:
+- ID/nombre: `client-photos`.
+- Público: `false` (privado).
+- Límite de archivo: 10 MiB.
+- MIME permitidos: JPEG, PNG y WebP.
+
+Las políticas sobre `storage.objects` limitan operaciones al bucket `client-photos` y exigen que la primera carpeta de la ruta coincida con `auth.uid()`. Hay una política general `ALL` y políticas específicas para SELECT, INSERT, UPDATE y DELETE. Son redundantes en alcance, pero las condiciones observadas usan el mismo control de propietario; no se observó en este resultado una política más amplia que anule ese filtro.
+
+No se verificó mediante prueba real la descarga/carga de archivos ni la emisión de URLs firmadas. Las fotografías son datos sensibles: mantener bucket privado y rutas no predecibles, y probar permisos con dos usuarios antes de producción.
+
+## 6. Funciones y triggers observados
+
+No se encontraron triggers definidos por el usuario en el esquema `public`.
+
+Se observaron dos funciones en `public`:
+
+### `save_skinlab_state(p_payload jsonb, p_expected_updated_at timestamptz)`
+- Devuelve JSONB.
+- Requiere `auth.uid()` no nulo.
+- Lee/escribe el registro `settings/app-state` de `app_records` para el usuario autenticado.
+- Usa bloqueo de fila y control de `updated_at` para detectar conflictos de concurrencia.
+- No está marcada como `SECURITY DEFINER`.
+- Sigue siendo parte de la arquitectura de estado JSON legado; no debe asumirse que la nueva app relacional la necesita.
+
+### `rls_auto_enable()`
+- Función de evento marcada `SECURITY DEFINER`.
+- Su definición indica que habilita RLS automáticamente en tablas nuevas creadas en `public`.
+- Debe conservarse y revisarse cuidadosamente antes de cambiarla; no modificar funciones de infraestructura como parte de una migración funcional sin una razón y pruebas específicas.
+
+## 7. Lectura técnica y limitaciones
+
+### Elementos existentes
 - Ficha básica de clientas.
-- Catálogo básico de servicios con precio, duración e indicador `iva_mode`.
-- Planes de tratamiento vinculados a clienta y opcionalmente a un servicio.
-- Sesiones vinculadas a planes.
-- Pagos vinculados a clienta y opcionalmente a plan.
-- Claves compuestas para validar coherencia de propietario en las relaciones principales.
+- Catálogo básico de servicios con precio, duración e IVA configurable.
+- Planes, sesiones y pagos con relaciones entre sí.
+- Separación de registros por propietario mediante RLS y claves compuestas.
+- Bucket privado para fotografías.
 
-### Limitaciones visibles
-- `clients` mantiene una ficha básica; no se observan campos estructurados para evaluaciones, antecedentes declarados, alergias, medicamentos ni consentimientos.
-- `treatment_plans` no muestra un campo de importe acordado ni cantidad planificada de sesiones.
-- `treatment_sessions` almacena `photo_paths` como arreglo; no se observa una entidad separada de fotografías con tipo, fecha, notas y relación propia.
-- No aparecen tablas dedicadas a productos, ingredientes/activos, detalle de productos usados en sesión, protocolos, pasos de protocolo, rutinas, pasos de rutina, citas o auditoría.
-- `payments.amount` y `services.price` son `numeric`; hay que revisar precisión y reglas de cálculo antes de diseñar reportes.
-- `app_records.payload` es JSONB y debe tratarse como almacenamiento legado mientras se migra funcionalidad al modelo relacional.
+### Elementos que faltan en las tablas observadas
+- Evaluaciones estructuradas y condiciones declaradas.
+- Entidad independiente para fotos y metadatos por sesión.
+- Biblioteca relacional de activos e inventario de productos.
+- Relación de productos/activos usados en cada sesión con snapshot histórico.
+- Protocolos y pasos de protocolo.
+- Rutinas y pasos de rutina.
+- Citas/agenda.
+- Ajustes de pagos, trazabilidad y auditoría de cambios.
 
-Estas son limitaciones del inventario observado; no prueban que no existan funciones o estructuras adicionales fuera de las seis tablas listadas.
+`treatment_plans` tampoco muestra importe acordado ni cantidad planificada de sesiones. `treatment_sessions.photo_paths` almacena rutas como arreglo, sin entidad fotográfica propia.
 
-## 5. Migraciones versionadas en GitHub
+Estas conclusiones describen las tablas inspeccionadas, no descartan que exista información funcional adicional dentro de `app_records.payload` o en sistemas externos.
 
-En la carpeta `supabase/migrations` de la rama revisada aparecen:
-- `002_app_records.sql`
-- `003_atomic_sync.sql`
+## 8. Migraciones versionadas en GitHub
 
-No aparece un archivo `001_*.sql` en esa carpeta.
+En `supabase/migrations` de la rama revisada aparecen `002_app_records.sql` y `003_atomic_sync.sql`; no aparece `001_*.sql`.
 
-### 002_app_records.sql
-Crea `public.app_records`, almacena contenido principal en `payload jsonb`, activa RLS y crea una política por propietario. El comentario menciona cinco tablas relacionales creadas previamente, pero el archivo correspondiente no está presente en la carpeta revisada.
+- `002_app_records.sql` crea `app_records`, almacena `payload jsonb` y establece RLS por propietario. Su comentario menciona tablas relacionales previas cuyo archivo de migración no está en la carpeta revisada.
+- `003_atomic_sync.sql` crea/reemplaza `save_skinlab_state`, que guarda el estado completo en `app_records`.
 
-### 003_atomic_sync.sql
-Crea o reemplaza `public.save_skinlab_state`, que guarda el estado completo recibido como JSON dentro de `app_records` en el registro `settings/app-state` y compara `updated_at` para detectar cambios concurrentes. No sustituye el modelo relacional necesario para V1.
+No se ha confirmado que esos archivos versionados representen toda la historia de cambios aplicados al proyecto remoto.
 
-## 6. Lo que todavía NO sabemos
-
-El inventario actual no muestra:
-- Texto de las expresiones CHECK.
-- Índices adicionales.
-- Políticas RLS efectivamente instaladas en cada tabla.
-- Triggers.
-- Funciones existentes en la base.
-- Buckets y políticas de Storage.
-- Si hay filas reales, volumen de datos o registros JSON que deban migrarse.
-- Reglas ON DELETE/ON UPDATE de las claves foráneas.
-
-Tampoco confirma la correspondencia exacta entre las migraciones versionadas y el estado remoto.
-
-## 7. Decisión técnica
+## 9. Decisiones técnicas
 
 1. No borrar ni reemplazar las seis tablas existentes.
-2. No ejecutar todavía migraciones de escritura en el proyecto Supabase actual.
-3. Diseñar extensiones relacionales que aprovechen las tablas existentes donde resulte seguro.
-4. Añadir tablas para evaluaciones, condiciones declaradas, fotos, catálogo de activos/productos, productos por sesión, protocolos, rutinas, agenda y auditoría según el alcance aprobado.
-5. Definir snapshots para preservar datos históricos de productos y reglas de pagos.
-6. Preparar y probar la migración primero en un proyecto Supabase de desarrollo separado.
-7. Mantener demo, desarrollo y producción aislados.
+2. No modificar `save_skinlab_state` ni `rls_auto_enable` en esta fase.
+3. Mantener el bucket de fotos privado.
+4. Aprovechar las tablas relacionales existentes donde sea seguro.
+5. Diseñar tablas nuevas para las capacidades faltantes, con `owner_id`, FK compuestas y políticas RLS equivalentes.
+6. Mantener pagos auditables: correcciones mediante ajustes/anulaciones trazables, no eliminación silenciosa.
+7. Mantener snapshots de producto, marca, lote y datos relevantes usados en cada sesión.
+8. Probar el esquema nuevo en un proyecto Supabase de desarrollo separado; no aplicar cambios directamente en producción.
+9. Mantener entornos de desarrollo, demo y producción aislados.
 
-## 8. Siguiente inspección de solo lectura
+## 10. Pendientes antes de generar/aplicar migraciones
 
-Antes de generar SQL ejecutable, consultar:
-- Políticas RLS por tabla.
-- Expresiones CHECK y acciones ON DELETE/ON UPDATE.
-- Triggers y funciones relevantes.
-- Buckets de Storage.
+- Confirmar el estado real de los datos existentes y su volumen, sin exportar datos personales innecesarios.
+- Verificar que la aplicación actual usa las tablas relacionales o `app_records`, y cómo.
+- Probar las políticas de RLS y Storage con usuarios de prueba.
+- Diseñar y validar la migración relacional en Supabase de desarrollo.
+- Preparar estrategia de backup, migración y rollback antes de cualquier cambio productivo.
 
-## 9. Estado
+## 11. Estado
 
-- Inventario de tablas: realizado.
-- Inventario de columnas: realizado (51 columnas).
-- Relaciones y restricciones: inspección inicial realizada.
-- RLS: pendiente.
-- Storage y funciones: pendiente.
-- Diseño relacional: documentado en `MODELO-DE-DATOS-V1.md`.
+- Inventario de tablas y columnas: realizado (6 tablas, 51 columnas).
+- Relaciones, CHECK constraints e índices: inspección realizada.
+- RLS de tablas públicas: inspección realizada.
+- Storage: bucket privado y políticas inspeccionadas; pruebas funcionales pendientes.
+- Funciones y triggers: inspección realizada.
+- Modelo relacional V1: documentado en `MODELO-DE-DATOS-V1.md`.
 - Migración relacional V1: no creada ni ejecutada.
-- Cambios en Supabase durante esta auditoría: ninguno.
+- Cambios realizados en Supabase durante esta auditoría: ninguno.
