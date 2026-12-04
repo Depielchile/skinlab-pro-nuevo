@@ -1,123 +1,108 @@
--- SKINLAB PRO — Diagnóstico de solo lectura
--- Ejecutar en Supabase SQL Editor del proyecto actual.
--- Este archivo contiene únicamente SELECT. No crea, modifica ni elimina objetos o datos.
--- Exportar los resultados como CSV si Supabase permite exportación por consulta.
+-- SKINLAB PRO — Diagnóstico consolidado de solo lectura
+-- Ejecutar una sola vez en Supabase SQL Editor.
+-- Devuelve una única fila JSON con metadatos. No lee filas de clientas ni modifica objetos/datos.
 
--- 1) RLS habilitado por tabla
-SELECT
-  n.nspname AS schema_name,
-  c.relname AS table_name,
-  c.relrowsecurity AS rls_enabled,
-  c.relforcerowsecurity AS rls_forced
-FROM pg_class c
-JOIN pg_namespace n ON n.oid = c.relnamespace
-WHERE n.nspname IN ('public', 'storage')
-  AND c.relkind = 'r'
-ORDER BY n.nspname, c.relname;
+SELECT jsonb_pretty(jsonb_build_object(
+  'rls_tables', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'schema', n.nspname,
+      'table', c.relname,
+      'rls_enabled', c.relrowsecurity,
+      'rls_forced', c.relforcerowsecurity
+    ) ORDER BY n.nspname, c.relname)
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname IN ('public', 'storage') AND c.relkind = 'r'
+  ), '[]'::jsonb),
 
--- 2) Políticas RLS: condiciones completas
-SELECT
-  schemaname,
-  tablename,
-  policyname,
-  permissive,
-  roles,
-  cmd,
-  qual AS using_expression,
-  with_check AS check_expression
-FROM pg_policies
-WHERE schemaname IN ('public', 'storage')
-ORDER BY schemaname, tablename, policyname;
+  'policies', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'schema', schemaname,
+      'table', tablename,
+      'name', policyname,
+      'permissive', permissive,
+      'roles', roles,
+      'command', cmd,
+      'using', qual,
+      'with_check', with_check
+    ) ORDER BY schemaname, tablename, policyname)
+    FROM pg_policies
+    WHERE schemaname IN ('public', 'storage')
+  ), '[]'::jsonb),
 
--- 3) CHECK constraints y expresiones exactas
-SELECT
-  c.conrelid::regclass AS table_name,
-  c.conname AS constraint_name,
-  pg_get_constraintdef(c.oid, true) AS definition
-FROM pg_constraint c
-WHERE c.contype = 'c'
-  AND c.connamespace = 'public'::regnamespace
-ORDER BY c.conrelid::regclass::text, c.conname;
+  'check_constraints', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'table', c.conrelid::regclass::text,
+      'name', c.conname,
+      'definition', pg_get_constraintdef(c.oid, true)
+    ) ORDER BY c.conrelid::regclass::text, c.conname)
+    FROM pg_constraint c
+    WHERE c.contype = 'c' AND c.connamespace = 'public'::regnamespace
+  ), '[]'::jsonb),
 
--- 4) Foreign keys: columnas, destino y comportamiento al borrar/actualizar
-SELECT
-  c.conrelid::regclass AS source_table,
-  c.conname AS constraint_name,
-  pg_get_constraintdef(c.oid, true) AS definition,
-  CASE c.confdeltype
-    WHEN 'a' THEN 'NO ACTION'
-    WHEN 'r' THEN 'RESTRICT'
-    WHEN 'c' THEN 'CASCADE'
-    WHEN 'n' THEN 'SET NULL'
-    WHEN 'd' THEN 'SET DEFAULT'
-  END AS on_delete,
-  CASE c.confupdtype
-    WHEN 'a' THEN 'NO ACTION'
-    WHEN 'r' THEN 'RESTRICT'
-    WHEN 'c' THEN 'CASCADE'
-    WHEN 'n' THEN 'SET NULL'
-    WHEN 'd' THEN 'SET DEFAULT'
-  END AS on_update
-FROM pg_constraint c
-WHERE c.contype = 'f'
-  AND c.connamespace = 'public'::regnamespace
-ORDER BY c.conrelid::regclass::text, c.conname;
+  'foreign_keys', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'table', c.conrelid::regclass::text,
+      'name', c.conname,
+      'definition', pg_get_constraintdef(c.oid, true),
+      'on_delete', CASE c.confdeltype
+        WHEN 'a' THEN 'NO ACTION' WHEN 'r' THEN 'RESTRICT'
+        WHEN 'c' THEN 'CASCADE' WHEN 'n' THEN 'SET NULL'
+        WHEN 'd' THEN 'SET DEFAULT' END,
+      'on_update', CASE c.confupdtype
+        WHEN 'a' THEN 'NO ACTION' WHEN 'r' THEN 'RESTRICT'
+        WHEN 'c' THEN 'CASCADE' WHEN 'n' THEN 'SET NULL'
+        WHEN 'd' THEN 'SET DEFAULT' END
+    ) ORDER BY c.conrelid::regclass::text, c.conname)
+    FROM pg_constraint c
+    WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace
+  ), '[]'::jsonb),
 
--- 5) Índices existentes en public
-SELECT
-  schemaname,
-  tablename,
-  indexname,
-  indexdef
-FROM pg_indexes
-WHERE schemaname = 'public'
-ORDER BY tablename, indexname;
+  'indexes', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'schema', schemaname,
+      'table', tablename,
+      'name', indexname,
+      'definition', indexdef
+    ) ORDER BY tablename, indexname)
+    FROM pg_indexes
+    WHERE schemaname = 'public'
+  ), '[]'::jsonb),
 
--- 6) Triggers definidos por el usuario en public
-SELECT
-  event_object_schema AS schema_name,
-  event_object_table AS table_name,
-  trigger_name,
-  event_manipulation,
-  action_timing,
-  action_statement
-FROM information_schema.triggers
-WHERE event_object_schema = 'public'
-ORDER BY event_object_table, trigger_name, event_manipulation;
+  'triggers', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'schema', event_object_schema,
+      'table', event_object_table,
+      'name', trigger_name,
+      'event', event_manipulation,
+      'timing', action_timing,
+      'definition', action_statement
+    ) ORDER BY event_object_table, trigger_name, event_manipulation)
+    FROM information_schema.triggers
+    WHERE event_object_schema = 'public'
+  ), '[]'::jsonb),
 
--- 7) Funciones/procedimientos en public (metadatos y definición)
-SELECT
-  n.nspname AS schema_name,
-  p.proname AS routine_name,
-  pg_get_function_identity_arguments(p.oid) AS arguments,
-  pg_get_function_result(p.oid) AS result_type,
-  p.prosecdef AS security_definer,
-  pg_get_functiondef(p.oid) AS definition
-FROM pg_proc p
-JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE n.nspname = 'public'
-ORDER BY p.proname;
+  'public_routines', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'name', p.proname,
+      'arguments', pg_get_function_identity_arguments(p.oid),
+      'result', pg_get_function_result(p.oid),
+      'security_definer', p.prosecdef,
+      'definition', pg_get_functiondef(p.oid)
+    ) ORDER BY p.proname)
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+  ), '[]'::jsonb),
 
--- 8) Buckets de Storage (metadatos, sin leer archivos)
-SELECT
-  id,
-  name,
-  public,
-  file_size_limit,
-  allowed_mime_types
-FROM storage.buckets
-ORDER BY name;
-
--- 9) Políticas de Storage (si existen)
-SELECT
-  schemaname,
-  tablename,
-  policyname,
-  permissive,
-  roles,
-  cmd,
-  qual AS using_expression,
-  with_check AS check_expression
-FROM pg_policies
-WHERE schemaname = 'storage'
-ORDER BY tablename, policyname;
+  'storage_buckets', COALESCE((
+    SELECT jsonb_agg(jsonb_build_object(
+      'id', id,
+      'name', name,
+      'public', public,
+      'file_size_limit', file_size_limit,
+      'allowed_mime_types', allowed_mime_types
+    ) ORDER BY name)
+    FROM storage.buckets
+  ), '[]'::jsonb)
+)) AS supabase_diagnostic;
