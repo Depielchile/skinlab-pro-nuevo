@@ -48,7 +48,7 @@ const u=await sb.auth.getUser();if(!u.data.user)throw new Error('Sesión no disp
 const [cr,rr,tr]=await Promise.all([
 sb.from('clients').select('id,full_name,status').eq('owner_id',u.data.user.id).neq('status','archived').order('full_name'),
 sb.from('client_consents').select('id,client_id,consent_type,document_title_snapshot,document_version_snapshot,decision,signer_full_name,signer_identifier,accepted_at,evidence_notes,document_text_snapshot').eq('owner_id',u.data.user.id).order('accepted_at',{ascending:false}).limit(100),
-sb.from('consent_templates').select('id,consent_type,title,version,document_text,active').eq('owner_id',u.data.user.id).eq('active',true).order('version',{ascending:false})
+sb.from('consent_templates').select('id,consent_type,title,version,document_text,active').eq('owner_id',u.data.user.id).order('version',{ascending:false})
 ]);
 if(cr.error)throw cr.error;if(rr.error)throw rr.error;if(tr.error)throw tr.error;
 clients=cr.data||[];consents=rr.data||[];templates=tr.data||[];
