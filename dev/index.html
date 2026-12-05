@@ -9,7 +9,7 @@
 <div class="panel"><h2>Registrar clienta de prueba</h2><div class="notice">Usa exclusivamente datos ficticios. No ingreses información clínica ni fotografías reales de clientas.</div><form id="clientForm"><div class="grid"><div class="field"><label>Nombre completo</label><input name="full_name" required maxlength="160"></div><div class="field"><label>Teléfono (ficticio)</label><input name="phone" maxlength="40"></div><div class="field"><label>Correo (opcional)</label><input name="email" type="email" maxlength="160"></div><div class="field"><label>Fecha de nacimiento (opcional)</label><input name="birth_date" type="date"></div></div><div class="field"><label>Notas generales de prueba</label><textarea name="general_notes" maxlength="1000"></textarea></div><button type="submit">Guardar clienta de prueba</button></form><div id="clientMsg" class="status"></div></div>
 <div class="panel"><div class="row" style="justify-content:space-between"><h2>Clientas en DEV</h2><button id="refresh" class="secondary">Actualizar</button></div><div id="clients"><p class="muted">Inicia sesión para consultar.</p></div></div>
 </section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../config/supabase-dev.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.SKINLAB_SUPABASE_DEV=Object.freeze({url:"https://wvnmjmjtlzyozuduwqeh.supabase.co",publishableKey:"sb_publishable_m1XkarPhPSXI99XN3K6qKQ_KkAPkHE2",storageBucket:"client-photos"});</script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
