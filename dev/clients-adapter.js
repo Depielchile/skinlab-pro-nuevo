@@ -94,13 +94,14 @@
         return toLegacy(data);
       },
 
-      async remove(clientId) {
+      async archive(clientId) {
         if (!UUID.test(String(clientId || ''))) {
           throw new Error('El identificador de la clienta no es válido.');
         }
         const user = await currentUser(supabase);
         const { error } = await supabase.from('clients')
-          .delete().eq('id', clientId).eq('owner_id', user.id);
+          .update({ status: 'archived' })
+          .eq('id', clientId).eq('owner_id', user.id);
         if (error) throw error;
       }
     };
