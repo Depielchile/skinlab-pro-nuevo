@@ -9,7 +9,7 @@
 <main class="wrap">
 <section id="auth" class="panel"><div class="eyebrow">ACCESO PRIVADO</div><h1>Evaluaciones faciales</h1><p class="muted">Acceso exclusivo al proyecto SKINLAB-PRO-DEV.</p><form id="loginForm"><div class="field"><label>Correo</label><input id="email" type="email" autocomplete="username" required value="depielcl@gmail.com"></div><div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" id="loginBtn">Ingresar</button><div id="authMsg" class="status"></div></form></section>
 <section id="workspace" class="layout hidden"><aside class="side"><div class="eyebrow">ESPACIO PROFESIONAL</div><a href="./clients.html">♙ Clientes</a><a class="active" href="./assessments.html">▤ Evaluaciones</a><a href="#" aria-disabled="true">✧ Tratamientos · Próximamente</a><small class="muted">Entorno DEV. Datos ficticios únicamente.</small></aside>
-<div class="main"><div class="heading"><div><div class="eyebrow">REGISTRO CUTÁNEO</div><h1>Evaluaciones</h1><div class="muted">Historial por clienta, con evaluación inicial y seguimientos.</div></div><button class="btn" id="newAssessment">＋ Nueva evaluación</button></div>
+<div class="main"><div id="actionMsg" class="status" aria-live="polite"></div><div class="heading"><div><div class="eyebrow">REGISTRO CUTÁNEO</div><h1>Evaluaciones</h1><div class="muted">Historial por clienta, con evaluación inicial y seguimientos.</div></div><button class="btn" id="newAssessment">＋ Nueva evaluación</button></div>
 <section class="panel"><div class="toolbar"><input id="search" placeholder="Buscar por clienta o tipo de evaluación"><button class="btn secondary" id="refresh">Actualizar</button></div><div id="list"><div class="empty">Cargando evaluaciones…</div></div></section>
 <div class="foot">Registro profesional; no constituye diagnóstico médico. Los datos de salud son declarados por la clienta y deben tratarse con consentimiento y acceso restringido.</div>
 </div></section></main><div id="modalRoot"></div>
@@ -28,7 +28,21 @@ function openForm(){const opts=clients.map(c=>'<option value="'+esc(c.id)+'">'+e
 function awaitlessConditions(){return [['hypertension','Hipertensión arterial'],['diabetes','Diabetes'],['insulin_resistance','Resistencia a la insulina'],['thyroid_condition','Alteración tiroidea declarada'],['autoimmune_condition','Enfermedad autoinmune declarada'],['pregnancy_breastfeeding','Embarazo o lactancia'],['oncological_history','Antecedente oncológico declarado'],['herpes_history','Antecedente de herpes'],['keloid_tendency','Tendencia a queloides'],['anticoagulant_use','Uso de anticoagulantes'],['other','Otra condición declarada']].map(([v,l])=>'<label class="check"><input type="checkbox" name="condition_codes" value="'+v+'"><span>'+l+'</span></label>').join('')}
 function close(){$('modalRoot').innerHTML=''}
 function view(x){const p=x.skin_profile||{};$('modalRoot').innerHTML='<div class="modalback" id="back"><div class="modal"><div class="modalhead"><div><div class="eyebrow">REGISTRO HISTÓRICO</div><h2>'+esc(x.clients?.full_name||'Evaluación')+'</h2></div><button class="x" id="close">×</button></div><p><b>'+(x.assessment_type==='initial'?'Evaluación inicial':'Seguimiento')+'</b> · '+new Date(x.assessed_at).toLocaleString('es-CL')+'</p><div class="grid"><div><b>Tipo de piel</b><p>'+esc(x.skin_type||'—')+'</p></div><div><b>Fototipo</b><p>'+esc(p.phototype||'No evaluado')+'</p></div><div><b>Hidratación</b><p>'+esc(p.hydration||'—')+'</p></div><div><b>Producción sebácea</b><p>'+esc(p.sebum||'—')+'</p></div><div class="full"><b>Alteraciones / preocupaciones observadas</b><p>'+esc(x.skin_concerns||'—')+'</p></div><div class="full"><b>Sensibilidad</b><p>'+esc(p.sensitivity||'—')+'</p></div><div class="full"><b>Textura y poros</b><p>'+esc(p.texture||'—')+'</p></div><div class="full"><b>Alergias declaradas</b><p>'+esc(x.allergies||'—')+'</p></div><div class="full"><b>Medicamentos declarados</b><p>'+esc(x.medications||'—')+'</p></div><div class="full"><b>Antecedentes</b><p>'+esc(x.relevant_history||'—')+'</p></div><div class="full"><b>Observaciones profesionales</b><p>'+esc(x.observations||'—')+'</p></div><div class="full"><b>Consentimiento</b><p>'+esc(x.consent_status||'Pendiente')+'</p></div></div><button class="btn secondary" id="close2">Cerrar</button></div></div>';$('close').onclick=close;$('close2').onclick=close;$('back').onclick=e=>{if(e.target.id==='back')close()}}
-$('newAssessment').onclick=()=>{if(!clients.length){alert('Primero registra una clienta activa en el módulo Clientes.');return}openForm()};$('refresh').onclick=load;$('search').oninput=draw;$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){const x=rows.find(r=>r.id===b.dataset.id);if(x)view(x)}};
+$('newAssessment').onclick=async()=>{
+  const b=$('newAssessment'); b.disabled=true;
+  say('actionMsg','Comprobando clientas activas…');
+  try {
+    clients=await repo.clients();
+    if(!clients.length){
+      say('actionMsg','No encontramos clientas activas en esta cuenta. Abre Clientes y verifica que la ficha tenga estado Activa.','error');
+      return;
+    }
+    say('actionMsg',clients.length+' clienta(s) activa(s) disponible(s).');
+    openForm();
+  } catch(err) {
+    say('actionMsg','No se pudo abrir el formulario: '+(err?.message||String(err)),'error');
+  } finally { b.disabled=false; }
+};$('refresh').onclick=load;$('search').oninput=draw;$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){const x=rows.find(r=>r.id===b.dataset.id);if(x)view(x)}};
 $('loginForm').onsubmit=async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;say('authMsg','Verificando acceso…');try{const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;session(data.user)}catch(err){say('authMsg','No se pudo ingresar: '+err.message,'error')}finally{b.disabled=false}};
 $('logout').onclick=async()=>{await sb.auth.signOut();session(null)};sb.auth.onAuthStateChange((_e,s)=>session(s?.user||null));sb.auth.getSession().then(({data})=>session(data.session?.user||null));
 })();
