@@ -51,8 +51,8 @@
       async save(input) {
         const u=await userOf(sb);
         if(!input.client_id) throw new Error('Selecciona una clienta.');
+        const selected=(input.condition_codes||[]).filter(code=>CONDITIONS.some(c=>c[0]===code));
         const payload={
-          owner_id:u.id, client_id:input.client_id,
           assessment_type:input.assessment_type||'initial',
           skin_type:input.skin_type||null,
           skin_concerns:input.skin_concerns||null,
@@ -63,14 +63,19 @@
           relevant_history:input.relevant_history||null,
           observations:input.observations||null,
           consent_status:input.consent_status||'pending',
-          consent_recorded_at:input.consent_status==='recorded'?new Date().toISOString():null,
           skin_profile:input.skin_profile||{}
         };
-        const {data,error}=await sb.from('assessments').insert(payload)
+        if(input.id){
+          const {data,error}=await sb.rpc('update_assessment_with_audit',{
+            p_assessment_id:input.id,p_payload:payload,p_condition_codes:selected
+          });
+          if(error) throw error;
+          return data;
+        }
+        const {data,error}=await sb.from('assessments').insert({...payload,owner_id:u.id,client_id:input.client_id})
           .select('id,client_id,assessed_at,assessment_type,skin_type,skin_concerns,other_health_condition,none_of_listed_conditions,allergies,medications,relevant_history,observations,consent_status,consent_recorded_at,skin_profile')
           .single();
         if(error) throw error;
-        const selected=(input.condition_codes||[]).filter(code=>CONDITIONS.some(c=>c[0]===code));
         if(selected.length){
           const rows=selected.map(code=>({owner_id:u.id,assessment_id:data.id,condition_code:code,condition_label_snapshot:CONDITIONS.find(c=>c[0]===code)[1]}));
           const saved=await sb.from('assessment_health_conditions').insert(rows);
