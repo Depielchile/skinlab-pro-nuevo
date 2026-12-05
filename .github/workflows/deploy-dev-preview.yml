@@ -32,9 +32,12 @@ jobs:
         run: |
           mkdir -p site/dev-preview
           cp devsrc/dev/index.html site/dev-preview/index.html
+          cp devsrc/dev/skinlab-clients.html site/dev-preview/clients.html
+          cp devsrc/dev/clients-adapter.js site/dev-preview/clients-adapter.js
           cat > site/dev-preview/README.txt <<'EOF'
           SKINLAB PRO — Entorno de prueba aislado.
           La aplicación principal en la raíz del sitio se conserva desde main.
+          Módulo Clientes DEV: /dev-preview/clients.html.
           Utiliza exclusivamente usuarios y datos ficticios.
           EOF
 
