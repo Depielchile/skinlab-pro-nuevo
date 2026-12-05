@@ -18,7 +18,7 @@
   }
 
   function toLegacy(row) {
-    const extra = parseLegacyNotes(row.general_notes);
+    const extra = row.profile_data && typeof row.profile_data === 'object' ? row.profile_data : parseLegacyNotes(row.general_notes);
     return {
       id: row.id,
       name: row.full_name || [row.first_name, row.last_name].filter(Boolean).join(' '),
@@ -51,7 +51,8 @@
       phone: String(client.phone || '').trim() || null,
       email: String(client.email || '').trim() || null,
       birth_date: client.birth || null,
-      general_notes: JSON.stringify(extra),
+      general_notes: client.general_notes || null,
+      profile_data: extra,
       status: client.status === 'Archivada' ? 'archived' : 'active'
     };
   }
@@ -71,7 +72,7 @@
         const user = await currentUser(supabase);
         const { data, error } = await supabase
           .from('clients')
-          .select('id,owner_id,full_name,first_name,last_name,phone,email,birth_date,general_notes,status,created_at,updated_at')
+          .select('id,owner_id,full_name,first_name,last_name,phone,email,birth_date,general_notes,profile_data,status,created_at,updated_at')
           .eq('owner_id', user.id)
           .order('created_at', { ascending: false });
         if (error) throw error;
