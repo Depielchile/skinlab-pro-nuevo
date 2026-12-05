@@ -89,7 +89,7 @@
           query = supabase.from('clients').insert(payload);
         }
         const { data, error } = await query
-          .select('id,owner_id,full_name,first_name,last_name,phone,email,birth_date,general_notes,status,created_at,updated_at')
+          .select('id,owner_id,full_name,first_name,last_name,phone,email,birth_date,general_notes,profile_data,status,created_at,updated_at')
           .single();
         if (error) throw error;
         return toLegacy(data);
