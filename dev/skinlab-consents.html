@@ -33,7 +33,33 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),cfg=window.SKINLAB_SUPABASE_DEV;
 if(!cfg||!window.supabase){$('authMsg').textContent='No se pudo cargar la configuración de desarrollo.';return}
-const sb=window.supabase.createClient(cfg.url,cfg.publishableKey);let clients=[],consents=[],templates=[],signatureDrawn=false;const pad=$('signaturePad'),ctx=pad.getContext('2d');function sizePad(){const ratio=Math.max(window.devicePixelRatio||1,1),w=pad.clientWidth,h=170;pad.width=w*ratio;pad.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.strokeStyle='#302820';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';}sizePad();let drawing=false,last=null;pad.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;last={x:e.offsetX,y:e.offsetY};pad.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(last.x,last.y);});pad.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p={x:e.offsetX,y:e.offsetY};ctx.lineTo(p.x,p.y);ctx.stroke();last=p;signatureDrawn=true;$('signatureStatus').textContent='Firma dibujada';$('signature').value=pad.toDataURL('image/png');});function stopDraw(){drawing=false;last=null;if(signatureDrawn)$('signature').value=pad.toDataURL('image/png');}pad.addEventListener('pointerup',stopDraw);pad.addEventListener('pointercancel',stopDraw);pad.addEventListener('pointerleave',e=>{if(drawing&&e.buttons===0)stopDraw()});$('clearSignature').addEventListener('click',()=>{ctx.clearRect(0,0,pad.width,pad.height);signatureDrawn=false;$('signature').value='';$('signatureStatus').textContent='Firma pendiente';});
+const sb=window.supabase.createClient(cfg.url,cfg.publishableKey);let clients=[],consents=[],templates=[],signatureDrawn=false;
+const pad=$('signaturePad'),ctx=pad.getContext('2d');
+let drawing=false;
+function sizePad(){
+ const ratio=Math.max(window.devicePixelRatio||1,1),w=pad.clientWidth||300,h=170;
+ pad.width=Math.round(w*ratio);pad.height=Math.round(h*ratio);
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ ctx.strokeStyle='#302820';ctx.fillStyle='#302820';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
+}
+sizePad();
+function point(e){const r=pad.getBoundingClientRect();return {x:(e.clientX-r.left)*(pad.clientWidth/r.width),y:(e.clientY-r.top)*(pad.clientHeight/r.height)};}
+pad.addEventListener('pointerdown',e=>{
+ e.preventDefault();drawing=true;
+ try{pad.setPointerCapture(e.pointerId)}catch(_){}
+ const p=point(e);ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.moveTo(p.x,p.y);
+ signatureDrawn=true;$('signatureStatus').textContent='Firma dibujada';$('signature').value=pad.toDataURL('image/png');
+});
+pad.addEventListener('pointermove',e=>{
+ if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.moveTo(p.x,p.y);
+ $('signature').value=pad.toDataURL('image/png');
+});
+function stopDraw(){if(!drawing)return;drawing=false;if(signatureDrawn)$('signature').value=pad.toDataURL('image/png');}
+pad.addEventListener('pointerup',stopDraw);pad.addEventListener('pointercancel',stopDraw);pad.addEventListener('lostpointercapture',stopDraw);
+$('clearSignature').addEventListener('click',()=>{
+ ctx.clearRect(0,0,pad.width,pad.height);signatureDrawn=false;$('signature').value='';$('signatureStatus').textContent='Firma pendiente';
+});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=(id,msg,kind='')=>{$(id).textContent=msg;$(id).className='status '+kind};
 const titles={evaluation:'Consentimiento para evaluación y ficha',treatment:'Consentimiento informado para procedimiento estético',clinical_photography:'Autorización de fotografía clínica',marketing_photography:'Autorización de uso de imágenes con fines comerciales'};
