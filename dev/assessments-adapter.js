@@ -24,9 +24,14 @@
     return {
       async clients() {
         const u=await userOf(sb);
-        const {data,error}=await sb.from('clients').select('id,full_name,status').eq('owner_id',u.id).eq('status','active').order('full_name');
+        const {data,error}=await sb.from('clients')
+          .select('id,full_name,status')
+          .eq('owner_id',u.id)
+          .order('full_name');
         if(error) throw error;
-        return data||[];
+        // El módulo Clientes considera activa toda ficha cuyo estado no sea "archived".
+        // Aplicamos exactamente el mismo criterio aquí.
+        return (data||[]).filter(client=>client.status!=='archived');
       },
       async list() {
         const u=await userOf(sb);
