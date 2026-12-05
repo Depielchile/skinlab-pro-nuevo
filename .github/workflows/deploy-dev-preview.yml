@@ -36,11 +36,13 @@ jobs:
           cp devsrc/dev/clients-adapter.js site/dev-preview/clients-adapter.js
           cp devsrc/dev/skinlab-assessments.html site/dev-preview/assessments.html
           cp devsrc/dev/assessments-adapter.js site/dev-preview/assessments-adapter.js
+          cp devsrc/dev/skinlab-consents.html site/dev-preview/consents.html
           cat > site/dev-preview/README.txt <<'EOF'
           SKINLAB PRO — Entorno de prueba aislado.
           La aplicación principal en la raíz del sitio se conserva desde main.
           Módulo Clientes DEV: /dev-preview/clients.html.
           Módulo Evaluaciones DEV: /dev-preview/assessments.html.
+          Módulo Consentimientos DEV: /dev-preview/consents.html.
           Utiliza exclusivamente usuarios y datos ficticios.
           EOF
 
