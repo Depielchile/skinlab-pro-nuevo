@@ -345,7 +345,7 @@ views.expenses=function(){
 };
 function openExpense(eid){
  let x=(db.expenses||[]).find(z=>z.id===eid)||{},categories=['Arriendo','Servicios básicos','Internet y telefonía','Insumos y materiales','Aparatología y mantención','Publicidad y marketing','Honorarios y remuneraciones','Transporte','Comisiones y gastos bancarios','Impuestos y permisos','Capacitación','Otros'];
- modal(eid?'Editar gasto':'Registrar gasto','<form onsubmit="saveExpense(event,\''+eid+'\')"><div class="formgrid">'
+ modal(eid?'Editar gasto':'Registrar gasto','<form onsubmit="return saveExpense(this,\''+eid+'\')"><div class="formgrid">'
  +'<div class="field"><label>Descripción *</label><input name="description" required maxlength="100" value="'+esc(x.description||'')+'" placeholder="Ej. Arriendo del gabinete"></div>'
  +'<div class="field"><label>Monto (CLP) *</label><input name="amount" type="number" min="1" step="1" required value="'+(x.amount??'')+'" placeholder="Ej. 350000"></div>'
  +'<div class="field"><label>Fecha *</label><input name="date" type="date" required value="'+esc(x.date||new Date().toISOString().slice(0,10))+'"></div>'
@@ -356,9 +356,8 @@ function openExpense(eid){
  +'<div class="field"><label>Comprobante / referencia</label><input name="reference" value="'+esc(x.reference||'')+'" placeholder="N.º de boleta, factura o referencia"></div>'
  +'<div class="field full"><label>Notas</label><textarea name="notes" rows="2">'+esc(x.notes||'')+'</textarea></div></div><div class="notice">Control interno: no determina por sí solo el tratamiento tributario ni reemplaza los respaldos contables.</div><button class="btn" type="submit">Guardar gasto</button></form>');
 }
-function saveExpense(e,eid){
- if(e&&e.preventDefault)e.preventDefault();
- const form=(e&&(e.currentTarget||e.target));
+function saveExpense(form,eid){
+ if(!form||!form.elements){alert('No se pudo leer el formulario.');return false}
  if(!form){alert('No se pudo leer el formulario. Cierra la ventana y vuelve a intentarlo.');return false}
  const get=n=>form.elements.namedItem(n)?.value??'';
  const f={description:String(get('description')).trim(),amount:Number(get('amount')),date:get('date'),kind:get('kind')||'Variable',category:get('category')||'Otros',method:get('method'),recurring:get('recurring')||'No',reference:String(get('reference')).trim(),notes:String(get('notes')).trim()};
