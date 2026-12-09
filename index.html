@@ -496,7 +496,9 @@ views.reports=()=>{
   let g=serviceGroups[key]||(serviceGroups[key]={name:String(plan.name||'Tratamiento sin nombre').trim(),sessions:0,revenue:0,directCost:0,laborCost:0,minutes:0});
   g.sessions++;
   g.revenue+=planTax(plan).gross/Math.max(1,Number(plan.plannedSessions)||1);
-  g.directCost+=Number(session.inventoryCost??inventorySessionCost(session.inventoryUsage||[]))||0;\n  g.laborCost+=Number(session.laborCost??sessionLaborCost(session))||0;\n  g.minutes+=Number(session.durationMinutes||0);
+  g.directCost+=Number(session.inventoryCost??inventorySessionCost(session.inventoryUsage||[]))||0;
+  g.laborCost+=Number(session.laborCost??sessionLaborCost(session))||0;
+  g.minutes+=Number(session.durationMinutes||0);
  });
  let serviceProfitability=Object.values(serviceGroups).map(g=>({...g,totalDirectCost:g.directCost+g.laborCost,contribution:g.revenue-g.directCost-g.laborCost,margin:g.revenue>0?(g.revenue-g.directCost-g.laborCost)/g.revenue*100:0})).sort((a,b)=>b.contribution-a.contribution);
  let cashNet=received-expenseTotal;
