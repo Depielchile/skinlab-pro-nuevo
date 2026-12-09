@@ -1,8 +1,9 @@
-const CACHE_NAME = "skinlab-pro-shell-v2";
+const CACHE_NAME = "skinlab-pro-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./assets/skinlab-lotus-v3.png",
   "./icon-192.png",
   "./icon-512.png",
   "./hero-skin.jpg",

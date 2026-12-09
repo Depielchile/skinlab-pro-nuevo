@@ -16,8 +16,8 @@
   "theme_color": "#f4efe8",
   "icons": [
     {
-      "src": "./assets/skinlab-logo-v2.png",
-      "sizes": "96x96",
+      "src": "./assets/skinlab-lotus-v3.png",
+      "sizes": "64x64",
       "type": "image/png",
       "purpose": "any"
     }
