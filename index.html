@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f4efe8">
 <meta name="description" content="SKINLAB PRO — gestión profesional de cosmetología y cuidado de la piel.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="128x128" href="./assets/skinlab-logo.png">
+<link rel="apple-touch-icon" href="./assets/skinlab-logo.png">
 <title>SKINLAB PRO</title>
 <style>
 :root{--bg:#f5f0e8;--paper:#fffdf9;--sand:#e8ddcf;--gold:#b08b50;--ink:#302820;--muted:#81766a;--line:#e9dfd3;--green:#747b5c;--red:#a85f55;--shadow:0 10px 32px #51432b12}
@@ -160,13 +160,14 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacin
 }
 @media(min-width:851px){.more-menu{display:none!important}}
 
+.mark{border:0;border-radius:10px;width:48px;height:48px;object-fit:contain;display:block;flex:0 0 48px}
 </style>
 
 <style>.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:10px}.checkitem{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;color:var(--ink,#494238)}.checkitem input{margin-top:3px;accent-color:#9b815b;flex:0 0 auto}@media(max-width:600px){.checkgrid{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="mark" aria-label="Símbolo botánico SKINLAB PRO"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M24 39V16M24 26C13 26 8 20 8 11c10 0 16 5 16 15ZM24 31c11 0 16-6 16-15-10 0-16 5-16 15ZM24 16c-5-4-6-9 0-14 6 5 5 10 0 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>SKINLAB PRO</b><small>PROFESSIONAL SKINCARE MANAGEMENT</small></div></div><div class="topright"><span class="status">ESPACIO DE TRABAJO PERSONAL</span></div></header>
+<header class="top"><div class="brand"><img class="mark" src="./assets/skinlab-logo.png" alt="Logo SKINLAB PRO"><div><b>SKINLAB PRO</b><small>PROFESSIONAL SKINCARE MANAGEMENT</small></div></div><div class="topright"><span class="status">ESPACIO DE TRABAJO PERSONAL</span></div></header>
 <div class="layout">
 <aside class="side"><div class="navlabel">ESPACIO PROFESIONAL</div><nav class="nav" id="sidenav"></nav><div class="sidefoot">Versión inicial · Datos guardados en este navegador.<br><b>SKINLAB PRO</b></div></aside>
 <main class="main" id="main"></main>
