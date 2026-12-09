@@ -366,9 +366,10 @@ function saveExpense(form,eid){
  if(!f.date){alert('Selecciona la fecha del gasto.');form.elements.namedItem('date')?.focus();return false}
  db.expenses=db.expenses||[];
  try{
-  if(eid){let x=db.expenses.find(z=>z.id===eid);if(!x){alert('No se encontró el gasto que intentas editar.');return false}Object.assign(x,f,{amount:f.amount,updatedAt:new Date().toISOString()})}
-  else db.expenses.push({id:id(),...f,createdAt:new Date().toISOString()});
-  save();closeModal();render();toast(eid?'Gasto actualizado':'Gasto registrado');return false;
+  let existing=eid?db.expenses.find(z=>String(z.id)===String(eid)):null;
+  if(existing){Object.assign(existing,f,{amount:f.amount,updatedAt:new Date().toISOString()})}
+  else db.expenses.push({id:id(),...f,amount:f.amount,createdAt:new Date().toISOString()});
+  save();closeModal();render();toast(existing?'Gasto actualizado':'Gasto registrado');return false;
  }catch(err){console.error('Error al guardar gasto',err);alert('No se pudo guardar el gasto en este dispositivo. No cierres la ventana; revisa el espacio disponible o la conexión e inténtalo nuevamente.');return false}
 }
 function deleteExpense(eid){
