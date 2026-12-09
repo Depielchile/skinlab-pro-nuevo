@@ -354,14 +354,23 @@ function openExpense(eid){
  +'<div class="field"><label>Medio de pago</label><select name="method"><option value="">No indicado</option>'+['Efectivo','Transferencia','Débito','Crédito','Otro'].map(v=>'<option '+(x.method===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'
  +'<div class="field"><label>¿Es recurrente?</label><select name="recurring"><option '+(x.recurring==='No'?'selected':'')+'>No</option><option '+(x.recurring==='Sí'?'selected':'')+'>Sí</option></select></div>'
  +'<div class="field"><label>Comprobante / referencia</label><input name="reference" value="'+esc(x.reference||'')+'" placeholder="N.º de boleta, factura o referencia"></div>'
- +'<div class="field full"><label>Notas</label><textarea name="notes" rows="2">'+esc(x.notes||'')+'</textarea></div></div><div class="notice">Control interno: no determina por sí solo el tratamiento tributario ni reemplaza los respaldos contables.</div><button class="btn">Guardar gasto</button></form>');
+ +'<div class="field full"><label>Notas</label><textarea name="notes" rows="2">'+esc(x.notes||'')+'</textarea></div></div><div class="notice">Control interno: no determina por sí solo el tratamiento tributario ni reemplaza los respaldos contables.</div><button class="btn" type="submit">Guardar gasto</button></form>');
 }
 function saveExpense(e,eid){
- e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),amount=Number(f.amount);
- if(!Number.isFinite(amount)||amount<=0){alert('Ingresa un monto válido.');return}
- if(eid){let x=db.expenses.find(z=>z.id===eid);if(!x)return;Object.assign(x,f,{amount})}
- else db.expenses.push({id:id(),...f,amount,createdAt:new Date().toISOString()});
- save();closeModal();render();toast(eid?'Gasto actualizado':'Gasto registrado');
+ if(e&&e.preventDefault)e.preventDefault();
+ const form=(e&&(e.currentTarget||e.target));
+ if(!form){alert('No se pudo leer el formulario. Cierra la ventana y vuelve a intentarlo.');return false}
+ const get=n=>form.elements.namedItem(n)?.value??'';
+ const f={description:String(get('description')).trim(),amount:Number(get('amount')),date:get('date'),kind:get('kind')||'Variable',category:get('category')||'Otros',method:get('method'),recurring:get('recurring')||'No',reference:String(get('reference')).trim(),notes:String(get('notes')).trim()};
+ if(!f.description){alert('Escribe la descripción del gasto.');form.elements.namedItem('description')?.focus();return false}
+ if(!Number.isFinite(f.amount)||f.amount<=0){alert('Ingresa un monto válido mayor que cero.');form.elements.namedItem('amount')?.focus();return false}
+ if(!f.date){alert('Selecciona la fecha del gasto.');form.elements.namedItem('date')?.focus();return false}
+ db.expenses=db.expenses||[];
+ try{
+  if(eid){let x=db.expenses.find(z=>z.id===eid);if(!x){alert('No se encontró el gasto que intentas editar.');return false}Object.assign(x,f,{amount:f.amount,updatedAt:new Date().toISOString()})}
+  else db.expenses.push({id:id(),...f,createdAt:new Date().toISOString()});
+  save();closeModal();render();toast(eid?'Gasto actualizado':'Gasto registrado');return false;
+ }catch(err){console.error('Error al guardar gasto',err);alert('No se pudo guardar el gasto en este dispositivo. No cierres la ventana; revisa el espacio disponible o la conexión e inténtalo nuevamente.');return false}
 }
 function deleteExpense(eid){
  let x=db.expenses.find(z=>z.id===eid);if(!x)return;
