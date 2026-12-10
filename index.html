@@ -489,7 +489,8 @@ function deleteTreatment(pid){
 let p=db.treatments.find(x=>x.id===pid);if(!p)return;
 let payments=(db.payments||[]).filter(x=>x.planId===pid),paid=payments.reduce((sum,x)=>sum+Number(x.amount||0),0);
 let usages=(p.sessions||[]).flatMap(s=>s.inventoryUsage||[]),units=usages.reduce((sum,u)=>sum+Number(u.quantity||0),0);
-let detail='Se eliminará el plan \"'+p.name+'\", sus '+(p.sessions||[]).length+' sesiones y '+payments.length+' registros de pago'+(paid?' por '+money(paid):'')+'.';
+let linkedAppointments=(db.appointments||[]).filter(a=>a.planId===pid);
+let detail='Se eliminará el plan \"'+p.name+'\", sus '+(p.sessions||[]).length+' sesiones, '+payments.length+' registros de pago y '+linkedAppointments.length+' controles automáticos de Agenda'+(paid?' por '+money(paid):'')+'.';
 if(usages.length)detail+=' Se devolverán al inventario '+units+' unidades o unidades equivalentes de los productos consumidos.';
 detail+=' Esta acción no se puede deshacer. ¿Deseas continuar?';
 if(!confirm(detail))return;
@@ -498,6 +499,7 @@ for(let u of usages){let product=db.inventory.find(x=>x.id===u.productId);if(pro
 let client=clientName(p.clientId),prefix='Uso en tratamiento · '+client+' · '+p.name+' · Sesión ';
 db.inventoryMovements=db.inventoryMovements.filter(m=>!(m.type==='Salida'&&String(m.reason||'').startsWith(prefix)));
 db.payments=(db.payments||[]).filter(x=>x.planId!==pid);
+db.appointments=(db.appointments||[]).filter(a=>a.planId!==pid);
 db.treatments=db.treatments.filter(x=>x.id!==pid);
 save();render();toast('Plan eliminado'+(usages.length?' · Stock restaurado':''));
 }
