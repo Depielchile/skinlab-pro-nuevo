@@ -167,6 +167,18 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacin
 </style>
 
 <style>.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:10px}.checkitem{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;color:var(--ink,#494238)}.checkitem input{margin-top:3px;accent-color:#9b815b;flex:0 0 auto}@media(max-width:600px){.checkgrid{grid-template-columns:1fr}}</style>
+<style>
+/* Ajustes de legibilidad para selectores en formularios móviles */
+.field .checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.field .checkitem{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px 11px;border:1px solid #e5ddd2;border-radius:9px;background:#fffdfa;font-size:13px;line-height:1.35;font-weight:500}
+.field .checkitem input{width:18px;min-width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:#9b815b}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;background:#f3eee6;border-left:3px solid var(--gold);border-radius:8px}
+.equipment-option{display:flex;align-items:center;gap:10px;min-width:0;min-height:46px;padding:8px 10px;background:#fffdfa;border:1px solid #e5ddd2;border-radius:8px;font-size:13px!important;line-height:1.3;font-weight:500!important}
+.equipment-option input{width:18px!important;min-width:18px;height:18px;margin:0;flex:0 0 18px;accent-color:#9b815b}
+.equipment-option span{min-width:0;overflow-wrap:anywhere}
+.equipment-other-label{display:block;margin:12px 0 5px;font-size:12px;color:#665e55;font-weight:650}
+@media(max-width:600px){.field .checkgrid{grid-template-columns:1fr}.equipment-grid{grid-template-columns:1fr;gap:7px}.equipment-option{min-height:42px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -313,8 +325,23 @@ function drawClients(){let q=(document.getElementById('clientsearch')?.value||''
 function modal(title,body){document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div>${body}</div></div>`}
 function closeModal(){document.getElementById('modalroot').innerHTML=''}
 function optsClients(selected=''){return `<option value="">Seleccionar clienta</option>`+db.clients.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
-function openClient(cid=''){let c=db.clients.find(x=>x.id===cid)||{};modal(cid?'Editar clienta':'Nueva clienta',`<form onsubmit="saveClient(event,'${cid}')"><div class="formgrid"><div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(c.name||'')}"></div><div class="field"><label>Fecha de nacimiento</label><input type="date" name="birth" value="${esc(c.birth||'')}"></div><div class="field"><label>Teléfono</label><input name="phone" value="${esc(c.phone||'')}" placeholder="+56 9..."></div><div class="field"><label>Correo</label><input name="email" type="email" value="${esc(c.email||'')}"></div><div class="field"><label>Ciudad</label><input name="city" value="${esc(c.city||'')}"></div><div class="field"><label>Estado</label><select name="status"><option ${c.status==='Activa'?'selected':''}>Activa</option><option ${c.status==='Archivada'?'selected':''}>Archivada</option></select></div><div class="field full"><label>Alergias o sensibilidades declaradas</label><textarea name="allergies">${esc(c.allergies||'')}</textarea></div><div class="field full"><label>Antecedentes / medicamentos informados</label><textarea name="history">${esc(c.history||'')}</textarea></div><div class="field full"><label>Observaciones</label><textarea name="notes">${esc(c.notes||'')}</textarea></div></div><div class="notice">Registra únicamente información necesaria y con consentimiento de la clienta.</div><button class="btn">Guardar ficha</button></form>`)}
-function saveClient(e,cid){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(cid){Object.assign(db.clients.find(c=>c.id===cid),f,{updated:date()})}else db.clients.push({id:id(),...f,created:date()});save();closeModal();render();toast('Ficha guardada correctamente')}
+function openClient(cid=''){
+ let c=db.clients.find(x=>x.id===cid)||{};
+ const healthOptions=['Hipertensión arterial (presión alta)','Diabetes tipo 1','Diabetes tipo 2','Resistencia a la insulina','Dislipidemia / colesterol o triglicéridos altos','Enfermedad tiroidea','Enfermedad cardiovascular','Enfermedad renal','Enfermedad hepática','Enfermedad autoinmune','Epilepsia','Cáncer actual o antecedente oncológico','Alteraciones de coagulación','Uso de anticoagulantes','Inmunosupresión','Embarazo','Lactancia'];
+ modal(cid?'Editar clienta':'Nueva clienta',`<form onsubmit="saveClient(event,'${cid}')"><div class="formgrid">
+ <div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(c.name||'')}"></div>
+ <div class="field"><label>Fecha de nacimiento</label><input type="date" name="birth" value="${esc(c.birth||'')}"></div>
+ <div class="field"><label>Teléfono</label><input name="phone" value="${esc(c.phone||'')}" placeholder="+56 9..."></div>
+ <div class="field"><label>Correo</label><input name="email" type="email" value="${esc(c.email||'')}"></div>
+ <div class="field"><label>Ciudad</label><input name="city" value="${esc(c.city||'')}"></div>
+ <div class="field"><label>Estado de ficha</label><select name="status"><option ${c.status==='Activa'?'selected':''}>Activa</option><option ${c.status==='Archivada'?'selected':''}>Archivada</option></select></div>
+ <div class="field full"><label>Estado de salud · antecedentes declarados</label><p class="subtle">Marca solo lo que la clienta informa. No corresponde a un diagnóstico médico.</p><div class="checkgrid">${healthOptions.map(x=>`<label class="checkitem"><input type="checkbox" name="healthConditions" value="${esc(x)}" ${(c.healthConditions||[]).includes(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>
+ <div class="field full"><label>Otros antecedentes / medicamentos informados</label><textarea name="history" placeholder="Detalle de otros antecedentes y medicamentos declarados...">${esc(c.history||'')}</textarea></div>
+ <div class="field full"><label>Alergias o sensibilidades declaradas</label><textarea name="allergies">${esc(c.allergies||'')}</textarea></div>
+ <div class="field full"><label>Observaciones</label><textarea name="notes">${esc(c.notes||'')}</textarea></div></div>
+ <div class="notice">Registra únicamente información necesaria, declarada por la clienta y con su consentimiento.</div><button class="btn">Guardar ficha</button></form>`);
+}
+function saveClient(e,cid){e.preventDefault();let fd=new FormData(e.target),f=Object.fromEntries(fd);f.healthConditions=fd.getAll('healthConditions');if(cid){Object.assign(db.clients.find(c=>c.id===cid),f,{updated:date()})}else db.clients.push({id:id(),...f,created:date()});save();closeModal();render();toast('Ficha guardada correctamente')}
 function clientDetail(cid){let c=db.clients.find(x=>x.id===cid);if(!c)return;let as=db.assessments.filter(x=>x.clientId===cid),ts=db.treatments.filter(x=>x.clientId===cid),rs=db.routines.filter(x=>x.clientId===cid);modal('Ficha de '+esc(c.name),`<div class="notice">Ficha personal · ${esc(c.status||'Activa')} · Registro ${esc(c.created||'')}</div><div class="formgrid"><div><b>Contacto</b><p>${esc(c.phone||'—')}<br>${esc(c.email||'—')}<br>${esc(c.city||'')}</p></div><div><b>Fecha de nacimiento</b><p>${esc(c.birth||'No informada')}</p></div><div class="full"><b>Alergias / sensibilidades</b><p>${esc(c.allergies||'Sin información')}</p></div><div class="full"><b>Antecedentes informados</b><p>${esc(c.history||'Sin información')}</p></div><div class="full"><b>Observaciones</b><p>${esc(c.notes||'—')}</p></div></div><hr><p><b>${as.length}</b> evaluaciones · <b>${ts.length}</b> tratamientos · <b>${rs.length}</b> rutinas</p><div class="actions"><button class="btn small" onclick="clientHistory('${cid}')">Ver historial integral</button><button class="btn small" onclick="closeModal();openAssessment('${cid}')">＋ Evaluación</button><button class="btn small" onclick="closeModal();openTreatment('${cid}')">＋ Tratamiento</button><button class="btn secondary small" onclick="closeModal();openRoutine('${cid}')">＋ Rutina</button><button class="btn danger small" onclick="deleteClient('${cid}')">Eliminar ficha</button></div>`)}
 function clientHistory(cid){
 let c=db.clients.find(x=>x.id===cid);if(!c)return;
@@ -592,7 +619,7 @@ function inventorySessionCost(usage){return Number((usage||[]).reduce((sum,u)=>{
 const TREATMENT_EQUIPMENT_OPTIONS=['Paleta ultrasónica','Radiofrecuencia','Ultrasonido','Microdermoabrasión','Dermapen / microneedling','Cabina LED','Alta frecuencia'];
 function equipmentPicker(current=''){
  let raw=String(current||'').split(/[,;\\n]+/).map(x=>x.trim()).filter(Boolean),known=raw.filter(x=>TREATMENT_EQUIPMENT_OPTIONS.includes(x)),other=raw.filter(x=>!TREATMENT_EQUIPMENT_OPTIONS.includes(x)).join(', ');
- return '<div class="field full"><label>Aparatología utilizada</label><div class="notice" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+TREATMENT_EQUIPMENT_OPTIONS.map(x=>'<label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" name="equipmentItem" value="'+esc(x)+'" '+(known.includes(x)?'checked':'')+'> '+esc(x)+'</label>').join('')+'</div><label style="display:block;margin-top:10px">Otra aparatología (opcional)</label><input name="equipmentOther" value="'+esc(other)+'" placeholder="Especificar otra"></div>';
+ return '<div class="field full"><label>Aparatología utilizada</label><div class="equipment-grid">'+TREATMENT_EQUIPMENT_OPTIONS.map(x=>'<label class="equipment-option"><input type="checkbox" name="equipmentItem" value="'+esc(x)+'" '+(known.includes(x)?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div><label class="equipment-other-label">Otra aparatología (opcional)</label><input name="equipmentOther" value="'+esc(other)+'" placeholder="Especificar otra"></div>';
 }
 function readEquipmentSelection(form){
  let fd=new FormData(form),selected=fd.getAll('equipmentItem'),other=String(fd.get('equipmentOther')||'').trim();
