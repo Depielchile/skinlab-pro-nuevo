@@ -547,7 +547,23 @@ if(!Number.isFinite(qty)||qty<=0)throw new Error('Indica una cantidad válida pa
 if(qty>Number(p.stock||0))throw new Error('Stock insuficiente de '+p.name+'. Disponible: '+p.stock+' '+(p.unit||'unidad')+'.');
 let unitCost=Number(p.cost)||0;usage.push({productId:pid,name:p.name,quantity:qty,unit:p.unit||'unidad',unitCost,cost:Number((qty*unitCost).toFixed(2))});}
 return usage}
-function applyInventoryUsage(usage,plan,sessionNumber,dateValue){if(!usage||!usage.length)return;db.inventoryMovements=db.inventoryMovements||[];for(let u of usage){let p=db.inventory.find(x=>x.id===u.productId);if(!p||Number(p.stock||0)<u.quantity)throw new Error('El stock de '+u.name+' cambió. Revisa el inventario e intenta nuevamente.');p.stock=Number((Number(p.stock||0)-u.quantity).toFixed(2));db.inventoryMovements.push({id:id(),productId:p.id,type:'Salida',quantity:u.quantity,date:dateValue||new Date().toISOString().slice(0,10),reason:'Uso en tratamiento · '+clientName(plan.clientId)+' · '+plan.name+' · Sesión '+sessionNumber,stockAfter:p.stock});}}
+function applyInventoryUsage(usage,plan,sessionNumber,dateValue){
+ if(!usage||!usage.length)return;
+ db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
+ // Validar todos los productos antes de modificar cualquiera: evita descuentos parciales.
+ const checked=usage.map(u=>{
+  let p=db.inventory.find(x=>x.id===u.productId),qty=Number(u.quantity);
+  if(!p)throw new Error('El producto '+u.name+' ya no existe en el inventario. No se descontó ningún producto.');
+  if(!Number.isFinite(qty)||qty<=0)throw new Error('La cantidad de '+u.name+' no es válida. No se descontó ningún producto.');
+  if(Number(p.stock||0)<qty)throw new Error('Stock insuficiente de '+u.name+'. Disponible: '+p.stock+' '+(p.unit||'unidad')+'. No se descontó ningún producto.');
+  return {product:p,quantity:qty};
+ });
+ const reason='Uso en tratamiento · '+clientName(plan.clientId)+' · '+plan.name+' · Sesión '+sessionNumber;
+ for(const item of checked){
+  const p=item.product;p.stock=Number((Number(p.stock||0)-item.quantity).toFixed(2));
+  db.inventoryMovements.push({id:id(),productId:p.id,type:'Salida',quantity:item.quantity,date:dateValue||new Date().toISOString().slice(0,10),reason,stockAfter:p.stock});
+ }
+}
 function sessionLaborCost(session){let minutes=Number(session?.durationMinutes||0),rate=Number(db.settings?.hourlyRate||0);return Number((minutes/60*rate).toFixed(2))}
 function nextControlFromFrequency(start,frequency){
  let m=String(frequency||'').toLowerCase().match(/cada\\s+(\\d+)\\s*(d[ií]as?|semanas?|meses?)/i);if(!m)return '';
