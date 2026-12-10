@@ -184,6 +184,16 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacin
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
+window.addEventListener('error',function(ev){
+ let box=document.getElementById('skinlab-runtime-error');
+ if(!box){box=document.createElement('div');box.id='skinlab-runtime-error';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;top:90px;background:#fff1f0;border:2px solid #a85f55;border-radius:12px;padding:14px;color:#542d29;font:14px/1.4 system-ui;max-height:45vh;overflow:auto';document.body.appendChild(box)}
+ box.textContent='Error al iniciar SKINLAB PRO: '+(ev.message||'Error JavaScript')+' · línea '+(ev.lineno||'?')+'. Envía una captura de este mensaje.';
+});
+window.addEventListener('unhandledrejection',function(ev){
+ let box=document.getElementById('skinlab-runtime-error');
+ if(!box){box=document.createElement('div');box.id='skinlab-runtime-error';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;top:90px;background:#fff1f0;border:2px solid #a85f55;border-radius:12px;padding:14px;color:#542d29;font:14px/1.4 system-ui;max-height:45vh;overflow:auto';document.body.appendChild(box)}
+ box.textContent='Error al iniciar SKINLAB PRO: '+(ev.reason?.message||String(ev.reason)||'Promesa rechazada')+'. Envía una captura de este mensaje.';
+});
 const KEY='skinlabpro_v1';
 const starterIngredients=[
 ['Ácido hialurónico','Humectante','Ayuda a retener agua en la superficie cutánea.','Depende del peso molecular y la formulación.'],
