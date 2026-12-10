@@ -269,7 +269,7 @@ function dashboardAlerts(){
  const lowStock=(db.inventory||[]).filter(p=>Number(p.stock||0)<=Number(p.minStock||0));
  const pendingPlans=(db.treatments||[]).filter(p=>Math.max(0,planTax(p).gross-planPaid(p.id))>0);
  const cards=[
-  {label:'Citas próximas',value:upcoming.length,detail:upcoming.slice(0,3).map(a=>agendaDate(a.date)+' · '+(a.time||'Sin hora')+' · '+clientName(a.clientId)).join('<br>')||'No hay citas próximas.',page:'appointments',action:'Abrir agenda'},
+  {label:'Citas próximas',value:upcoming.length,detail:upcoming.slice(0,3).map(a=>esc(agendaDate(a.date))+' · '+esc(a.time||'Sin hora')+' · '+esc(clientName(a.clientId))).join('<br>')||'No hay citas próximas.',page:'appointments',action:'Abrir agenda'},
   {label:'Gastos pendientes',value:pendingExpenses.length,detail:pendingExpenses.slice(0,2).map(x=>esc(x.description)+' · '+money(x.amount)).join('<br>')||'No tienes gastos pendientes.',page:'expenses',action:'Revisar gastos'},
   {label:'Stock bajo',value:lowStock.length,detail:lowStock.slice(0,2).map(p=>esc(p.name)+' · '+Number(p.stock||0)+' '+esc(p.unit||'unidades')).join('<br>')||'Todos los productos están sobre el mínimo.',page:'inventory',action:'Ver inventario'},
   {label:'Planes con saldo',value:pendingPlans.length,detail:pendingPlans.slice(0,2).map(p=>esc(clientName(p.clientId))+' · '+esc(p.name)+' · '+money(Math.max(0,planTax(p).gross-planPaid(p.id)))).join('<br>')||'No hay saldos pendientes.',page:'treatments',action:'Ver tratamientos'}
