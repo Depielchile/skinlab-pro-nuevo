@@ -557,9 +557,19 @@ function saveAppointmentV23(e){
  let dates=[first];
  if(rule!=='none'){let cursor=first,day=Number(first.slice(8,10));while(true){cursor=appointmentNextDate(cursor,rule,day);if(!cursor||cursor>until)break;dates.push(cursor);if(dates.length>52){alert('La repetición supera el máximo de 52 citas por serie. Acorta el período.');return}}}
  let group=rule==='none'?'':id(),label=({daily:'Diaria',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Mensual'})[rule]||'';
- let created=dates.map((d,i)=>({id:id(),...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,created:date()}));
- db.appointments.push(...created);save();closeModal();render();setTimeout(()=>shareAppointment(created[0].id),100);
- toast(created.length>1?'Se crearon '+created.length+' citas recurrentes':'Cita guardada');
+ let created=[];
+ dates.forEach((d,i)=>{
+  let existing=rule!=='none'?(db.appointments||[]).find(a=>a.clientId===data.clientId&&a.date===d&&(a.time||'')===(data.time||'')&&(a.reason||'')===(data.reason||'')&&!a.recurrenceGroupId):null;
+  if(existing){
+   Object.assign(existing,{...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,updated:date()});
+   created.push(existing);
+  }else{
+   let item={id:id(),...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,created:date()};
+   db.appointments.push(item);created.push(item);
+  }
+ });
+ save();closeModal();render();setTimeout(()=>shareAppointment(created[0].id),100);
+ toast(rule!=='none'?'Serie guardada: '+created.length+' citas (sin duplicar las existentes)':'Cita guardada');
 }
 function googleEventUrl(a){let start=new Date(a.date+'T'+(a.time||'09:00')+':00'),end=new Date(start.getTime()+(Number(a.duration)||60)*60000),fmt=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';let title=(a.reason||'Cita')+' · '+(db.settings?.business||'DEPIELCHILE'),details='Cita de '+clientName(a.clientId)+'. Reservado con '+(db.settings?.professional||'')+'.';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+fmt(start)+'/'+fmt(end)+'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(a.location||db.settings?.business||'')}
 function shareAppointment(aid){let a=db.appointments.find(x=>x.id===aid);if(!a)return;let url=googleEventUrl(a);modal('Cita guardada · compartir invitación',`<div class="notice">La cita quedó registrada en la agenda de SKINLAB PRO. El enlace permite que la clienta agregue el evento a su Google Calendar.</div><div class="actions"><button class="btn" onclick="window.open('${url}','_blank')">Agregar a Google Calendar</button><button class="btn secondary" onclick="shareAppointmentWhatsApp('${aid}')">Compartir por WhatsApp</button><button class="btn secondary" onclick="copyAppointmentLink('${aid}')">Copiar enlace</button></div><p class="subtle">El enlace no sincroniza cambios posteriores ni envía una invitación formal. Para eso conectaremos Google Calendar con autorización.</p>`)}
