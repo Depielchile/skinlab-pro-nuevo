@@ -559,9 +559,9 @@ function saveAppointmentV23(e){
  let group=rule==='none'?'':id(),label=({daily:'Diaria',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Mensual'})[rule]||'';
  let created=[];
  dates.forEach((d,i)=>{
-  let existing=rule!=='none'?(db.appointments||[]).find(a=>a.clientId===data.clientId&&a.date===d&&(a.time||'')===(data.time||'')&&(a.reason||'')===(data.reason||'')&&!a.recurrenceGroupId):null;
+  let existing=rule!=='none'?(db.appointments||[]).find(a=>a.clientId===data.clientId&&a.date===d&&(a.time||'')===(data.time||'')&&!a.recurrenceGroupId):null;
   if(existing){
-   Object.assign(existing,{...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,updated:date()});
+   Object.assign(existing,{...data,reason:data.reason||existing.reason||'',date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,updated:date()});
    created.push(existing);
   }else{
    let item={id:id(),...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,created:date()};
