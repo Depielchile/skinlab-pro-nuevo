@@ -182,6 +182,7 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacin
 <p id="forgotCloudMessage" style="color:#81766a;font-size:13px;margin:10px 0 0"></p><form id="passwordRecoveryForm" style="display:none"><p style="color:#81766a;margin:0 0 16px">Crea una contraseña nueva para tu cuenta de SKINLAB PRO.</p><label style="display:block;margin:12px 0 5px">Nueva contraseña</label><input id="newCloudPassword" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><label style="display:block;margin:12px 0 5px">Confirmar contraseña</label><input id="confirmCloudPassword" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><button type="submit" style="width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#747b5c;color:white;font-weight:700">Guardar nueva contraseña</button><p id="recoveryError" style="color:#a85f55;font-size:13px;margin:12px 0 0"></p></form></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const KEY='skinlabpro_v1';
 const starterIngredients=[
@@ -433,6 +434,7 @@ function deleteAppointment(aid){let a=(db.appointments||[]).find(x=>x.id===aid);
 
 function saveSettings(e){e.preventDefault();db.settings=Object.fromEntries(new FormData(e.target));save();toast('Configuración guardada')}
 function downloadMonthlyExcel(){
+ if(!window.XLSX){toast('No se pudo cargar el generador Excel. Revisa tu conexión e inténtalo otra vez.');return}
  const month=agendaISO().slice(0,7),label=new Date(month+'-15T12:00:00').toLocaleDateString('es-CL',{month:'long',year:'numeric'});
  const payments=(db.payments||[]).filter(x=>String(x.date||'').startsWith(month));
  const expenses=(db.expenses||[]).filter(x=>String(x.date||'').startsWith(month));
@@ -442,21 +444,48 @@ function downloadMonthlyExcel(){
  const received=payments.reduce((a,x)=>a+Number(x.amount||0),0),paid=paidExpenses.reduce((a,x)=>a+Number(x.amount||0),0),pending=pendingExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
  const sessionRows=(db.treatments||[]).flatMap(p=>(p.sessions||[]).filter(se=>String(se.date||'').startsWith(month)).map(se=>({date:se.date,client:clientName(p.clientId),treatment:p.name,number:se.number||'',inventoryCost:Number(se.inventoryCost??inventorySessionCost(se.inventoryUsage||[]))||0,usage:(se.inventoryUsage||[]).map(u=>u.name+' x '+u.quantity+' '+(u.unit||'')).join('; ')})));
  const moneyCell=n=>Math.round(Number(n)||0);
- const sections=[
-  ['RESUMEN FINANCIERO · '+label],
-  [['Indicador','Monto / cantidad'],['Ingresos efectivamente recibidos',received],['Gastos efectivamente pagados',paid],['Flujo neto de caja',received-paid],['Gastos pendientes',pending],['Valor de planes iniciados (no equivale a efectivo)',plans.reduce((a,p)=>a+planTax(p).gross,0)],['Cantidad de pagos',payments.length],['Cantidad de gastos pagados',paidExpenses.length],['Cantidad de gastos pendientes',pendingExpenses.length],['Sesiones realizadas',sessionRows.length],['Costo de insumos consumidos',sessionRows.reduce((a,x)=>a+x.inventoryCost,0)]],
-  ['INGRESOS RECIBIDOS'],
-  [['Fecha','Clienta','Tratamiento','Monto recibido (CLP)','Medio de pago','Referencia'],...payments.map(x=>{let p=(db.treatments||[]).find(z=>z.id===x.planId);return [x.date||'',p?clientName(p.clientId):'Plan no encontrado',p?.name||'',moneyCell(x.amount),x.method||'',x.reference||'']})],
-  ['GASTOS'],
-  [['Fecha del gasto','Fecha de pago','Descripción','Categoría','Tipo','Estado','Monto (CLP)','Medio de pago','Referencia','Notas'],...expenses.map(x=>[x.date||'',x.paymentDate||'',x.description||'',x.category||'',x.kind||'',x.paymentStatus||'Pagado',moneyCell(x.amount),x.method||'',x.reference||'',x.notes||''])],
-  ['PLANES INICIADOS'],
-  [['Fecha de inicio','Clienta','Tratamiento','Sesiones planificadas','Valor del plan (CLP)','Pagado acumulado (CLP)','Saldo (CLP)','Estado'],...plans.map(p=>{let total=planTax(p).gross,paidPlan=planPaid(p.id);return [p.sessions?.[0]?.date||p.created||'',clientName(p.clientId),p.name||'',Number(p.plannedSessions)||1,moneyCell(total),moneyCell(paidPlan),moneyCell(Math.max(0,total-paidPlan)),p.archived?'Archivado':'Activo']})],
-  ['SESIONES E INSUMOS'],
-  [['Fecha','Clienta','Tratamiento','N.º sesión','Costo de insumos (CLP)','Productos utilizados'],...sessionRows.map(x=>[x.date,x.client,x.treatment,x.number,moneyCell(x.inventoryCost),x.usage])]
- ];
- const csvEscape=v=>{let x=String(v??'');return '"'+x.replace(/"/g,'""')+'"'};
- const csv=sections.map(section=>Array.isArray(section[0])?section.map(row=>row.map(csvEscape).join(';')).join('\r\n'):csvEscape(section)).join('\r\n\r\n');
- const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DEPIELCHILE_informe_mensual_'+month+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Informe compatible descargado (CSV)');
+ const wb=XLSX.utils.book_new();
+ const addSheet=(name,rows,widths,currencyCols=[],dateCols=[])=>{
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=widths.map(w=>({wch:w}));
+  ws['!freeze']={xSplit:0,ySplit:1};
+  if(rows.length>1)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:rows[0].length-1}})};
+  currencyCols.forEach(col=>{for(let r=1;r<rows.length;r++){let cell=ws[XLSX.utils.encode_cell({r,c:col})];if(cell&&typeof cell.v==='number')cell.z='"$"#,##0';}});
+  dateCols.forEach(col=>{for(let r=1;r<rows.length;r++){let cell=ws[XLSX.utils.encode_cell({r,c:col})];if(cell&&typeof cell.v==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(cell.v)){cell.t='d';cell.v=new Date(cell.v+'T12:00:00');cell.z='dd-mm-yyyy';}}});
+  XLSX.utils.book_append_sheet(wb,ws,name);
+ };
+ addSheet('Resumen',[
+  ['RESUMEN FINANCIERO · '+label,'MONTO / CANTIDAD'],
+  ['Ingresos efectivamente recibidos',received],
+  ['Gastos efectivamente pagados',paid],
+  ['Flujo neto de caja',received-paid],
+  ['Gastos pendientes',pending],
+  ['Valor de planes iniciados (no equivale a efectivo)',plans.reduce((a,p)=>a+planTax(p).gross,0)],
+  ['Cantidad de pagos',payments.length],
+  ['Cantidad de gastos pagados',paidExpenses.length],
+  ['Cantidad de gastos pendientes',pendingExpenses.length],
+  ['Sesiones realizadas',sessionRows.length],
+  ['Costo de insumos consumidos',sessionRows.reduce((a,x)=>a+x.inventoryCost,0)]
+ ],[54,22],[1]);
+ addSheet('Ingresos',[
+  ['Fecha','Clienta','Tratamiento','Monto recibido (CLP)','Medio de pago','Referencia'],
+  ...payments.map(x=>{let p=(db.treatments||[]).find(z=>z.id===x.planId);return [x.date||'',p?clientName(p.clientId):'Plan no encontrado',p?.name||'',moneyCell(x.amount),x.method||'',x.reference||'']})
+ ],[14,30,24,22,20,28],[3],[0]);
+ addSheet('Gastos',[
+  ['Fecha del gasto','Fecha de pago','Descripción','Categoría','Tipo','Estado','Monto (CLP)','Medio de pago','Referencia','Notas'],
+  ...expenses.map(x=>[x.date||'',x.paymentDate||'',x.description||'',x.category||'',x.kind||'',x.paymentStatus||'Pagado',moneyCell(x.amount),x.method||'',x.reference||'',x.notes||''])
+ ],[16,16,30,22,14,16,20,18,24,34],[6],[0,1]);
+ addSheet('Planes',[
+  ['Fecha de inicio','Clienta','Tratamiento','Sesiones planificadas','Valor del plan (CLP)','Pagado acumulado (CLP)','Saldo (CLP)','Estado'],
+  ...plans.map(p=>{let total=planTax(p).gross,paidPlan=planPaid(p.id);return [p.sessions?.[0]?.date||p.created||'',clientName(p.clientId),p.name||'',Number(p.plannedSessions)||1,moneyCell(total),moneyCell(paidPlan),moneyCell(Math.max(0,total-paidPlan)),p.archived?'Archivado':'Activo']})
+ ],[16,30,24,20,22,24,18,16],[4,5,6],[0]);
+ addSheet('Sesiones',[
+  ['Fecha','Clienta','Tratamiento','N.º sesión','Costo insumos (CLP)','Productos utilizados'],
+  ...sessionRows.map(x=>[x.date,x.client,x.treatment,x.number,moneyCell(x.inventoryCost),x.usage])
+ ],[16,30,24,14,22,52],[4],[0]);
+ wb.Props={Title:'Informe financiero DEPIELCHILE · '+label,Subject:'Ingresos, gastos, planes y sesiones',Author:'DEPIELCHILE'};
+ XLSX.writeFile(wb,'DEPIELCHILE_informe_mensual_'+month+'.xlsx',{compression:true});
+ toast('Informe Excel descargado · 5 hojas');
 }
 function exportData(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skinlab-pro-respaldo.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.clients||!x.ingredients)throw Error();if(confirm('Esto reemplazará los datos locales actuales. ¿Continuar?')){db=x;save();render();toast('Copia importada')}}catch(err){alert('Archivo no válido')}};r.readAsText(f)}
