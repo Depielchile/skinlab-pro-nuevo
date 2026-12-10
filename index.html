@@ -544,7 +544,7 @@ views.reports=()=>{
   g.minutes+=Number(session.durationMinutes||0);
  });
  let serviceProfitability=Object.values(serviceGroups).map(g=>({...g,totalDirectCost:g.directCost+g.laborCost,contribution:g.revenue-g.directCost-g.laborCost,margin:g.revenue>0?(g.revenue-g.directCost-g.laborCost)/g.revenue*100:0})).sort((a,b)=>b.contribution-a.contribution);
- let paidExpenses=expenses.filter(x=>(x.paymentStatus||'Pagado')!=='Pendiente'&&inPeriod(x.paymentDate||x.date));
+ let paidExpenses=(db.expenses||[]).filter(x=>(x.paymentStatus||'Pagado')!=='Pendiente'&&inPeriod(x.paymentDate||x.date));
  let paidExpenseTotal=paidExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
  let unpaidExpenses=expenses.filter(x=>x.paymentStatus==='Pendiente');
  let unpaidExpenseTotal=unpaidExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
