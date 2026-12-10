@@ -455,18 +455,18 @@ function downloadMonthlyExcel(){
   XLSX.utils.book_append_sheet(wb,ws,name);
  };
  addSheet('Resumen',[
-  ['RESUMEN · '+label,'MONTO / CANTIDAD'],
-  ['Ingresos recibidos',received],
-  ['Gastos pagados',paid],
-  ['Flujo neto',received-paid],
-  ['Gastos pendientes',pending],
-  ['Planes iniciados (no efectivo)',plans.reduce((a,p)=>a+planTax(p).gross,0)],
-  ['N.º de pagos',payments.length],
-  ['N.º de gastos pagados',paidExpenses.length],
-  ['N.º de gastos pendientes',pendingExpenses.length],
-  ['Sesiones realizadas',sessionRows.length],
-  ['Costo de insumos',sessionRows.reduce((a,x)=>a+x.inventoryCost,0)]
- ],[34,18],[1]);
+  ['RESUMEN FINANCIERO · '+label],
+  ['Ingresos recibidos: '+money(received)],
+  ['Gastos pagados: '+money(paid)],
+  ['Flujo neto: '+money(received-paid)],
+  ['Gastos pendientes: '+money(pending)],
+  ['Planes iniciados (no efectivo): '+money(plans.reduce((a,p)=>a+planTax(p).gross,0))],
+  ['Cantidad de pagos: '+payments.length],
+  ['Gastos pagados (registros): '+paidExpenses.length],
+  ['Gastos pendientes (registros): '+pendingExpenses.length],
+  ['Sesiones realizadas: '+sessionRows.length],
+  ['Costo de insumos: '+money(sessionRows.reduce((a,x)=>a+x.inventoryCost,0))]
+ ],[42],[ ],[]);
  addSheet('Ingresos',[
   ['Fecha','Clienta','Tratamiento','Monto recibido (CLP)','Medio de pago','Referencia'],
   ...payments.map(x=>{let p=(db.treatments||[]).find(z=>z.id===x.planId);return [x.date||'',p?clientName(p.clientId):'Plan no encontrado',p?.name||'',moneyCell(x.amount),x.method||'',x.reference||'']})
