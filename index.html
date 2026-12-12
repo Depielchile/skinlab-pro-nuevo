@@ -578,7 +578,11 @@ async function uploadClientPhoto(file,clientId,category){
  const {error}=await cloudClient.storage.from('client-photos').upload(objectPath,blob,{contentType:'image/jpeg',upsert:false});
  if(error)throw error;
  const {data:signed,error:signedError}=await cloudClient.storage.from('client-photos').createSignedUrl(objectPath,3600);
- if(signedError)throw signedError;
+ if(signedError){
+  const {error:cleanupError}=await cloudClient.storage.from('client-photos').remove([objectPath]);
+  if(cleanupError)console.error('No se pudo limpiar la fotografía sin URL firmada:',cleanupError);
+  throw signedError;
+ }
  photoUrlCache.set(objectPath,signed.signedUrl);
  return objectPath;
 }
