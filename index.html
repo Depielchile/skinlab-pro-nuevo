@@ -719,8 +719,13 @@ async function saveEditedTreatmentSession(e,pid,sid){
    if(!Number.isFinite(qty)||qty<=0||qty>available)throw new Error('Stock insuficiente de '+u.name+'. Disponible: '+available+' '+(product.unit||'unidad')+'. No se modificó el inventario.');
    nextStock.set(product.id,Number((available-qty).toFixed(2)));
   }
-  let nextMovements=db.inventoryMovements.filter(m=>!(m.type==='Salida'&&m.reason===reason));
-  for(let u of usage)nextMovements.push({id:id(),productId:u.productId,type:'Salida',quantity:Number(u.quantity),date:f.date||new Date().toISOString().slice(0,10),reason,stockAfter:nextStock.get(u.productId)});
+  // Mantener trazabilidad: no borrar movimientos antiguos. Registrar reversos y nuevos consumos.
+  let nextMovements=[...db.inventoryMovements],movementDate=f.date||new Date().toISOString().slice(0,10);
+  for(let [productId,quantity] of oldQuantities){
+   let product=db.inventory.find(x=>x.id===productId);
+   nextMovements.push({id:id(),productId,type:'Entrada',quantity:Number(quantity),date:movementDate,reason:'Reverso de edición · '+reason,stockAfter:Number(product.stock||0)+quantity});
+  }
+  for(let u of usage)nextMovements.push({id:id(),productId:u.productId,type:'Salida',quantity:Number(u.quantity),date:movementDate,reason,stockAfter:nextStock.get(u.productId)});
   // Aplicar en bloque una vez superadas todas las validaciones.
   for(let [productId,stock] of nextStock){let product=db.inventory.find(x=>x.id===productId);product.stock=stock;}
   db.inventoryMovements=nextMovements;
