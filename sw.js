@@ -1,4 +1,4 @@
-const CACHE_NAME = "skinlab-pro-shell-v12";
+const CACHE_NAME = "skinlab-pro-shell-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
