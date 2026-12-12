@@ -649,7 +649,7 @@ function scheduleTreatmentControl(plan,sessionDate,sessionNumber,explicitDate=''
 function inventorySessionCost(usage){return Number((usage||[]).reduce((sum,u)=>{let p=(db.inventory||[]).find(x=>x.id===u.productId);let unit=u.unitCost??Number(p?.cost||0);return sum+Number(u.cost??(Number(u.quantity||0)*Number(unit||0)))},0).toFixed(2))}
 const TREATMENT_EQUIPMENT_OPTIONS=['Paleta ultrasónica','Radiofrecuencia','Ultrasonido','Microdermoabrasión','Dermapen / microneedling','Cabina LED','Alta frecuencia'];
 function equipmentPicker(current=''){
- let raw=String(current||'').split(/[,;\\n]+/).map(x=>x.trim()).filter(Boolean),known=raw.filter(x=>TREATMENT_EQUIPMENT_OPTIONS.includes(x)),other=raw.filter(x=>!TREATMENT_EQUIPMENT_OPTIONS.includes(x)).join(', ');
+ let raw=String(current||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),known=raw.filter(x=>TREATMENT_EQUIPMENT_OPTIONS.includes(x)),other=raw.filter(x=>!TREATMENT_EQUIPMENT_OPTIONS.includes(x)).join(', ');
  return '<div class="field full"><label>Aparatología utilizada</label><div class="equipment-grid">'+TREATMENT_EQUIPMENT_OPTIONS.map(x=>'<label class="equipment-option"><input type="checkbox" name="equipmentItem" value="'+esc(x)+'" '+(known.includes(x)?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div><label class="equipment-other-label">Otra aparatología (opcional)</label><input name="equipmentOther" value="'+esc(other)+'" placeholder="Especificar otra"></div>';
 }
 function readEquipmentSelection(form){
