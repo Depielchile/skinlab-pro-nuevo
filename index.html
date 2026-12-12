@@ -703,11 +703,13 @@ async function saveEditedTreatmentSession(e,pid,sid){
   db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
   let reason='Uso en tratamiento · '+clientName(p.clientId)+' · '+p.name+' · Sesión '+(s.number||1);
   let nextStock=new Map();
-  for(let u of oldUsage){
-   let product=db.inventory.find(x=>x.id===u.productId);
-   if(!product)throw new Error('No se encontró el producto '+(u.name||u.productId)+' consumido anteriormente. No se modificó el inventario.');
-   let restored=Number(product.stock||0)+Number(u.quantity||0);
-   if(!Number.isFinite(restored)||restored<0)throw new Error('No se pudo validar la reposición de '+(product.name||u.name)+'. No se modificó el inventario.');
+  let oldQuantities=new Map();
+  for(let u of oldUsage)oldQuantities.set(u.productId,(oldQuantities.get(u.productId)||0)+Number(u.quantity||0));
+  for(let [productId,quantity] of oldQuantities){
+   let product=db.inventory.find(x=>x.id===productId);
+   if(!product)throw new Error('No se encontró el producto consumido anteriormente ('+productId+'). No se modificó el inventario.');
+   let restored=Number(product.stock||0)+quantity;
+   if(!Number.isFinite(restored)||restored<0)throw new Error('No se pudo validar la reposición de '+product.name+'. No se modificó el inventario.');
    nextStock.set(product.id,restored);
   }
   for(let u of usage){
