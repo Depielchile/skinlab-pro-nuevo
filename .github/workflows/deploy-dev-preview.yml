@@ -31,8 +31,15 @@ jobs:
           ref: reconstruccion-v1
           path: devsrc
 
-      - name: Add isolated preview without replacing production root
+      - name: Checkout local-only SKINLAB preview
+        uses: actions/checkout@v4
+        with:
+          ref: preview/local-only-test
+          path: previewsrc
+
+      - name: Add local-only SKINLAB preview without replacing production root
         run: |
+          cp previewsrc/preview.html site/skinlab-preview.html
           mkdir -p site/dev-preview
           cp devsrc/dev/index.html site/dev-preview/index.html
           cp devsrc/dev/skinlab-clients.html site/dev-preview/clients.html
@@ -43,6 +50,7 @@ jobs:
           cat > site/dev-preview/README.txt <<'EOF'
           SKINLAB PRO — Entorno de prueba aislado.
           La aplicación principal en la raíz del sitio se conserva desde main.
+          Vista local-only de SKINLAB PRO: /skinlab-preview.html (sin Supabase, sin sincronización).
           Módulo Clientes DEV: /dev-preview/clients.html.
           Módulo Evaluaciones DEV: /dev-preview/assessments.html.
           Módulo Consentimientos DEV: /dev-preview/consents.html.
