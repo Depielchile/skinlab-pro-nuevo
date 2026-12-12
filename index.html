@@ -759,7 +759,7 @@ if(!confirm(detail))return;
 db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
 for(let u of usages){let product=db.inventory.find(x=>x.id===u.productId);if(product)product.stock=Number((Number(product.stock||0)+Number(u.quantity||0)).toFixed(2));}
 let client=clientName(p.clientId),prefix='Uso en tratamiento · '+client+' · '+p.name+' · Sesión ';
-db.inventoryMovements=db.inventoryMovements.filter(m=>!(m.type==='Salida'&&String(m.reason||'').startsWith(prefix)));
+db.inventoryMovements=db.inventoryMovements.filter(m=>!((m.type==='Salida'&&String(m.reason||'').startsWith(prefix))||(m.type==='Entrada'&&String(m.reason||'').startsWith('Reverso de edición · '+prefix))));
 db.payments=(db.payments||[]).filter(x=>x.planId!==pid);
 db.appointments=(db.appointments||[]).filter(a=>a.planId!==pid);
 db.treatments=db.treatments.filter(x=>x.id!==pid);
