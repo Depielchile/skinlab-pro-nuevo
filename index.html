@@ -706,9 +706,12 @@ function readEquipmentSelection(form){
 async function savePlanV23(e){
  e.preventDefault();let photos=[];
  try{
+  const baseDb=db,baseState=JSON.stringify(db);
   let f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsage(e.target);f.equipment=readEquipmentSelection(e.target);
   let files=[...e.target.elements.photos.files],planId=id();
-  photos=await uploadClientPhotos(files,f.clientId,'treatments/'+planId+'/session-1',f.date,'Sesión 1');delete f.photos;
+  photos=await uploadClientPhotos(files,f.clientId,'treatments/'+planId+'/session-1',f.date,'Sesión 1');
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardó la operación; vuelve a abrir el formulario e inténtalo nuevamente.');
+  delete f.photos;
   let n=Number(f.plannedSessions)||1,firstSessionId=id();
   let plan={id:planId,clientId:f.clientId,name:f.name,plannedSessions:n,total:Number(f.total)||0,vatMode:f.vatMode,frequency:f.frequency,control:f.control,sessions:[{id:firstSessionId,number:1,date:f.date,durationMinutes:f.durationMinutes,products:f.products,equipment:f.equipment,notes:f.notes,aftercare:f.aftercare,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})}],created:date()};
   applyInventoryUsage(usage,plan,1,f.date,firstSessionId);db.treatments.push(plan);scheduleTreatmentControl(plan,f.date,1,f.control||'');save();closeModal();render();toast('Plan creado · Sesión 1 de '+n+(usage.length?' · Inventario actualizado':''));
@@ -718,9 +721,12 @@ function addSession(pid){let p=db.treatments.find(x=>x.id===pid);if(!p)return;le
 async function saveSessionV23(e,pid,num){
  e.preventDefault();let photos=[];
  try{
+  const baseDb=db,baseState=JSON.stringify(db);
   let p=db.treatments.find(x=>x.id===pid);if(!p)throw new Error('No se encontró el plan de tratamiento.');
   let f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsage(e.target);f.equipment=readEquipmentSelection(e.target);
-  let files=[...e.target.elements.photos.files];photos=await uploadClientPhotos(files,p.clientId,'treatments/'+pid+'/session-'+num,f.date,'Sesión '+num);delete f.photos;
+  let files=[...e.target.elements.photos.files];photos=await uploadClientPhotos(files,p.clientId,'treatments/'+pid+'/session-'+num,f.date,'Sesión '+num);
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardó la sesión; vuelve a abrir el formulario e inténtalo nuevamente.');
+  delete f.photos;
   p.sessions=p.sessions||[];let sessionId=id();
   applyInventoryUsage(usage,p,num,f.date,sessionId);
   p.sessions.push({id:sessionId,number:num,...f,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})});
@@ -746,6 +752,7 @@ function editTreatmentSession(pid,sid){
 async function saveEditedTreatmentSession(e,pid,sid){
  e.preventDefault();let newPhotos=[];
  try{
+  const baseDb=db,baseState=JSON.stringify(db);
   let p=db.treatments.find(x=>x.id===pid),s=p?.sessions?.find(x=>x.id===sid);if(!p||!s)throw new Error('No se encontró la sesión.');
   let oldUsage=s.inventoryUsage||[],f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsageForEdit(e.target,oldUsage);f.equipment=readEquipmentSelection(e.target);
   // Preparar y validar el cambio completo antes de subir fotografías o modificar inventario.
@@ -776,6 +783,7 @@ async function saveEditedTreatmentSession(e,pid,sid){
   for(let u of usage)nextMovements.push({id:id(),productId:u.productId,type:'Salida',quantity:Number(u.quantity),date:movementDate,reason,stockAfter:nextStock.get(u.productId),planId:pid,sessionId:sid});
   let files=[...e.target.elements.photos.files];
   newPhotos=await uploadClientPhotos(files,p.clientId,'treatments/'+pid+'/session-'+(s.number||1),f.date,'Sesión '+(s.number||1));
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardaron las correcciones; vuelve a abrir el formulario e inténtalo nuevamente.');
   // Aplicar en bloque una vez superadas todas las validaciones y las subidas.
   for(let [productId,stock] of nextStock){let product=db.inventory.find(x=>x.id===productId);product.stock=stock;}
   db.inventoryMovements=nextMovements;
