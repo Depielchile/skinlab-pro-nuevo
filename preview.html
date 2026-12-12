@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe8">
+<meta name="description" content="SKINLAB PRO — gestión profesional de cosmetología y cuidado de la piel.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="128x128" href="./assets/skinlab-logo-v2.png">
+<link rel="apple-touch-icon" href="./assets/skinlab-logo-v2.png">
+<title>SKINLAB PRO</title>
+<style>
+:root{--bg:#f5f0e8;--paper:#fffdf9;--sand:#e8ddcf;--gold:#b08b50;--ink:#302820;--muted:#81766a;--line:#e9dfd3;--green:#747b5c;--red:#a85f55;--shadow:0 10px 32px #51432b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{height:68px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px}.mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:19px}.brand b{letter-spacing:2px;font-size:15px}.brand small{display:block;color:var(--muted);letter-spacing:1.2px;font-size:9px}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:228px 1fr;max-width:1500px;margin:auto}.side{padding:24px 14px;min-height:calc(100vh - 68px);border-right:1px solid var(--line);background:#f8f5f0}.navlabel{font-size:10px;letter-spacing:1.5px;color:#a39a8e;padding:8px 12px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#665e55;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#eae2d7;color:#39342e}.nav .ico{width:20px;text-align:center;color:#a98d68}.sidefoot{position:sticky;top:80vh;margin:40px 8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}.main{padding:30px clamp(16px,3vw,42px) 70px;min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--gold);font-weight:700}.heading h1{font:normal 30px/1.15 Georgia,serif;margin:7px 0}.heading p{color:var(--muted);margin:0}.btn{border:1px solid var(--gold);background:var(--gold);color:white;border-radius:9px;padding:10px 15px;font-weight:600}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.btn.danger{background:var(--red);border-color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font:28px Georgia,serif;margin-top:7px}.metric small{color:var(--muted);font-size:11px}.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}.panel h2{font:normal 20px Georgia,serif;margin:0 0 13px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.muted{color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:#f7f3ed;border:1px solid var(--line);border-radius:11px;padding:14px 8px;color:var(--ink);text-align:left}.quick b{display:block;font-size:13px;margin-top:7px}.quick span{font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;min-width:0}.field label{font-size:12px;color:#665e55;font-weight:650}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #ddd5cb;background:white;border-radius:8px;padding:10px 11px;color:var(--ink);outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b99a701c}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.full{grid-column:1/-1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#978c7e}td small{display:block;color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#eee8df;color:#76664f;font-size:10px}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font:20px Georgia,serif;margin-bottom:6px}.actions{display:flex;gap:7px;flex-wrap:wrap}.section{margin-top:18px}.notice{background:#f3eee6;border-left:3px solid var(--gold);padding:12px 14px;border-radius:7px;color:#6f6252;font-size:12px;margin-bottom:15px}.dangertext{color:var(--red)}.modalback{position:fixed;inset:0;background:#241f1acc;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--paper);border-radius:16px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 80px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{font:24px Georgia,serif;margin:0}.x{border:0;background:transparent;font-size:25px;color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#39342e;color:white;padding:11px 16px;border-radius:10px;z-index:40;box-shadow:var(--shadow);font-size:13px}.mobilebar{display:none}.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.subtabs button{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:99px;font-size:12px}.subtabs button.active{background:#eae2d7;border-color:#d7c7b2}.ingredient{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.ingredient:last-child{border:0}
+.appointment-card{display:grid;grid-template-columns:minmax(130px,1fr) minmax(130px,1.4fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.appointment-card:last-child{border-bottom:0}.appointment-date,.appointment-info{display:flex;flex-direction:column;gap:5px;min-width:0}.appointment-date strong{font-size:14px;color:var(--muted)}.appointment-info span,.appointment-info small{color:var(--muted);overflow-wrap:anywhere}.appointment-actions{display:flex;gap:7px;flex-wrap:wrap}.section-sm{padding-top:12px}@media(max-width:600px){.appointment-card{grid-template-columns:1fr 1fr;gap:10px}.appointment-actions{grid-column:1/-1}.appointment-actions .btn{flex:1}}
+.recent-activity .ingredient>div{min-width:0;display:flex;flex-direction:column;gap:4px}.recent-activity .ingredient small{display:block;line-height:1.45;overflow-wrap:anywhere}.recent-activity .ingredient b{line-height:1.35}
+
+/* SKINLAB PRO · Editorial de lujo */
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.005em}
+.top{height:76px;background:#fffdf9;padding:0 clamp(16px,3vw,34px)}
+.mark{width:46px;height:46px;border:1px solid #b08b50;color:#b08b50;background:#fbf7f0}
+.mark svg{width:31px;height:31px}
+.brand b{font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:2.5px;font-weight:500;color:#302820}
+.brand small{font-size:9px;letter-spacing:1.8px;color:#81766a;margin-top:3px}
+.layout{max-width:1600px}
+.side{background:#f7f2eb}
+.nav button{border-radius:5px;padding:12px 13px}
+.nav button.active,.nav button:hover{background:#ece2d5;color:#342a20}
+.nav .ico{color:#ad8951}
+.main{padding-top:34px}
+.heading{margin-bottom:27px}
+.eyebrow{letter-spacing:2.2px;color:#a9844e}
+.heading h1{font:normal clamp(29px,3vw,39px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.6px}
+.panel h2{font:normal 23px Georgia,'Times New Roman',serif}
+.card,.panel{border-radius:18px;border-color:#e9dfd3;box-shadow:0 8px 28px #51432b0b}
+.metric strong{font:34px Georgia,'Times New Roman',serif;color:#342a20}
+.btn{background:#a98758;border-color:#a98758;border-radius:5px;letter-spacing:.02em}
+.btn.secondary{background:#fffdf9;border-color:#d9cbb8;color:#544638}
+.quick button{background:#faf6f0;border-color:#e8ded1;border-radius:13px;min-height:104px;padding:16px}
+.quick button>span:first-child{color:#a98758;font-size:20px}
+.quick b{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:500}
+.mobilebar{background:#fffdf9;border-top-color:#e7ddd1;padding-top:9px}
+.mobilebar button.active{color:#9b7747}
+.mobilebar button.active span{background:#f1e6d8;border-radius:50%;padding:2px 10px}
+.notice{background:#f3ece2;border-left-color:#b08b50}
+@media(max-width:850px){.top{height:70px}.main{padding-top:25px}.mobilebar button{font-size:9px;min-width:0;flex:1}.mobilebar span{font-size:18px}.heading h1{font-size:29px}}
+
+@media(max-width:850px){.layout{display:block}.side{display:none}.main{padding:22px 15px 95px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.top{padding:0 15px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fffdfa;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobilebar button{border:0;background:transparent;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobilebar button.active{color:#8e704b}.mobilebar span{font-size:19px}.heading{align-items:center}.heading h1{font-size:26px}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.heading .btn{font-size:11px;padding:9px}.topright .status{display:none}.cards{gap:9px}.card{padding:13px}.metric strong{font-size:24px}}
+@media print{.top,.side,.mobilebar,.heading .btn,.toolbar,.actions,.btn{display:none!important}.layout{display:block}.main{padding:0}.panel,.card{box-shadow:none;break-inside:avoid}body{background:white}}
+
+/* V2.1 · Editorial dashboard inspired by the approved visual direction */
+.hero-editorial{position:relative;overflow:hidden;border-radius:24px;min-height:330px;margin:0 0 24px;background:#f1e5d7 url('./hero-skin.jpg') right center/cover no-repeat;box-shadow:0 14px 38px #51432b12;border:1px solid #e8d9c8}
+.hero-editorial:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,245,237,.98) 0%,rgba(250,245,237,.94) 43%,rgba(250,245,237,.48) 68%,rgba(250,245,237,.04) 100%)}
+.hero-content{position:relative;z-index:1;padding:26px 28px 22px;max-width:100%}
+.hero-lockup{display:flex;align-items:center;gap:12px;margin-bottom:24px;max-width:440px}
+.hero-symbol{width:56px;height:56px;flex:none;color:#a98758}
+.hero-symbol svg{width:100%;height:100%}
+.hero-wordmark{font:normal clamp(21px,3vw,30px)/1 Georgia,'Times New Roman',serif;letter-spacing:2.6px;color:#302820;white-space:nowrap}
+.hero-tagline{font-size:9px;letter-spacing:2px;color:#665a4d;margin-top:7px;white-space:nowrap}
+.hero-welcome{font:italic clamp(27px,4vw,38px)/1.1 Georgia,'Times New Roman',serif;margin:0 0 5px;color:#302820}
+.hero-subtitle{margin:0 0 22px;color:#67594a;font-size:14px}
+.hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+.hero-metric{min-height:105px;background:rgba(255,253,249,.88);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:12px 13px;box-shadow:0 7px 20px #51432b12}
+.hero-metric .metric-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f2e4d8;color:#98734c;font-size:18px;margin-bottom:7px}
+.hero-metric:nth-child(2) .metric-icon{background:#edf0e3;color:#727c58}.hero-metric:nth-child(3) .metric-icon{background:#f5e5d8;color:#95623e}.hero-metric:nth-child(4) .metric-icon{background:#f3e2df;color:#9a6b61}
+.hero-metric span{display:block;font:normal 13px/1.15 Georgia,'Times New Roman',serif;color:#4b4035;min-height:30px}
+.hero-metric strong{display:block;font:normal 27px/1 Georgia,'Times New Roman',serif;color:#302820;margin-top:4px}
+.quick-editorial{background:transparent;border:0;box-shadow:none;padding:0;margin-bottom:20px}
+.quick-title{display:flex;align-items:center;gap:15px;margin:0 0 13px;font:italic 25px Georgia,'Times New Roman',serif}
+.quick-title:after{content:"";height:1px;background:linear-gradient(90deg,#b08b50,#e9dfd3);flex:1}
+.quick-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-photo{position:relative;overflow:hidden;border:1px solid #e5d8c9;border-radius:16px;background:#f7eee4;padding:0;min-height:168px;color:#302820;box-shadow:0 7px 18px #51432b10;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+.quick-photo img{position:absolute;inset:0 0 45px;width:100%;height:calc(100% - 45px);object-fit:cover;transition:transform .25s ease}
+.quick-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(54,39,26,.1))}
+.quick-photo-label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:7px;background:rgba(255,253,249,.94);font:normal 16px/1.12 Georgia,'Times New Roman',serif}
+.quick-photo-label .quick-glyph{position:absolute;left:9px;top:-17px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fffaf3;border:1px solid #eadfce;font:18px Arial;color:#51402e}
+.quick-photo:hover img{transform:scale(1.04)}
+.dashboard-lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dashboard-lower .panel{border-radius:18px}
+@media(max-width:850px){.hero-editorial{margin:0 0 20px;min-height:0;border-radius:0 0 22px 22px;margin-left:-15px;margin-right:-15px;border-left:0;border-right:0;border-top:0}.hero-content{padding:22px 15px 17px}.hero-lockup{gap:8px;margin-bottom:18px}.hero-symbol{width:44px;height:44px}.hero-wordmark{font-size:22px;letter-spacing:2px}.hero-tagline{font-size:7px;letter-spacing:1.4px}.hero-welcome{font-size:27px}.hero-subtitle{font-size:13px;margin-bottom:16px}.hero-metrics{gap:7px}.hero-metric{padding:9px 8px;min-height:99px;border-radius:13px}.hero-metric .metric-icon{width:29px;height:29px;font-size:15px;margin-bottom:6px}.hero-metric span{font-size:11px;min-height:29px}.hero-metric strong{font-size:24px}.quick-editorial{padding:0;margin-bottom:20px}.quick-title{font-size:23px}.quick-photo-grid{gap:8px}.quick-photo{min-height:130px;border-radius:13px}.quick-photo img{inset:0 0 43px;height:calc(100% - 43px)}.quick-photo-label{min-height:47px;font-size:13px;padding:5px 4px}.quick-photo-label .quick-glyph{left:7px;top:-15px;width:30px;height:30px;font-size:15px}.dashboard-lower{grid-template-columns:1fr}.main:has(.hero-editorial){padding-top:0}}
+@media(max-width:390px){.hero-metrics{gap:5px}.hero-metric{padding:8px 6px}.hero-metric span{font-size:10px}.hero-metric strong{font-size:22px}.hero-wordmark{font-size:19px}.hero-tagline{font-size:6px}.quick-photo-grid{gap:6px}.quick-photo-label{font-size:12px}}
+@media(min-width:851px){.hero-editorial{min-height:390px}.hero-content{padding:32px}.hero-metrics{max-width:820px}.quick-photo{min-height:195px}}
+
+/* V2.1 · Editorial dashboard inspired by the approved visual direction */
+.hero-editorial{position:relative;overflow:hidden;border-radius:24px;min-height:330px;margin:0 0 24px;background:#f1e5d7 url('./hero-skin.jpg') right center/cover no-repeat;box-shadow:0 14px 38px #51432b12;border:1px solid #e8d9c8}
+.hero-editorial:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,245,237,.98) 0%,rgba(250,245,237,.94) 43%,rgba(250,245,237,.48) 68%,rgba(250,245,237,.04) 100%)}
+.hero-content{position:relative;z-index:1;padding:26px 28px 22px;max-width:100%}
+.hero-lockup{display:flex;align-items:center;gap:12px;margin-bottom:24px;max-width:440px}
+.hero-symbol{width:56px;height:56px;flex:none;color:#a98758}
+.hero-symbol svg{width:100%;height:100%}
+.hero-wordmark{font:normal clamp(21px,3vw,30px)/1 Georgia,'Times New Roman',serif;letter-spacing:2.6px;color:#302820;white-space:nowrap}
+.hero-tagline{font-size:9px;letter-spacing:2px;color:#665a4d;margin-top:7px;white-space:nowrap}
+.hero-welcome{font:italic clamp(27px,4vw,38px)/1.1 Georgia,'Times New Roman',serif;margin:0 0 5px;color:#302820}
+.hero-subtitle{margin:0 0 22px;color:#67594a;font-size:14px}
+.hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+.hero-metric{min-height:105px;background:rgba(255,253,249,.88);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:12px 13px;box-shadow:0 7px 20px #51432b12}
+.hero-metric .metric-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f2e4d8;color:#98734c;font-size:18px;margin-bottom:7px}
+.hero-metric:nth-child(2) .metric-icon{background:#edf0e3;color:#727c58}.hero-metric:nth-child(3) .metric-icon{background:#f5e5d8;color:#95623e}.hero-metric:nth-child(4) .metric-icon{background:#f3e2df;color:#9a6b61}
+.hero-metric span{display:block;font:normal 13px/1.15 Georgia,'Times New Roman',serif;color:#4b4035;min-height:30px}
+.hero-metric strong{display:block;font:normal 27px/1 Georgia,'Times New Roman',serif;color:#302820;margin-top:4px}
+.quick-editorial{background:transparent;border:0;box-shadow:none;padding:0;margin-bottom:20px}
+.quick-title{display:flex;align-items:center;gap:15px;margin:0 0 13px;font:italic 25px Georgia,'Times New Roman',serif}
+.quick-title:after{content:"";height:1px;background:linear-gradient(90deg,#b08b50,#e9dfd3);flex:1}
+.quick-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-photo{position:relative;overflow:hidden;border:1px solid #e5d8c9;border-radius:16px;background:#f7eee4;padding:0;min-height:168px;color:#302820;box-shadow:0 7px 18px #51432b10;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+.quick-photo img{position:absolute;inset:0 0 45px;width:100%;height:calc(100% - 45px);object-fit:cover;transition:transform .25s ease}
+.quick-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(54,39,26,.1))}
+.quick-photo-label{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:7px;background:rgba(255,253,249,.94);font:normal 16px/1.12 Georgia,'Times New Roman',serif}
+.quick-photo-label .quick-glyph{position:absolute;left:9px;top:-17px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fffaf3;border:1px solid #eadfce;font:18px Arial;color:#51402e}
+.quick-photo:hover img{transform:scale(1.04)}
+.dashboard-lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dashboard-lower .panel{border-radius:18px}
+@media(max-width:850px){.hero-editorial{margin:0 0 20px;min-height:0;border-radius:0 0 22px 22px;margin-left:-15px;margin-right:-15px;border-left:0;border-right:0;border-top:0}.hero-content{padding:22px 15px 17px}.hero-lockup{gap:8px;margin-bottom:18px}.hero-symbol{width:44px;height:44px}.hero-wordmark{font-size:22px;letter-spacing:2px}.hero-tagline{font-size:7px;letter-spacing:1.4px}.hero-welcome{font-size:27px}.hero-subtitle{font-size:13px;margin-bottom:16px}.hero-metrics{gap:7px}.hero-metric{padding:9px 8px;min-height:99px;border-radius:13px}.hero-metric .metric-icon{width:29px;height:29px;font-size:15px;margin-bottom:6px}.hero-metric span{font-size:11px;min-height:29px}.hero-metric strong{font-size:24px}.quick-editorial{padding:0;margin-bottom:20px}.quick-title{font-size:23px}.quick-photo-grid{gap:8px}.quick-photo{min-height:130px;border-radius:13px}.quick-photo img{inset:0 0 43px;height:calc(100% - 43px)}.quick-photo-label{min-height:47px;font-size:13px;padding:5px 4px}.quick-photo-label .quick-glyph{left:7px;top:-15px;width:30px;height:30px;font-size:15px}.dashboard-lower{grid-template-columns:1fr}.main:has(.hero-editorial){padding-top:0}}
+@media(max-width:390px){.hero-metrics{gap:5px}.hero-metric{padding:8px 6px}.hero-metric span{font-size:10px}.hero-metric strong{font-size:22px}.hero-wordmark{font-size:19px}.hero-tagline{font-size:6px}.quick-photo-grid{gap:6px}.quick-photo-label{font-size:12px}}
+@media(min-width:851px){.hero-editorial{min-height:390px}.hero-content{padding:32px}.hero-metrics{max-width:820px}.quick-photo{min-height:195px}}
+
+/* V2.3 · client photos, treatment plans, payments and calendar */
+.photo-thumb{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#f4eee6}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.photo-card{border:1px solid var(--line);padding:7px;border-radius:12px;background:#fff}.photo-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.photo-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.statbox{background:#f7f2eb;border:1px solid var(--line);padding:13px;border-radius:12px}.statbox small{display:block;color:var(--muted);font-size:11px}.statbox b{display:block;font:23px Georgia,serif;margin-top:5px}.sessionline{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:#fff}.sessionline h3{font:17px Georgia,serif;margin:0 0 7px}.subtle{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ingredient .actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.ingredient .actions .btn{white-space:nowrap}@media(max-width:520px){.ingredient{align-items:flex-start;gap:12px;flex-wrap:wrap}.ingredient .actions{width:100%;justify-content:flex-start}}
+
+/* Navegación móvil: cinco accesos principales + menú Más */
+.more-menu{
+  display:none;
+  position:fixed;
+  right:12px;
+  bottom:calc(76px + env(safe-area-inset-bottom));
+  z-index:30;
+  width:min(245px, calc(100vw - 24px));
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--paper);
+  box-shadow:0 12px 35px #30271930;
+}
+.more-menu.open{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.more-menu button{
+  display:flex;align-items:center;gap:8px;
+  min-height:43px;padding:9px 8px;
+  border:0;border-radius:9px;background:transparent;
+  color:var(--ink);font-size:12px;text-align:left;
+}
+.more-menu button.active,.more-menu button:active{background:#eee5d9;color:#795d37}
+.more-menu button span{font-size:17px;width:21px;text-align:center;color:#a98d68}
+@media(max-width:850px){
+  .main{padding-bottom:100px}
+  .mobilebar{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:2px;justify-content:stretch;align-items:center;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+  }
+  .mobilebar button{
+    border:0;background:transparent;color:var(--muted);
+    min-width:0;min-height:49px;padding:3px 1px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;font-size:10px;line-height:1.1;white-space:nowrap;
+  }
+  .mobilebar button.active{color:#8e704b}
+  .mobilebar span{font-size:19px;line-height:1}
+}
+@media(min-width:851px){.more-menu{display:none!important}}
+
+.mark{border:0;border-radius:10px;width:52px;height:52px;display:grid;place-items:center;flex:0 0 52px;background:#fffaf7}.brand-lotus{display:block;width:50px;height:50px;overflow:visible}
+.brand-logo{display:block;width:52px;height:52px;object-fit:contain;border:0;border-radius:10px;background:transparent;flex:0 0 52px}
+</style>
+
+<style>.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:10px}.checkitem{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;color:var(--ink,#494238)}.checkitem input{margin-top:3px;accent-color:#9b815b;flex:0 0 auto}@media(max-width:600px){.checkgrid{grid-template-columns:1fr}}</style>
+<style>
+/* Ajustes de legibilidad para selectores en formularios móviles */
+.field .checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.field .checkitem{display:flex;align-items:flex-start;gap:10px;min-width:0;padding:10px 11px;border:1px solid #e5ddd2;border-radius:9px;background:#fffdfa;font-size:13px;line-height:1.35;font-weight:500}
+.field .checkitem input{width:18px;min-width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:#9b815b}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;background:#f3eee6;border-left:3px solid var(--gold);border-radius:8px}
+.equipment-option{display:flex;align-items:center;gap:10px;min-width:0;min-height:46px;padding:8px 10px;background:#fffdfa;border:1px solid #e5ddd2;border-radius:8px;font-size:13px!important;line-height:1.3;font-weight:500!important}
+.equipment-option input{width:18px!important;min-width:18px;height:18px;margin:0;flex:0 0 18px;accent-color:#9b815b}
+.equipment-option span{min-width:0;overflow-wrap:anywhere}
+.equipment-other-label{display:block;margin:12px 0 5px;font-size:12px;color:#665e55;font-weight:650}
+@media(max-width:600px){.field .checkgrid{grid-template-columns:minmax(0,1fr)!important;width:100%;gap:8px}.field .checkitem{width:100%;min-width:0;display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:11px 12px;box-sizing:border-box}.field .checkitem input{flex:0 0 18px;margin:0}.field .checkitem{overflow-wrap:anywhere}.equipment-grid{grid-template-columns:minmax(0,1fr);width:100%;gap:7px}.equipment-option{width:100%;min-height:42px;justify-content:flex-start}.equipment-option span{flex:1}.field.full{min-width:0;max-width:100%}}
+</style>
+<style>
+/* Evaluaciones: diseño específico para pantallas móviles */
+.assessment-mobile-cards{display:none}
+.assessment-card{box-sizing:border-box;border:1px solid #e7ded2;border-radius:16px;padding:16px;margin:0 0 14px;background:#fffdf9;min-width:0}
+.assessment-card-top{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:14px}
+.assessment-card-top b{font-size:16px;line-height:1.35;color:var(--ink)}
+.assessment-card-top span{font-size:13px;color:var(--muted)}
+.assessment-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.assessment-card-grid>div{background:#f7f2e9;border-radius:10px;padding:11px;min-width:0}
+.assessment-card-grid small,.assessment-card-grid strong{display:block}
+.assessment-card-grid small,.assessment-card p small{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.assessment-card-grid strong{font-size:15px;overflow-wrap:anywhere}
+.assessment-card p{font-size:14px;line-height:1.5;margin:14px 0;overflow-wrap:anywhere}
+.assessment-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.assessment-card-actions .btn{flex:1;min-width:110px}
+@media(max-width:850px){.assessment-desktop{display:none!important}.assessment-mobile-cards{display:block!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><img class="mark brand-logo" src="./assets/skinlab-lotus-v3.png" alt="Logo SKINLAB PRO"><div><b>SKINLAB PRO</b><small>PROFESSIONAL SKINCARE MANAGEMENT</small></div></div><div class="topright"><span class="status">ESPACIO DE TRABAJO PERSONAL</span></div><div style='background:#f6ead8;border-bottom:1px solid #d9c6a9;padding:9px 16px;text-align:center;color:#604b32;font:12px/1.4 system-ui'>VISTA DE PRUEBA · Datos ficticios guardados solo en este navegador. No sincroniza con DEPIELCHILE.</div></header>
+<div class="layout">
+<aside class="side"><div class="navlabel">ESPACIO PROFESIONAL</div><nav class="nav" id="sidenav"></nav><div class="sidefoot">Versión inicial · Datos guardados en este navegador.<br><b>SKINLAB PRO</b></div></aside>
+<main class="main" id="main"></main>
+</div>
+<nav class="mobilebar" id="mobilebar"></nav>
+<div id="modalroot"></div><div id="toastroot"></div><div id="cloudGate" style="display:none;position:fixed;inset:0;z-index:99999;background:#f5f0e8;align-items:center;justify-content:center;padding:22px"><div style="width:min(100%,420px);background:#fffdf9;border:1px solid #e9dfd3;border-radius:22px;padding:26px;box-shadow:0 12px 40px #51432b18"><div style="font:26px Georgia,serif;margin-bottom:6px">SKINLAB PRO</div><p style="color:#81766a;margin:0 0 20px">Acceso privado DEPIELCHILE · Sincronización en la nube</p><form id="cloudLogin"><label style="display:block;margin:12px 0 5px">Correo</label><input id="cloudEmail" type="email" autocomplete="username" required value="depielcl@gmail.com" style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><label style="display:block;margin:12px 0 5px">Contraseña</label><input id="cloudPassword" type="password" autocomplete="current-password" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><button type="submit" style="width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#747b5c;color:white;font-weight:700">Ingresar a SKINLAB PRO</button><p id="cloudError" style="color:#a85f55;font-size:13px;margin:12px 0 0"></p></form><button type="button" id="forgotCloudPassword" style="width:100%;margin-top:10px;padding:12px;border:1px solid #e9dfd3;border-radius:10px;background:#fffdf9;color:#747b5c;font-weight:600">
+¿Olvidaste tu contraseña?
+</button>
+<p id="forgotCloudMessage" style="color:#81766a;font-size:13px;margin:10px 0 0"></p><form id="passwordRecoveryForm" style="display:none"><p style="color:#81766a;margin:0 0 16px">Crea una contraseña nueva para tu cuenta de SKINLAB PRO.</p><label style="display:block;margin:12px 0 5px">Nueva contraseña</label><input id="newCloudPassword" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><label style="display:block;margin:12px 0 5px">Confirmar contraseña</label><input id="confirmCloudPassword" type="password" autocomplete="new-password" minlength="8" required style="width:100%;padding:13px;border:1px solid #e9dfd3;border-radius:10px"><button type="submit" style="width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#747b5c;color:white;font-weight:700">Guardar nueva contraseña</button><p id="recoveryError" style="color:#a85f55;font-size:13px;margin:12px 0 0"></p></form></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+window.addEventListener('error',function(ev){
+ let box=document.getElementById('skinlab-runtime-error');
+ if(!box){box=document.createElement('div');box.id='skinlab-runtime-error';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;top:90px;background:#fff1f0;border:2px solid #a85f55;border-radius:12px;padding:14px;color:#542d29;font:14px/1.4 system-ui;max-height:45vh;overflow:auto';document.body.appendChild(box)}
+ box.textContent='Error al iniciar SKINLAB PRO: '+(ev.message||'Error JavaScript')+' · línea '+(ev.lineno||'?')+'. Envía una captura de este mensaje.';
+});
+window.addEventListener('unhandledrejection',function(ev){
+ let box=document.getElementById('skinlab-runtime-error');
+ if(!box){box=document.createElement('div');box.id='skinlab-runtime-error';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;top:90px;background:#fff1f0;border:2px solid #a85f55;border-radius:12px;padding:14px;color:#542d29;font:14px/1.4 system-ui;max-height:45vh;overflow:auto';document.body.appendChild(box)}
+ box.textContent='Error al iniciar SKINLAB PRO: '+(ev.reason?.message||String(ev.reason)||'Promesa rechazada')+'. Envía una captura de este mensaje.';
+});
+const KEY='skinlabpro_preview_local_v1';
+const starterIngredients=[
+['Ácido hialurónico','Humectante','Ayuda a retener agua en la superficie cutánea.','Depende del peso molecular y la formulación.'],
+['Niacinamida','Vitamina B3','Ingrediente multifuncional utilizado en fórmulas para barrera y tono desigual.','La tolerancia depende de la concentración y vehículo.'],
+['Retinol','Retinoide cosmético','Ingrediente utilizado en productos de renovación cutánea.','Puede causar irritación; requiere introducción gradual y fotoprotección.'],
+['Retinal','Retinoide cosmético','Derivado de vitamina A utilizado en cosmética antiedad.','Puede causar irritación; revisar formulación y restricciones aplicables.'],
+['Vitamina C','Antioxidante','Ingrediente antioxidante en distintas formas cosméticas.','Estabilidad y tolerancia varían según derivado, pH y formulación.'],
+['Ácido glicólico','Alfa hidroxiácido','Exfoliante químico utilizado en formulaciones cosméticas.','La concentración, pH y modo de uso son determinantes.'],
+['Ácido mandélico','Alfa hidroxiácido','Exfoliante químico utilizado en cosmética.','Evaluar tolerancia y formulación.'],
+['Ácido salicílico','Beta hidroxiácido','Ingrediente exfoliante liposoluble.','Revisar concentración, zona de aplicación y advertencias del producto.'],
+['Pantenol','Provitamina B5','Ingrediente acondicionador y humectante.','Considerar la formulación completa.'],
+['Centella asiática','Extracto botánico','Ingrediente utilizado en cosmética acondicionadora.','La composición depende del extracto y estandarización.'],
+['Ceramidas','Lípidos','Lípidos utilizados en productos para apoyar la barrera cutánea.','Revisar combinación y vehículo.'],
+['Ácido azelaico','Ácido dicarboxílico','Ingrediente presente en productos cosméticos y medicamentos según concentración y regulación.','Distinguir cosmético de medicamento; verificar normativa local.'],
+['Alantoína','Acondicionador cutáneo','Ingrediente utilizado en fórmulas acondicionadoras y calmantes.','La tolerancia depende de la formulación.'],
+['Alfa arbutina','Activo para tono desigual','Ingrediente cosmético utilizado en fórmulas para mejorar la apariencia del tono desigual.','Revisar concentración, estabilidad y normativa local.'],
+['Ácido tranexámico','Activo para tono desigual','Se utiliza en cosmética para mejorar la apariencia de manchas y tono irregular.','No confundir uso cosmético tópico con tratamientos médicos.'],
+['Ácido láctico','Alfa hidroxiácido','Exfoliante e ingrediente humectante según concentración y formulación.','Puede irritar; revisar pH, concentración y modo de uso.'],
+['Ácido poliglutámico','Humectante','Polímero utilizado para acondicionar y ayudar a mantener la hidratación superficial.','La evidencia y desempeño dependen de la formulación.'],
+['Zinc PCA','Seborregulador cosmético','Ingrediente utilizado en fórmulas para piel con tendencia grasa.','Evaluar tolerancia y formulación completa.'],
+['Azufre','Activo queratolítico','Ingrediente presente en algunas formulaciones para piel con tendencia acneica.','Puede resecar o irritar; revisar indicaciones del producto.'],
+['Bakuchiol','Activo cosmético','Ingrediente vegetal utilizado en cosmética de cuidado antiedad.','No asumir equivalencia clínica con retinoides; revisar formulación.'],
+['Péptidos','Complejo peptídico','Grupo de ingredientes utilizados en fórmulas acondicionadoras y antiedad.','La función depende del péptido, concentración y vehículo.'],
+['Coenzima Q10','Antioxidante','Ingrediente antioxidante utilizado en productos de cuidado cutáneo.','La estabilidad depende de la formulación.'],
+['Vitamina E (tocoferol)','Antioxidante','Antioxidante liposoluble utilizado en cosmética.','Puede existir sensibilidad individual; revisar fórmula.'],
+['Ácido ferúlico','Antioxidante','Antioxidante utilizado en fórmulas combinadas.','La estabilidad depende del pH y de los otros ingredientes.'],
+['Glutatión','Antioxidante','Ingrediente utilizado en algunas fórmulas cosméticas antioxidantes.','Evidencia y estabilidad variables según presentación.'],
+['Extracto de té verde','Extracto botánico','Ingrediente botánico con componentes antioxidantes.','La composición depende del extracto.'],
+['Regaliz (ácido glicirrícico / glabridina)','Extracto botánico','Componentes del regaliz utilizados en fórmulas calmantes y para tono desigual.','Verificar estandarización y posibles sensibilidades.'],
+['Bisabolol','Acondicionador cutáneo','Ingrediente utilizado en fórmulas para piel sensible.','Revisar origen y tolerancia individual.'],
+['Beta-glucano','Humectante / acondicionador','Ingrediente utilizado para acondicionar y mantener la hidratación.','La fuente y formulación modifican sus propiedades.'],
+['Urea','Humectante','Humectante utilizado en productos para piel seca; la función varía con la concentración.','Concentraciones altas pueden tener efecto queratolítico e irritar.'],
+['Escualano','Emoliente','Lípido emoliente que ayuda a suavizar la piel.','Revisar compatibilidad con la fórmula completa.'],
+['Colesterol','Lípido de barrera','Lípido utilizado en fórmulas orientadas al cuidado de la barrera cutánea.','Considerar proporción con ceramidas y ácidos grasos.'],
+['Ácidos grasos (linoleico)','Lípidos','Lípidos utilizados como emolientes y en fórmulas de barrera.','La fuente y estabilidad importan.'],
+['PHA (gluconolactona)','Polihidroxiácido','Exfoliante de uso cosmético en formulaciones específicas.','Puede irritar; seguir indicaciones del fabricante.'],
+['Ácido kójico','Activo para tono desigual','Ingrediente utilizado en cosmética para mejorar la apariencia de manchas.','Puede sensibilizar; revisar concentración y normativa.'],
+['Madecassoside','Derivado de centella','Ingrediente utilizado en fórmulas acondicionadoras.','La evidencia depende de la formulación.'],
+['Ectoína','Acondicionador / osmoprotector','Ingrediente utilizado en fórmulas para acondicionar la piel.','Revisar la formulación completa.'],
+['Cafeína','Activo cosmético','Ingrediente utilizado en productos faciales y de contorno de ojos.','No atribuir efectos médicos; resultados cosméticos variables.'],
+['DMAE','Activo cosmético','Ingrediente presente en algunas formulaciones cosméticas reafirmantes.','Evidencia limitada y formulaciones variables; revisar seguridad y normativa.'],
+['Silicio orgánico','Activo cosmético','Ingrediente utilizado en algunas formulaciones cosméticas.','Verificar forma química, evidencia y ficha técnica.'],
+['N-acetil glucosamina','Activo para tono / hidratación','Ingrediente utilizado en fórmulas para hidratación y apariencia del tono.','La tolerancia depende de concentración y combinación.'],
+['Ácido succínico','Ácido orgánico','Ingrediente presente en algunas fórmulas para piel con imperfecciones.','La evidencia cosmética y tolerancia dependen de la formulación.'],
+['Ácido lactobiónico','Polihidroxiácido','PHA utilizado en fórmulas exfoliantes cosméticas.','Revisar concentración, pH y tolerancia.'],
+['Probióticos / lisados fermentados','Fermentos cosméticos','Ingredientes fermentados utilizados para acondicionar la piel.','Distinguir microorganismos vivos de lisados o fermentos; evidencia variable.']
+];
+let db=load();
+// Migración no destructiva de datos anteriores
+db.payments=db.payments||[];db.settings=db.settings||{};db.settings.vatRate=db.settings.vatRate??19;db.clients=(db.clients||[]).map(c=>({...c,photos:c.photos||[]}));db.treatments=(db.treatments||[]).map(t=>({...t,sessions:t.sessions||[{id:t.id+'_s1',date:t.date||'',notes:t.notes||'',products:t.products||'',equipment:t.equipment||'',aftercare:t.aftercare||'',photos:t.photos||[]}],total:t.total??0,vatMode:t.vatMode||'included',plannedSessions:t.plannedSessions||1}));
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {clients:[],assessments:[],treatments:[],protocols:[],routines:[],ingredients:starterIngredients.map((x,i)=>({id:'i'+i,name:x[0],category:x[1],function:x[2],precautions:x[3],custom:false})),appointments:[],inventory:[],inventoryMovements:[],expenses:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));if(window.cloudReady)cloudSave();}
+let page='dashboard';
+const navItems=[['dashboard','⌂','Inicio'],['clients','♙','Clientes'],['inventory','▣','Inventario'],['recipes','☷','Recetas'],['assessments','▤','Evaluación cutánea'],['treatments','✧','Tratamientos'],['protocols','☷','Protocolos'],['ingredients','⚗','Principios activos'],['routines','♡','Rutinas'],['appointments','▦','Agenda'],['reports','▧','Informes'],['expenses','＄','Gastos'],['settings','⚙','Configuración']];
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return 'sl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function date(){return new Date().toLocaleDateString('es-CL')}
+function toast(s){let r=document.getElementById('toastroot');r.innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>r.innerHTML='',2600)}
+let moreOpen=false;
+const mobilePrimary=['dashboard','clients','assessments','treatments'];
+function nav(){
+  let html=navItems.map(([k,ic,t])=>`<button class="${page===k?'active':''}" onclick="go('${k}')"><span class="ico">${ic}</span>${t}</button>`).join('');
+  document.getElementById('sidenav').innerHTML=html;
+  const primary=navItems.filter(([k])=>mobilePrimary.includes(k));
+  const extra=navItems.filter(([k])=>!mobilePrimary.includes(k));
+  const moreActive=extra.some(([k])=>page===k);
+  document.getElementById('mobilebar').innerHTML=primary.map(([key,ic,t])=>`<button aria-label="${t}" class="${page===key?'active':''}" onclick="go('${key}')"><span>${ic}</span>${({'dashboard':'Inicio','clients':'Clientes','assessments':'Evaluación','treatments':'Tratamientos'})[key]}</button>`).join('')+`<button aria-label="Más opciones" aria-expanded="${moreOpen?'true':'false'}" class="${moreActive||moreOpen?'active':''}" onclick="toggleMore()"><span>☷</span>Más</button>`;
+  let menu=document.getElementById('moreMenu');
+  if(!menu){menu=document.createElement('div');menu.id='moreMenu';menu.className='more-menu';document.querySelector('.app').appendChild(menu)}
+  menu.className='more-menu'+(moreOpen?' open':'');
+  menu.innerHTML=extra.map(([key,ic,t])=>`<button class="${page===key?'active':''}" onclick="go('${key}')"><span>${ic}</span>${({'protocols':'Protocolos','ingredients':'Activos','routines':'Rutinas','appointments':'Agenda','reports':'Informes','settings':'Ajustes'})[key]||t}</button>`).join('');
+}
+function toggleMore(){moreOpen=!moreOpen;nav()}
+
+function go(p){page=p;moreOpen=false;render()}
+function shell(kicker,title,desc,action=''){return `<div class="heading"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function metric(label,value,sub){return `<div class="card metric"><span>${label}</span><strong>${value}</strong><small>${sub||'Registro del espacio de trabajo'}</small></div>`}
+function render(){nav();let m=document.getElementById('main');m.innerHTML=views[page]();if(page==='clients')drawClients();if(page==='ingredients')drawIngredients();if(page==='inventory')drawInventory()}
+function dashboardFinancePanel(){
+ const month=agendaISO().slice(0,7),label=new Date(month+'-15T12:00:00').toLocaleDateString('es-CL',{month:'long',year:'numeric'});
+ const payments=(db.payments||[]).filter(x=>String(x.date||'').startsWith(month));
+ const expenses=(db.expenses||[]).filter(x=>(x.paymentStatus||'Pagado')!=='Pendiente'&&String(x.paymentDate||x.date||'').startsWith(month));
+ const pending=(db.expenses||[]).filter(x=>x.paymentStatus==='Pendiente'&&String(x.date||'').startsWith(month));
+ const income=payments.reduce((a,x)=>a+Number(x.amount||0),0),out=expenses.reduce((a,x)=>a+Number(x.amount||0),0),due=pending.reduce((a,x)=>a+Number(x.amount||0),0);
+ const plans=(db.treatments||[]).filter(p=>String((p.sessions||[])[0]?.date||p.created||'').startsWith(month)).reduce((a,p)=>a+planTax(p).gross,0);
+ return '<section class="panel section"><div class="panelhead"><div><h2 style="margin:0">Resumen financiero · '+esc(label)+'</h2><small class="subtle">Flujo de caja real del mes</small></div></div><div class="statgrid"><div class="statbox"><small>Ingresos recibidos</small><b>'+money(income)+'</b></div><div class="statbox"><small>Gastos pagados</small><b>'+money(out)+'</b></div><div class="statbox"><small>Flujo neto</small><b style="color:'+(income-out>=0?'#47765d':'#a34f49')+'">'+money(income-out)+'</b></div><div class="statbox"><small>Gastos pendientes</small><b>'+money(due)+'</b></div></div><p class="subtle" style="margin:12px 0">Valor de planes iniciados en el mes: <b>'+money(plans)+'</b>. Este valor no se suma a los ingresos recibidos.</p><button class="btn" onclick="downloadMonthlyExcel()">Descargar informe para Excel / Google Sheets</button></section>';
+}
+function dashboardAlerts(){
+ const today=agendaISO();
+ const upcoming=(db.appointments||[]).filter(a=>(a.date||'')>=today&&!['Cancelada','Realizada','No asistió'].includes(a.status||'')).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+ const pendingExpenses=(db.expenses||[]).filter(x=>x.paymentStatus==='Pendiente');
+ const lowStock=(db.inventory||[]).filter(p=>Number(p.stock||0)<=Number(p.minStock||0));
+ const pendingPlans=(db.treatments||[]).filter(p=>Math.max(0,planTax(p).gross-planPaid(p.id))>0);
+ const cards=[
+  {label:'Citas próximas',value:upcoming.length,detail:upcoming.slice(0,3).map(a=>esc(agendaDate(a.date))+' · '+esc(a.time||'Sin hora')+' · '+esc(clientName(a.clientId))).join('<br>')||'No hay citas próximas.',page:'appointments',action:'Abrir agenda'},
+  {label:'Gastos pendientes',value:pendingExpenses.length,detail:pendingExpenses.slice(0,2).map(x=>esc(x.description)+' · '+money(x.amount)).join('<br>')||'No tienes gastos pendientes.',page:'expenses',action:'Revisar gastos'},
+  {label:'Stock bajo',value:lowStock.length,detail:lowStock.slice(0,2).map(p=>esc(p.name)+' · '+Number(p.stock||0)+' '+esc(p.unit||'unidades')).join('<br>')||'Todos los productos están sobre el mínimo.',page:'inventory',action:'Ver inventario'},
+  {label:'Planes con saldo',value:pendingPlans.length,detail:pendingPlans.slice(0,2).map(p=>esc(clientName(p.clientId))+' · '+esc(p.name)+' · '+money(Math.max(0,planTax(p).gross-planPaid(p.id)))).join('<br>')||'No hay saldos pendientes.',page:'treatments',action:'Ver tratamientos'}
+ ];
+ return '<section class="panel section"><div class="panelhead"><h2>Panel de pendientes</h2><span class="subtle">Prioridades de gestión</span></div><div class="statgrid">'+cards.map(c=>'<div class="statbox"><small>'+c.label+'</small><b>'+c.value+'</b><p class="subtle" style="font-size:13px;line-height:1.5;margin:8px 0">'+c.detail+'</p><button class="btn secondary small" onclick="go(\''+c.page+'\')">'+c.action+'</button></div>').join('')+'</div></section>';
+}
+const views={
+dashboard:()=>`<section class="hero-editorial"><div class="hero-content"><h1 class="hero-welcome">Bienvenida, ${esc(db.settings?.professional||'Carolina')}</h1><p class="hero-subtitle">Tu centro de gestión cosmetológica.</p><div class="hero-metrics"><div class="hero-metric"><div class="metric-icon">♧</div><span>Clientes registrados</span><strong>${db.clients.length}</strong></div><div class="hero-metric"><div class="metric-icon">☑</div><span>Evaluaciones cutáneas</span><strong>${db.assessments.length}</strong></div><div class="hero-metric"><div class="metric-icon">▱</div><span>Tratamientos sesiones</span><strong>${db.treatments.length}</strong></div><div class="hero-metric"><div class="metric-icon">⚗</div><span>Protocolos creados</span><strong>${db.protocols.length}</strong></div></div></div></section>${dashboardAlerts()}${dashboardFinancePanel()}<section class="quick-editorial"><h2 class="quick-title">Accesos rápidos</h2><div class="quick-photo-grid"><button class="quick-photo" onclick="openClient()"><img src="./quick-1.jpg" alt="Agenda y ficha de cliente"><span class="quick-photo-label"><span class="quick-glyph">♙</span>Nueva cliente</span></button><button class="quick-photo" onclick="openAssessment()"><img src="./quick-2.jpg" alt="Evaluación de piel"><span class="quick-photo-label"><span class="quick-glyph">⌕</span>Evaluación cutánea</span></button><button class="quick-photo" onclick="openTreatment()"><img src="./quick-3.jpg" alt="Tratamiento cosmético"><span class="quick-photo-label"><span class="quick-glyph">▱</span>Nuevo tratamiento</span></button><button class="quick-photo" onclick="openProtocol()"><img src="./quick-4.jpg" alt="Producto cosmético"><span class="quick-photo-label"><span class="quick-glyph">⚗</span>Crear protocolo</span></button></div></section><div class="dashboard-lower"><section class="panel recent-activity"><h2>Actividad reciente</h2>${db.clients.length?db.clients.slice(-5).reverse().map(c=>`<div class="ingredient"><div><b>${esc(c.name)}</b><small class="muted">${esc(c.phone||'Sin teléfono')} · ${esc(c.created||'')}</small></div><button class="btn secondary small" onclick="clientDetail('${c.id}')">Ver ficha</button></div>`).join(''):'<div class="empty"><b>Aún no hay clientas</b>Registra tu primera ficha para comenzar.</div>'}</section><section class="panel"><h2>Resumen de trabajo</h2><p class="muted">${new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><p>Organiza tus fichas, evaluaciones y tratamientos desde un solo espacio.</p><button class="btn secondary" onclick="go('reports')">Ver informes</button></section></div><div class="notice section"><b>Privacidad:</b> esta versión guarda los datos localmente en este navegador. Úsala con datos ficticios mientras no configuremos autenticación y almacenamiento seguro en servidor. No cargues antecedentes sensibles ni fotografías reales de clientas todavía.</div>`,
+clients:()=>`${shell('GESTIÓN DE CLIENTES','Clientes','Administra fichas personales y consulta su historial.',`<button class="btn" onclick="openClient()">＋ Nueva clienta</button>`)}<section class="panel" id="birthday-reminders">${birthdayReminderPanel()}</section><div class="toolbar"><input class="search" id="clientsearch" placeholder="Buscar por nombre, teléfono o correo..." oninput="drawClients()"></div><section class="panel"><div class="tablewrap" id="clienttable"></div></section>`,
+assessments:()=>`${shell('ANÁLISIS ESTÉTICO','Evaluación cutánea','Registra observaciones estéticas y conserva la evolución de cada clienta.',`<button class="btn" onclick="openAssessment()">＋ Nueva evaluación</button>`)}<section class="panel"><div class="tablewrap assessment-desktop">${db.assessments.length?`<table><thead><tr><th>Fecha</th><th>Clienta</th><th>Biotipo</th><th>Fototipo</th><th>Antecedentes de salud</th><th>Observaciones</th><th>Acciones</th></tr></thead><tbody>${db.assessments.slice().reverse().map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(clientName(a.clientId))}</td><td>${esc(a.biotype)}</td><td>${esc(a.fitzpatrick)}</td><td>${esc([...(a.healthConditions||[]),a.healthOther].filter(Boolean).join(', ')||'No informados')}</td><td>${esc(a.notes||'—')}</td><td><div class="action-row"><button class="btn secondary small" onclick="openAssessment('', '${a.id}')">Editar</button><button class="btn danger small" onclick="deleteAssessment('${a.id}')">Eliminar</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty"><b>Sin evaluaciones registradas</b>Las evaluaciones que crees aparecerán aquí.</div>'}</div><div class="assessment-mobile-cards">${db.assessments.length?db.assessments.slice().reverse().map(a=>`<article class="assessment-card"><div class="assessment-card-top"><b>${esc(clientName(a.clientId))}</b><span>${esc(a.date)}</span></div><div class="assessment-card-grid"><div><small>Biotipo</small><strong>${esc(a.biotype||'No determinado')}</strong></div><div><small>Fototipo</small><strong>${esc(a.fitzpatrick||'No determinado')}</strong></div></div><p><small>Antecedentes de salud</small><br>${esc([...(a.healthConditions||[]),a.healthOther].filter(Boolean).join(', ')||'No informados')}</p><p><small>Observaciones</small><br>${esc(a.notes||'Sin observaciones')}</p><div class="assessment-card-actions"><button class="btn secondary small" onclick="openAssessment('', '${a.id}')">Editar evaluación</button><button class="btn danger small" onclick="deleteAssessment('${a.id}')">Eliminar</button></div></article>`).join(''):'<div class="empty"><b>Sin evaluaciones registradas</b>Las evaluaciones que crees aparecerán aquí.</div>'}</div></section>`,
+treatments:()=>`${shell('REGISTRO DE SESIONES','Tratamientos','Documenta sesiones, productos, equipos y cuidados posteriores.',`<button class="btn" onclick="openTreatment()">＋ Registrar sesión</button>`)}<section class="panel"><div class="tablewrap">${db.treatments.length?`<table><thead><tr><th>Fecha</th><th>Clienta</th><th>Tratamiento</th><th>Productos / equipos</th><th>Control</th></tr></thead><tbody>${db.treatments.slice().reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(clientName(t.clientId))}</td><td>${esc(t.name)}</td><td>${esc(t.products||'—')}<small>${esc(t.equipment||'')}</small></td><td>${esc(t.control||'—')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty"><b>Sin sesiones</b>Registra el primer tratamiento realizado.</div>'}</div></section>`,
+protocols:()=>`${shell('DISEÑO PROFESIONAL','Protocolos faciales','Crea plantillas de trabajo editables para tus procedimientos.',`<button class="btn" onclick="openProtocol()">＋ Crear protocolo</button>`)}<section class="panel">${db.protocols.length?db.protocols.slice().reverse().map(p=>`<div class="ingredient"><div><b>${esc(p.name)}</b><small class="muted">${esc(p.objective||'Sin objetivo')} · ${esc(p.duration||'Duración no indicada')}</small></div><button class="btn secondary small" onclick="printProtocol('${p.id}')">Imprimir</button></div>`).join(''):'<div class="empty"><b>Tu biblioteca comienza aquí</b>Guarda protocolos para reutilizarlos.</div>'}</section>`,
+ingredients:()=>`${shell('BIBLIOTECA DE CONSULTA','Principios activos','Consulta ingredientes cosméticos y agrega tus propias notas.',`<button class="btn" onclick="openIngredient()">＋ Agregar ingrediente</button>`)}<div class="toolbar"><input class="search" id="ingsearch" placeholder="Buscar ingrediente o función..." oninput="drawIngredients()"></div><section class="panel"><div id="ingredientlist"></div></section><div class="notice section">Contenido orientativo. Verifica siempre la ficha técnica, formulación, regulación aplicable y bibliografía antes de recomendar o utilizar un producto.</div>`,
+routines:()=>`${shell('CUIDADO EN CASA','Rutinas domiciliarias','Organiza indicaciones AM y PM para cada clienta.',`<button class="btn" onclick="openRoutine()">＋ Crear rutina</button>`)}<section class="panel">${db.routines.length?db.routines.slice().reverse().map(r=>`<div class="ingredient"><div><b>${esc(r.name)}</b><small class="muted">${esc(clientName(r.clientId))} · ${esc(r.date)}</small></div><button class="btn secondary small" onclick="printRoutine('${r.id}')">Imprimir / PDF</button></div>`).join(''):'<div class="empty"><b>No hay rutinas todavía</b>Crea una rutina y asóciala a una clienta.</div>'}</section>`,
+appointments:()=>appointmentsView(),
+reports:()=>`${shell('DOCUMENTACIÓN','Informes','Imprime o guarda como PDF tus listados y documentos.', '')}<section class="panel"><h2>Exportación de datos</h2><p class="muted">Descarga una copia JSON de los registros guardados en este navegador. Este archivo contiene información que puede ser privada: guárdalo de forma segura.</p><div class="actions"><button class="btn" onclick="exportData()">Descargar copia de seguridad</button><button class="btn secondary" onclick="window.print()">Imprimir esta página</button><label class="btn secondary">Importar copia JSON<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label></div></section><section class="panel section"><h2>Resumen del espacio</h2><p>Clientes: <b>${db.clients.length}</b> · Evaluaciones: <b>${db.assessments.length}</b> · Tratamientos: <b>${db.treatments.length}</b> · Protocolos: <b>${db.protocols.length}</b></p></section>`,
+settings:()=>`${shell('PREFERENCIAS','Configuración','Personaliza los datos visibles en tus documentos.', '')}<section class="panel"><form onsubmit="saveSettings(event)"><div class="formgrid"><div class="field"><label>Nombre profesional</label><input name="professional" value="${esc(db.settings?.professional||'Carolina')}"></div><div class="field"><label>Nombre del centro</label><input name="business" value="${esc(db.settings?.business||'DEPIELCHILE')}"></div><div class="field"><label>Correo de contacto</label><input name="email" type="email" value="${esc(db.settings?.email||'')}"></div><div class="field"><label>Teléfono</label><input name="phone" value="${esc(db.settings?.phone||'')}"></div><div class="field full"><label>Eslogan o firma</label><input name="signature" value="${esc(db.settings?.signature||'La ciencia de la piel, en tus manos.')}"></div></div><button class="btn">Guardar configuración</button></form></section><section class="panel section"><h2>Datos y privacidad</h2><p class="muted">Los registros de esta versión se guardan en el almacenamiento local del navegador y no están sincronizados ni protegidos por cuentas de usuario.</p><button class="btn danger" onclick="clearData()">Eliminar todos los datos locales</button></section>`
+};
+function clientName(cid){return db.clients.find(c=>c.id===cid)?.name||'Cliente eliminado'}
+function drawClients(){let q=(document.getElementById('clientsearch')?.value||'').toLowerCase();let arr=db.clients.filter(c=>(c.name+' '+c.phone+' '+c.email).toLowerCase().includes(q));let el=document.getElementById('clienttable');if(!el)return;el.innerHTML=arr.length?`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Registro</th><th>Acciones</th></tr></thead><tbody>${arr.slice().reverse().map(c=>`<tr><td><b>${esc(c.name)}</b><small>${esc(c.city||'')}</small></td><td>${esc(c.phone||'—')}<small>${esc(c.email||'')}</small></td><td>${esc(c.created||'')}</td><td><div class="actions"><button class="btn secondary small" onclick="clientDetail('${c.id}')">Ver ficha</button><button class="btn secondary small" onclick="openClient('${c.id}')">Editar</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty"><b>No se encontraron clientas</b>Prueba otra búsqueda o registra una nueva.</div>'}
+function modal(title,body){document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div>${body}</div></div>`}
+function closeModal(){document.getElementById('modalroot').innerHTML=''}
+function optsClients(selected=''){return `<option value="">Seleccionar clienta</option>`+db.clients.map(c=>`<option value="${c.id}" ${selected===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}
+function openClient(cid=''){
+ let c=db.clients.find(x=>x.id===cid)||{};
+ const healthOptions=['Hipertensión arterial (presión alta)','Diabetes tipo 1','Diabetes tipo 2','Resistencia a la insulina','Dislipidemia / colesterol o triglicéridos altos','Enfermedad tiroidea','Enfermedad cardiovascular','Enfermedad renal','Enfermedad hepática','Enfermedad autoinmune','Epilepsia','Cáncer actual o antecedente oncológico','Alteraciones de coagulación','Uso de anticoagulantes','Inmunosupresión','Embarazo','Lactancia'];
+ modal(cid?'Editar clienta':'Nueva clienta',`<form onsubmit="saveClient(event,'${cid}')"><div class="formgrid">
+ <div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(c.name||'')}"></div>
+ <div class="field"><label>Fecha de nacimiento</label><input type="date" name="birth" value="${esc(c.birth||'')}"></div>
+ <div class="field"><label>Teléfono</label><input name="phone" value="${esc(c.phone||'')}" placeholder="+56 9..."></div>
+ <div class="field"><label>Correo</label><input name="email" type="email" value="${esc(c.email||'')}"></div>
+ <div class="field"><label>Ciudad</label><input name="city" value="${esc(c.city||'')}"></div>
+ <div class="field"><label>Estado de ficha</label><select name="status"><option ${c.status==='Activa'?'selected':''}>Activa</option><option ${c.status==='Archivada'?'selected':''}>Archivada</option></select></div>
+ <div class="field full"><label>Estado de salud · antecedentes declarados</label><p class="subtle">Marca solo lo que la clienta informa. No corresponde a un diagnóstico médico.</p><div class="checkgrid">${healthOptions.map(x=>`<label class="checkitem"><input type="checkbox" name="healthConditions" value="${esc(x)}" ${(c.healthConditions||[]).includes(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>
+ <div class="field full"><label>Otros antecedentes / medicamentos informados</label><textarea name="history" placeholder="Detalle de otros antecedentes y medicamentos declarados...">${esc(c.history||'')}</textarea></div>
+ <div class="field full"><label>Alergias o sensibilidades declaradas</label><textarea name="allergies">${esc(c.allergies||'')}</textarea></div>
+ <div class="field full"><label>Observaciones</label><textarea name="notes">${esc(c.notes||'')}</textarea></div></div>
+ <div class="notice">Registra únicamente información necesaria, declarada por la clienta y con su consentimiento.</div><button class="btn">Guardar ficha</button></form>`);
+}
+function saveClient(e,cid){e.preventDefault();let fd=new FormData(e.target),f=Object.fromEntries(fd);f.healthConditions=fd.getAll('healthConditions');if(cid){Object.assign(db.clients.find(c=>c.id===cid),f,{updated:date()})}else db.clients.push({id:id(),...f,created:date()});save();closeModal();render();toast('Ficha guardada correctamente')}
+function clientDetail(cid){let c=db.clients.find(x=>x.id===cid);if(!c)return;let as=db.assessments.filter(x=>x.clientId===cid),ts=db.treatments.filter(x=>x.clientId===cid),rs=db.routines.filter(x=>x.clientId===cid);modal('Ficha de '+esc(c.name),`<div class="notice">Ficha personal · ${esc(c.status||'Activa')} · Registro ${esc(c.created||'')}</div><div class="formgrid"><div><b>Contacto</b><p>${esc(c.phone||'—')}<br>${esc(c.email||'—')}<br>${esc(c.city||'')}</p></div><div><b>Fecha de nacimiento</b><p>${esc(c.birth||'No informada')}</p></div><div class="full"><b>Alergias / sensibilidades</b><p>${esc(c.allergies||'Sin información')}</p></div><div class="full"><b>Estado de salud declarado</b><p>${esc([...(c.healthConditions||[]),c.history].filter(Boolean).join(' · ')||'Sin información')}</p></div><div class="full"><b>Observaciones</b><p>${esc(c.notes||'—')}</p></div></div><hr><p><b>${as.length}</b> evaluaciones · <b>${ts.length}</b> tratamientos · <b>${rs.length}</b> rutinas</p><div class="actions"><button class="btn small" onclick="clientHistory('${cid}')">Ver historial integral</button><button class="btn small" onclick="closeModal();openAssessment('${cid}')">＋ Evaluación</button><button class="btn small" onclick="closeModal();openTreatment('${cid}')">＋ Tratamiento</button><button class="btn secondary small" onclick="closeModal();openRoutine('${cid}')">＋ Rutina</button><button class="btn danger small" onclick="deleteClient('${cid}')">Eliminar ficha</button></div>`)}
+function clientHistory(cid){
+let c=db.clients.find(x=>x.id===cid);if(!c)return;
+let items=[];
+(db.assessments||[]).filter(x=>x.clientId===cid).forEach(x=>items.push({date:x.date||'',type:'Evaluación cutánea',title:(x.biotype||'Biotipo no indicado')+' · Fototipo '+(x.fitzpatrick||'No indicado'),body:'<p><b>Hidratación:</b> '+esc(x.hydration||'—')+' · <b>Sensibilidad:</b> '+esc(x.sensitivity||'—')+'</p>'+((x.healthConditions||[]).length?'<p><b>Antecedentes declarados:</b> '+esc(x.healthConditions.join(', '))+'</p>':'')+(x.healthOther?'<p><b>Otros antecedentes:</b> '+esc(x.healthOther)+'</p>':'')+(x.medications?'<p><b>Medicamentos informados:</b> '+esc(x.medications)+'</p>':'')+(x.allergies?'<p><b>Alergias:</b> '+esc(x.allergies)+'</p>':'')+(x.zones?'<p><b>Observaciones por zonas:</b> '+esc(x.zones)+'</p>':'')+(x.features?'<p><b>Estado cutáneo:</b> '+esc(x.features)+'</p>':'')+(x.notes?'<p><b>Observaciones profesionales:</b> '+esc(x.notes)+'</p>':'')+(x.recommendations?'<p><b>Recomendaciones:</b> '+esc(x.recommendations)+'</p>':'' )}));
+(db.treatments||[]).filter(x=>x.clientId===cid).forEach(p=>(p.sessions||[]).forEach(s=>items.push({date:s.date||p.created||'',type:'Sesión de tratamiento',title:esc(p.name)+' · Sesión '+(s.number||1)+(p.archived?' · Archivado':''),body:(s.products?'<p><b>Productos:</b> '+esc(s.products)+'</p>':'')+(s.equipment?'<p><b>Aparatología:</b> '+esc(s.equipment)+'</p>':'')+(s.notes?'<p><b>Observaciones / reacciones:</b> '+esc(s.notes)+'</p>':'')+(s.aftercare?'<p><b>Cuidados posteriores:</b> '+esc(s.aftercare)+'</p>':'')+((s.inventoryUsage||[]).length?'<p><b>Insumos:</b> '+s.inventoryUsage.map(u=>esc(u.name)+' · '+u.quantity+' '+esc(u.unit)).join(', ')+' · <b>Costo:</b> '+money(s.inventoryCost??inventorySessionCost(s.inventoryUsage))+'</p>':'')+((s.photos||[]).length?'<div class="photo-grid">'+s.photos.map(ph=>photoBlock(ph.data,'Foto sesión '+(s.number||1))).join('')+'</div>':'' )})));
+(db.payments||[]).filter(x=>(db.treatments||[]).some(p=>p.id===x.planId&&p.clientId===cid)).forEach(x=>{let p=db.treatments.find(p=>p.id===x.planId);items.push({date:x.date||'',type:'Pago recibido',title:money(x.amount)+' · '+esc(p?.name||'Tratamiento'),body:'<p><b>Medio:</b> '+esc(x.method||'No indicado')+(x.reference?' · <b>Referencia:</b> '+esc(x.reference):'')+'</p>'})});
+(db.routines||[]).filter(x=>x.clientId===cid).forEach(x=>items.push({date:x.date||'',type:'Rutina domiciliaria',title:esc(x.name||'Rutina'),body:'<p><b>Mañana:</b><br>'+esc(x.am||'—').replace(/\n/g,'<br>')+'</p><p><b>Noche:</b><br>'+esc(x.pm||'—').replace(/\n/g,'<br>')+'</p>'+(x.notes?'<p><b>Indicaciones:</b> '+esc(x.notes)+'</p>':'' )}));
+(db.appointments||[]).filter(x=>x.clientId===cid).forEach(x=>items.push({date:x.date||'',type:'Cita / control',title:esc(x.reason||'Cita')+' · '+esc(x.status||'Pendiente'),body:'<p>'+esc(x.time||'')+'</p>'}));
+items.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+let timeline=items.length?items.map(x=>'<article class="sessionline"><div class="subtle">'+esc(x.date||'Fecha no registrada')+' · '+esc(x.type)+'</div><h3 style="margin:6px 0">'+x.title+'</h3>'+x.body+'</article>').join(''):'<div class="empty">Todavía no hay actividad registrada para esta clienta.</div>';
+let plans=(db.treatments||[]).filter(x=>x.clientId===cid),paid=plans.reduce((sum,p)=>sum+planPaid(p.id),0),balance=plans.reduce((sum,p)=>sum+Math.max(0,planTax(p).gross-planPaid(p.id)),0);
+modal('Historial integral · '+esc(c.name),'<div class="statgrid"><div class="statbox"><small>Evaluaciones</small><b>'+(db.assessments||[]).filter(x=>x.clientId===cid).length+'</b></div><div class="statbox"><small>Tratamientos</small><b>'+plans.length+'</b></div><div class="statbox"><small>Pagos recibidos</small><b>'+money(paid)+'</b></div><div class="statbox"><small>Saldos pendientes</small><b>'+money(balance)+'</b></div></div><div class="actions" style="margin:14px 0"><button class="btn secondary small" onclick="printClientHistory(\''+cid+'\')">Imprimir historial / PDF</button></div><h3>Actividad cronológica</h3>'+timeline);
+}
+function printClientHistory(cid){
+let c=db.clients.find(x=>x.id===cid);if(!c)return;
+let as=(db.assessments||[]).filter(x=>x.clientId===cid).sort((a,b)=>(a.date||'').localeCompare(b.date||'')),ts=(db.treatments||[]).filter(x=>x.clientId===cid),rs=(db.routines||[]).filter(x=>x.clientId===cid),aps=(db.appointments||[]).filter(x=>x.clientId===cid),ps=(db.payments||[]).filter(x=>ts.some(p=>p.id===x.planId));
+let gross=ts.reduce((n,p)=>n+Number(planTax(p).gross||0),0),paid=ts.reduce((n,p)=>n+Number(planPaid(p.id)||0),0),balance=ts.reduce((n,p)=>n+Math.max(0,Number(planTax(p).gross||0)-Number(planPaid(p.id)||0)),0);
+let section=(title,body)=>'<section class="report-section"><h2>'+title+'</h2>'+body+'</section>',field=(label,value)=>value?'<p><b>'+label+':</b> '+esc(value)+'</p>':'';
+let html='<div class="report-cover"><div class="report-brand">DEPIELCHILE</div><div class="report-kicker">EXPEDIENTE PROFESIONAL</div><h1>Historial integral de atención</h1><p class="report-name">'+esc(c.name)+'</p><p>Documento de seguimiento cosmetológico · Emitido '+date()+'</p></div>';
+html+=section('01 · Identificación de la clienta','<div class="report-grid"><div>'+field('Fecha de nacimiento',c.birth)+field('Edad',ageFromBirth(c.birth))+'</div><div>'+field('Teléfono',c.phone)+field('Correo',c.email)+field('Comuna / ciudad',c.city)+'</div></div>'+field('Fecha de registro',c.created)+field('Estado de ficha',c.status||'Activa'));
+html+=section('02 · Antecedentes y observaciones',field('Alergias y sensibilidades',c.allergies||'Sin información')+field('Antecedentes informados',c.history||'Sin información')+field('Observaciones',c.notes||'Sin observaciones'));
+html+=section('03 · Evaluaciones cutáneas',as.length?as.map((x,i)=>'<article class="report-entry"><div class="report-date">'+esc(x.date||'Fecha no registrada')+' · Evaluación '+(i+1)+'</div><h3>'+esc(x.biotype||'Biotipo no determinado')+' · Fototipo '+esc(x.fitzpatrick||'No indicado')+'</h3>'+field('Hidratación',x.hydration)+field('Sensibilidad',x.sensitivity)+field('Antecedentes declarados',(x.healthConditions||[]).join(', '))+field('Otros antecedentes',x.healthOther)+field('Medicamentos informados',x.medications)+field('Alergias',x.allergies)+field('Observaciones por zonas',x.zones)+field('Características cutáneas',x.features)+field('Observaciones profesionales',x.notes)+field('Recomendaciones',x.recommendations)+'</article>').join(''):'<p class="report-muted">No hay evaluaciones registradas.</p>');
+html+=section('04 · Planes y sesiones de tratamiento',ts.length?ts.map(p=>'<article class="report-entry"><div class="report-date">'+(p.archived?'PLAN ARCHIVADO':'PLAN ACTIVO')+'</div><h3>'+esc(p.name)+'</h3><p>'+((p.sessions||[]).length)+' / '+(p.plannedSessions||1)+' sesiones registradas · Valor del plan '+money(planTax(p).gross)+'</p>'+((p.sessions||[]).length?(p.sessions||[]).map(s=>'<div class="report-session"><h4>Sesión '+(s.number||1)+' · '+esc(s.date||'Fecha no registrada')+'</h4>'+field('Productos utilizados',s.products)+field('Aparatología',s.equipment)+field('Observaciones y reacciones',s.notes)+field('Cuidados posteriores',s.aftercare)+((s.inventoryUsage||[]).length?'<p><b>Insumos:</b> '+s.inventoryUsage.map(u=>esc(u.name)+' · '+u.quantity+' '+esc(u.unit)).join(', ')+'</p><p><b>Costo de insumos:</b> '+money(s.inventoryCost??inventorySessionCost(s.inventoryUsage))+'</p>':'')+((s.photos||[]).length?'<div class="report-photos">'+s.photos.map(ph=>{let src=photoSrc(ph.data);return src?'<figure><img src="'+esc(src)+'"><figcaption>'+esc(ph.date||s.date||'')+' · '+esc(ph.label||'Fotografía de seguimiento')+'</figcaption></figure>':''}).join('')+'</div>':'')+'</div>').join(''):'<p class="report-muted">Sin sesiones registradas.</p>')+'</article>').join(''):'<p class="report-muted">No hay tratamientos registrados.</p>');
+html+=section('05 · Resumen financiero','<div class="report-grid financial"><div><span>Valor total de planes</span><b>'+money(gross)+'</b></div><div><span>Pagos recibidos</span><b>'+money(paid)+'</b></div><div><span>Saldo pendiente</span><b>'+money(balance)+'</b></div></div>'+(ps.length?'<table class="report-table"><thead><tr><th>Fecha</th><th>Tratamiento</th><th>Medio</th><th>Monto</th></tr></thead><tbody>'+ps.map(x=>{let p=ts.find(z=>z.id===x.planId);return '<tr><td>'+esc(x.date||'')+'</td><td>'+esc(p?.name||'Tratamiento')+'</td><td>'+esc(x.method||'—')+'</td><td>'+money(x.amount)+'</td></tr>'}).join('')+'</tbody></table>':'<p class="report-muted">No hay pagos registrados.</p>'));
+html+=section('06 · Rutinas domiciliarias',rs.length?rs.map(x=>'<article class="report-entry"><h3>'+esc(x.name||'Rutina')+'</h3>'+field('Mañana',x.am)+field('Noche',x.pm)+field('Indicaciones',x.notes)+'</article>').join(''):'<p class="report-muted">No hay rutinas registradas.</p>');
+html+=section('07 · Citas y controles',aps.length?aps.map(x=>'<p><b>'+esc(x.date||'')+' '+esc(x.time||'')+'</b> · '+esc(x.reason||'Control')+' · '+esc(x.status||'Pendiente')+'</p>').join(''):'<p class="report-muted">No hay citas registradas.</p>');
+html+='<div class="report-disclaimer">Documento de registro y seguimiento cosmetológico elaborado a partir de la información ingresada en SKINLAB PRO. Los antecedentes de salud corresponden a información declarada por la clienta y no constituyen diagnósticos médicos. Mantener este documento bajo acceso restringido y compartirlo solo con autorización y finalidad legítima.</div>';
+printDoc('Expediente profesional · '+c.name,html);
+}
+
+function deleteClient(cid){if(!confirm('¿Eliminar esta ficha y sus registros asociados? Esta acción no se puede deshacer.'))return;db.clients=db.clients.filter(x=>x.id!==cid);db.assessments=db.assessments.filter(x=>x.clientId!==cid);db.treatments=db.treatments.filter(x=>x.clientId!==cid);db.routines=db.routines.filter(x=>x.clientId!==cid);db.appointments=db.appointments.filter(x=>x.clientId!==cid);save();closeModal();render();toast('Ficha eliminada')}
+function openAssessment(cid='',aid=''){
+let a=db.assessments.find(x=>x.id===aid)||{},selected=a.healthConditions||[];
+const healthOptions=['Hipertensión arterial (presión alta)','Diabetes tipo 1','Diabetes tipo 2','Resistencia a la insulina','Dislipidemia / colesterol o triglicéridos altos','Enfermedad tiroidea','Enfermedad cardiovascular','Enfermedad renal','Enfermedad hepática','Enfermedad autoinmune','Epilepsia','Cáncer actual o antecedente oncológico','Alteraciones de coagulación','Uso de anticoagulantes','Inmunosupresión','Embarazo','Lactancia'];
+modal(aid?'Editar evaluación cutánea':'Nueva evaluación cutánea',`<form onsubmit="saveAssessment(event,'${aid}')"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(a.clientId||cid)}</select></div><div class="field"><label>Fecha *</label><input name="date" type="date" required value="${esc(a.date||new Date().toISOString().slice(0,10))}"></div><div class="field"><label>Biotipo</label><select name="biotype">${['No determinado','Normal','Seca','Grasa','Mixta'].map(x=>`<option ${(a.biotype||'No determinado')===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Fototipo Fitzpatrick</label><select name="fitzpatrick"><option ${!a.fitzpatrick||a.fitzpatrick==='No determinado'?'selected':''}>No determinado</option>${[1,2,3,4,5,6].map(n=>`<option ${String(a.fitzpatrick)===String(n)?'selected':''}>${n}</option>`).join('')}</select></div><div class="field"><label>Hidratación aparente</label><select name="hydration">${['No evaluado','Normal','Leve','Moderado','Marcado'].map(x=>`<option ${(a.hydration||'No evaluado')===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Sensibilidad</label><select name="sensitivity">${['No evaluado','Sin sensibilidad aparente','Leve','Moderada','Marcada'].map(x=>`<option ${(a.sensitivity||'No evaluado')===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field full"><label>Antecedentes de salud informados por la clienta</label><p class="subtle">Marcar solo los antecedentes que la persona declara. No corresponde a un diagnóstico.</p><div class="checkgrid">${healthOptions.map(x=>`<label class="checkitem"><input type="checkbox" name="healthConditions" value="${esc(x)}" ${selected.includes(x)?'checked':''}> ${esc(x)}</label>`).join('')}</div></div><div class="field full"><label>Otros antecedentes de salud / detalle informado</label><textarea name="healthOther">${esc(a.healthOther||'')}</textarea></div><div class="field full"><label>Medicamentos de uso habitual</label><textarea name="medications">${esc(a.medications||'')}</textarea></div><div class="field full"><label>Alergias / sensibilidades</label><textarea name="allergies">${esc(a.allergies||'')}</textarea></div><div class="field full"><label>Observaciones por zonas faciales</label><textarea name="zones">${esc(a.zones||'')}</textarea></div><div class="field full"><label>Características y estado cutáneo observado</label><textarea name="features">${esc(a.features||'')}</textarea></div><div class="field full"><label>Observaciones profesionales</label><textarea name="notes">${esc(a.notes||'')}</textarea></div><div class="field full"><label>Recomendaciones / derivación cuando corresponda</label><textarea name="recommendations">${esc(a.recommendations||'')}</textarea></div></div><div class="notice">Registro estético orientativo; no constituye diagnóstico médico. Si se declara una condición de salud, tratamiento farmacológico o situación que pueda modificar la seguridad del procedimiento, evaluar la pertinencia del servicio y solicitar autorización o evaluación del profesional de salud correspondiente.</div><button class="btn">${aid?'Guardar cambios':'Guardar evaluación'}</button></form>`)
+}
+function saveAssessment(e,aid=''){
+e.preventDefault();let fd=new FormData(e.target),data=Object.fromEntries(fd);data.healthConditions=fd.getAll('healthConditions');
+if(aid){let i=db.assessments.findIndex(x=>x.id===aid);if(i<0){toast('No se encontró la evaluación');return}db.assessments[i]={...db.assessments[i],...data,id:aid};}
+else db.assessments.push({id:id(),...data});
+save();closeModal();render();toast(aid?'Evaluación actualizada':'Evaluación guardada')
+}
+function deleteAssessment(aid){
+let a=db.assessments.find(x=>x.id===aid);if(!a)return;
+if(!confirm('¿Eliminar esta evaluación cutánea? Esta acción no se puede deshacer.'))return;
+db.assessments=db.assessments.filter(x=>x.id!==aid);save();render();toast('Evaluación eliminada')
+}
+function openTreatment(cid=''){modal('Registrar tratamiento',`<form onsubmit="saveTreatment(event)"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(cid)}</select></div><div class="field"><label>Fecha *</label><input type="date" name="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Nombre del tratamiento *</label><input name="name" required placeholder="Ej. Limpieza facial" oninput="refreshTreatmentRecipeUsage(this.value)"></div><div class="field"><label>Próximo control</label><input type="date" name="control"></div><div class="field full"><label>Productos utilizados (detalle libre)</label><textarea name="products"></textarea></div><div id="treatmentInventoryFields">${inventoryUsageFieldsForTreatment('')}</div>${equipmentPicker()}<div class="field full"><label>Observaciones / reacciones reportadas</label><textarea name="notes"></textarea></div><div class="field full"><label>Cuidados posteriores</label><textarea name="aftercare"></textarea></div></div><button class="btn">Guardar sesión</button></form>`)}
+function refreshTreatmentRecipeUsage(name){let el=document.getElementById('treatmentInventoryFields');if(el)el.innerHTML=inventoryUsageFieldsForTreatment(name);}
+function saveTreatment(e){e.preventDefault();let data=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsage(e.target);data.equipment=readEquipmentSelection(e.target);let planId=id(),sessionId=id(),plan={id:planId,...data,sessions:[{id:sessionId,number:1,date:data.date,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage)}]};applyInventoryUsage(usage,plan,1,data.date,sessionId);db.treatments.push(plan);save();closeModal();render();toast('Tratamiento registrado')}
+function openProtocol(pid=''){let p=db.protocols.find(x=>x.id===pid)||{};modal(pid?'Editar protocolo facial':'Crear protocolo facial',`<form onsubmit="saveProtocol(event,'${pid}')"><div class="formgrid"><div class="field"><label>Nombre *</label><input name="name" required value="${esc(p.name||'')}" placeholder="Ej. Protocolo hidratante"></div><div class="field"><label>Objetivo</label><input name="objective" value="${esc(p.objective||'')}"></div><div class="field"><label>Duración estimada</label><input name="duration" value="${esc(p.duration||'')}" placeholder="Ej. 60 minutos"></div><div class="field"><label>Biotipo recomendado</label><input name="biotype" value="${esc(p.biotype||'')}"></div><div class="field full"><label>Etapas del protocolo *</label><textarea name="steps" required placeholder="1. Higienización&#10;2. Preparación&#10;3. Tratamiento principal&#10;4. Mascarilla&#10;5. Finalización y fotoprotección">${esc(p.steps||'')}</textarea></div><div class="field full"><label>Productos / principios activos</label><textarea name="products">${esc(p.products||'')}</textarea></div><div class="field full"><label>Precauciones y contraindicaciones</label><textarea name="precautions">${esc(p.precautions||'')}</textarea></div><div class="field full"><label>Cuidados posteriores</label><textarea name="aftercare">${esc(p.aftercare||'')}</textarea></div></div><button class="btn">${pid?'Guardar cambios':'Guardar protocolo'}</button></form>`)}
+function saveProtocol(e,pid=''){e.preventDefault();let data=Object.fromEntries(new FormData(e.target));if(pid){let i=db.protocols.findIndex(x=>x.id===pid);if(i<0){toast('No se encontró el protocolo');return}db.protocols[i]={...db.protocols[i],...data}}else db.protocols.push({id:id(),...data});save();closeModal();render();toast(pid?'Protocolo actualizado':'Protocolo guardado')}
+function printProtocol(pid){let p=db.protocols.find(x=>x.id===pid);printDoc('Protocolo: '+p.name,`<h3>Objetivo</h3><p>${esc(p.objective)}</p><h3>Etapas</h3><pre>${esc(p.steps)}</pre><h3>Productos</h3><p>${esc(p.products)}</p><h3>Precauciones</h3><p>${esc(p.precautions)}</p><h3>Cuidados posteriores</h3><p>${esc(p.aftercare)}</p>`)}
+function drawIngredients(){let q=(document.getElementById('ingsearch')?.value||'').toLowerCase(),el=document.getElementById('ingredientlist');if(!el)return;let a=db.ingredients.filter(x=>(x.name+' '+x.category+' '+x.function).toLowerCase().includes(q));el.innerHTML=a.map(i=>`<div class="ingredient"><div><b>${esc(i.name)}</b> <span class="pill">${esc(i.category)}</span><small class="muted">${esc(i.function)}</small><small class="muted">Precauciones: ${esc(i.precautions)}</small></div>${i.custom?`<button class="btn secondary small" onclick="deleteIngredient('${i.id}')">Eliminar</button>`:''}</div>`).join('')||'<div class="empty">No se encontraron ingredientes.</div>'}
+function openIngredient(){modal('Agregar principio activo',`<form onsubmit="saveIngredient(event)"><div class="field"><label>Nombre *</label><input name="name" required></div><div class="field"><label>Categoría</label><input name="category"></div><div class="field"><label>Función cosmética</label><textarea name="function"></textarea></div><div class="field"><label>Precauciones</label><textarea name="precautions"></textarea></div><button class="btn">Guardar ingrediente</button></form>`)}
+function saveIngredient(e){e.preventDefault();db.ingredients.push({id:id(),...Object.fromEntries(new FormData(e.target)),custom:true});save();closeModal();render();toast('Ingrediente agregado')}
+function deleteIngredient(i){db.ingredients=db.ingredients.filter(x=>x.id!==i);save();render()}
+function routinePicker(prefix,title){let steps=['Limpieza (gel o espuma)','Limpieza (leche o crema)','Agua micelar','Tónico / esencia','Exfoliante','Mascarilla','Sérum','Contorno de ojos','Hidratante','Fotoprotector','Bálsamo labial'];return `<div class="field full"><label>${title} · pasos</label><div class="checkgrid">${steps.map(x=>`<label class="checkitem"><input type="checkbox" name="${prefix}Steps" value="${x}"> ${x}</label>`).join('')}</div><label style="margin-top:12px">Activos para esta rutina</label><div class="checkgrid">${db.ingredients.map(x=>`<label class="checkitem"><input type="checkbox" name="${prefix}Actives" value="${esc(x.name)}"> ${esc(x.name)}</label>`).join('')}</div><label style="margin-top:12px">Otro paso o producto</label><input name="${prefix}Other" placeholder="Agregar indicación personalizada"></div>`}
+function openRoutine(cid=''){modal('Crear rutina domiciliaria',`<form onsubmit="saveRoutine(event)"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(cid)}</select></div><div class="field"><label>Nombre de rutina *</label><input name="name" required placeholder="Rutina hidratante"></div>${routinePicker('am','Rutina AM')}${routinePicker('pm','Rutina PM')}<div class="field full"><label>Indicaciones y precauciones</label><textarea name="notes"></textarea></div></div><div class="notice">Los activos seleccionados son una biblioteca de consulta. Verifica compatibilidad, concentración, formulación, tolerancia y pauta de uso antes de indicar combinaciones.</div><button class="btn">Guardar rutina</button></form>`)}
+function saveRoutine(e){e.preventDefault();let fd=new FormData(e.target),d=Object.fromEntries(fd);['am','pm'].forEach(k=>{let steps=fd.getAll(k+'Steps'),actives=fd.getAll(k+'Actives'),other=(fd.get(k+'Other')||'').trim();d[k]=[...steps,...actives.map(x=>'Activo: '+x),...(other?[other]:[])].map((x,i)=>(i+1)+'. '+x).join('\n');d[k+'Steps']=steps;d[k+'Actives']=actives;d[k+'Other']=other});db.routines.push({id:id(),...d,date:date()});save();closeModal();render();toast('Rutina guardada')}
+function printRoutine(rid){let r=db.routines.find(x=>x.id===rid);printDoc(r.name,`<p>Clienta: ${esc(clientName(r.clientId))}</p><h3>Rutina de mañana</h3><pre>${esc(r.am)}</pre><h3>Rutina de noche</h3><pre>${esc(r.pm)}</pre><h3>Indicaciones</h3><p>${esc(r.notes)}</p>`)}
+function printDoc(title,body){let w=window.open('','_blank');if(!w){toast('Permite ventanas emergentes para imprimir');return}let css='@page{size:A4;margin:18mm 16mm}*{box-sizing:border-box}body{font:11pt/1.55 Arial,sans-serif;color:#332e29;margin:0;background:#fff}h1{font:30pt/1.12 Georgia,serif;color:#7f6241;margin:10px 0 16px}h2{font:19pt Georgia,serif;color:#8e7049;border-bottom:1px solid #d9c9b1;padding-bottom:7px;margin:0 0 14px}h3{font:15pt Georgia,serif;color:#493b2d;margin:10px 0}h4{font-size:11pt;color:#775b39;margin:8px 0}p{margin:5px 0 9px}.report-cover{padding:5mm 2mm 8mm;border-bottom:2px solid #b39360;margin-bottom:10mm;min-height:0;display:block}.report-brand{font:17pt Georgia,serif;letter-spacing:4px;color:#98784d}.report-kicker{font-size:8pt;letter-spacing:3px;color:#9d8b73;margin-top:8mm}.report-name{font:22pt Georgia,serif;color:#43372a}.report-section{margin:0 0 9mm}.report-entry{border:1px solid #e6ded2;border-radius:8px;padding:12px 14px;margin:10px 0;break-inside:avoid}.report-date,.report-muted{font-size:9pt;color:#82786c}.report-session{border-top:1px solid #e8e0d5;margin-top:12px;padding-top:8px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-grid.financial>div{background:#f5f0e7;border:1px solid #e5d9c7;border-radius:8px;padding:12px}.report-grid.financial span,.report-grid.financial b{display:block}.report-grid.financial b{font:19pt Georgia,serif;margin-top:5px}.report-table{width:100%;border-collapse:collapse;font-size:9pt}.report-table th,.report-table td{text-align:left;border-bottom:1px solid #e5ded4;padding:7px}.report-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.report-photos figure{margin:0;break-inside:avoid}.report-photos img{width:100%;max-height:240px;object-fit:contain;border:1px solid #e5ded4;border-radius:6px}.report-photos figcaption{font-size:8pt;color:#756b60}.report-disclaimer{border-top:1px solid #d8cbb8;padding-top:9px;font-size:8pt;color:#766d62;margin-top:9mm}@media print{.report-cover{break-after:auto}img{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+css+'</style></head><body>'+body+'<footer style="margin-top:22mm;border-top:1px solid #d8cbb8;padding-top:8px;font-size:8pt;color:#81766a">DEPIELCHILE · SKINLAB PRO · '+esc(db.settings?.professional||'')+' · Emitido '+date()+'</footer><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()}
+
+// ===== GASTOS Y RENTABILIDAD DE DEPIELCHILE =====
+db.expenses=db.expenses||[];
+views.expenses=function(){
+ let period=document.getElementById('expenseperiod')?.value||'month';
+ let now=new Date(),month=now.toISOString().slice(0,7),year=String(now.getFullYear()),selected=period==='year'?year:month;
+ let rows=(db.expenses||[]).filter(x=>(x.date||'').startsWith(selected)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ let total=rows.reduce((n,x)=>n+Number(x.amount||0),0);
+ let fixed=rows.filter(x=>x.kind==='Fijo').reduce((n,x)=>n+Number(x.amount||0),0),variable=total-fixed,byCat={};
+ rows.forEach(x=>byCat[x.category||'Otros']=(byCat[x.category||'Otros']||0)+Number(x.amount||0));
+ let options=['Arriendo','Servicios básicos','Internet y telefonía','Insumos y materiales','Aparatología y mantención','Publicidad y marketing','Honorarios y remuneraciones','Transporte','Comisiones y gastos bancarios','Impuestos y permisos','Capacitación','Otros'];
+ return shell('CONTROL FINANCIERO','Gastos del negocio','Registra gastos fijos y variables para conocer cuánto cuesta operar DEPIELCHILE.','<button class="btn" onclick="openExpense()">＋ Registrar gasto</button>')
+ +'<section class="panel"><div class="toolbar"><label class="subtle">Período</label><select id="expenseperiod" onchange="render()"><option value="month" '+(period==='month'?'selected':'')+'>Mes actual</option><option value="year" '+(period==='year'?'selected':'')+'>Año actual</option></select><span class="subtle">'+selected+'</span></div><div class="statgrid"><div class="statbox"><small>Total de gastos</small><b>'+money(total)+'</b></div><div class="statbox"><small>Gastos fijos</small><b>'+money(fixed)+'</b></div><div class="statbox"><small>Gastos variables</small><b>'+money(variable)+'</b></div><div class="statbox"><small>Registros</small><b>'+rows.length+'</b></div></div></section>'
+ +'<section class="panel section"><h2>Gastos por categoría</h2>'+(Object.keys(byCat).length?Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="ingredient"><b>'+esc(k)+'</b><strong>'+money(v)+'</strong></div>').join(''):'<div class="empty">No hay gastos en este período.</div>')+'</section>'
+ +'<section class="panel section"><h2>Detalle de gastos</h2>'+(rows.length?rows.map(x=>'<div class="ingredient"><div><b>'+esc(x.description)+'</b><small class="muted" style="display:block;margin-top:5px">'+esc(x.date)+' · '+esc(x.category)+' · '+esc(x.kind)+' · '+esc(x.paymentStatus||'Pagado')+(x.method?' · '+esc(x.method):'')+(x.recurring==='Sí'?' · Recurrente':'')+'</small>'+(x.reference?'<small class="muted">Comprobante / referencia: '+esc(x.reference)+'</small>':'')+'</div><div style="text-align:right"><b>'+money(x.amount)+'</b><div class="actions"><button class="btn secondary small" onclick="openExpense(\''+x.id+'\')">Editar</button><button class="btn danger small" onclick="deleteExpense(\''+x.id+'\')">Eliminar</button></div></div></div>').join(''):'<div class="empty"><b>Sin gastos registrados</b>Comienza ingresando arriendo, servicios, materiales, publicidad u otros costos.</div>')+'</section>';
+};
+function openExpense(eid){
+ let x=(db.expenses||[]).find(z=>z.id===eid)||{},categories=['Arriendo','Servicios básicos','Internet y telefonía','Insumos y materiales','Aparatología y mantención','Publicidad y marketing','Honorarios y remuneraciones','Transporte','Comisiones y gastos bancarios','Impuestos y permisos','Capacitación','Otros'];
+ modal(eid?'Editar gasto':'Registrar gasto','<form onsubmit="return saveExpense(this,\''+eid+'\')"><div class="formgrid">'
+ +'<div class="field"><label>Descripción *</label><input name="description" required maxlength="100" value="'+esc(x.description||'')+'" placeholder="Ej. Arriendo del gabinete"></div>'
+ +'<div class="field"><label>Monto (CLP) *</label><input name="amount" type="number" min="1" step="1" required value="'+(x.amount??'')+'" placeholder="Ej. 350000"></div>'
+ +'<div class="field"><label>Fecha *</label><input name="date" type="date" required value="'+esc(x.date||new Date().toISOString().slice(0,10))+'"></div>'
+ +'<div class="field"><label>Tipo de gasto</label><select name="kind"><option '+(x.kind==='Fijo'?'selected':'')+'>Fijo</option><option '+(x.kind==='Variable'?'selected':'')+'>Variable</option></select></div>'
+ +'<div class="field"><label>Categoría *</label><select name="category" required>'+categories.map(v=>'<option '+(x.category===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+ +'<div class="field"><label>Estado del pago</label><select name="paymentStatus"><option value="Pagado" '+((x.paymentStatus||'Pagado')==='Pagado'?'selected':'')+'>Pagado</option><option value="Pendiente" '+(x.paymentStatus==='Pendiente'?'selected':'')+'>Pendiente</option></select></div>'
+ +'<div class="field"><label>Fecha de pago</label><input name="paymentDate" type="date" value="'+esc(x.paymentDate||x.date||new Date().toISOString().slice(0,10))+'"></div>'
+ +'<div class="field"><label>Medio de pago</label><select name="method"><option value="">No indicado</option>'+['Efectivo','Transferencia','Débito','Crédito','Otro'].map(v=>'<option '+(x.method===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div>'
+ +'<div class="field"><label>¿Es recurrente?</label><select name="recurring"><option '+(x.recurring==='No'?'selected':'')+'>No</option><option '+(x.recurring==='Sí'?'selected':'')+'>Sí</option></select></div>'
+ +'<div class="field"><label>Comprobante / referencia</label><input name="reference" value="'+esc(x.reference||'')+'" placeholder="N.º de boleta, factura o referencia"></div>'
+ +'<div class="field full"><label>Notas</label><textarea name="notes" rows="2">'+esc(x.notes||'')+'</textarea></div></div><div class="notice">Control interno: no determina por sí solo el tratamiento tributario ni reemplaza los respaldos contables.</div><button class="btn" type="submit">Guardar gasto</button></form>');
+}
+function saveExpense(form,eid){
+ if(!form||!form.elements){alert('No se pudo leer el formulario.');return false}
+ if(!form){alert('No se pudo leer el formulario. Cierra la ventana y vuelve a intentarlo.');return false}
+ const get=n=>form.elements.namedItem(n)?.value??'';
+ const paymentStatus=get('paymentStatus')||'Pagado';
+ const f={description:String(get('description')).trim(),amount:Number(get('amount')),date:get('date'),kind:get('kind')||'Variable',category:get('category')||'Otros',paymentStatus,paymentDate:paymentStatus==='Pagado'?(get('paymentDate')||get('date')):'',method:get('method'),recurring:get('recurring')||'No',reference:String(get('reference')).trim(),notes:String(get('notes')).trim()};
+ if(!f.description){alert('Escribe la descripción del gasto.');form.elements.namedItem('description')?.focus();return false}
+ if(!Number.isFinite(f.amount)||f.amount<=0){alert('Ingresa un monto válido mayor que cero.');form.elements.namedItem('amount')?.focus();return false}
+ if(!f.date){alert('Selecciona la fecha del gasto.');form.elements.namedItem('date')?.focus();return false}
+ db.expenses=db.expenses||[];
+ try{
+  let existing=eid?db.expenses.find(z=>String(z.id)===String(eid)):null;
+  if(existing){Object.assign(existing,f,{amount:f.amount,updatedAt:new Date().toISOString()})}
+  else db.expenses.push({id:id(),...f,amount:f.amount,createdAt:new Date().toISOString()});
+  save();closeModal();render();toast(existing?'Gasto actualizado':'Gasto registrado');return false;
+ }catch(err){console.error('Error al guardar gasto',err);alert('No se pudo guardar el gasto en este dispositivo. No cierres la ventana; revisa el espacio disponible o la conexión e inténtalo nuevamente.');return false}
+}
+function deleteExpense(eid){
+ let x=db.expenses.find(z=>z.id===eid);if(!x)return;
+ if(!confirm('¿Eliminar el gasto "'+x.description+'" por '+money(x.amount)+'? Esta acción no se puede deshacer.'))return;
+ db.expenses=db.expenses.filter(z=>z.id!==eid);save();render();toast('Gasto eliminado');
+}
+
+function agendaISO(d=new Date()){let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function agendaDate(s){if(!s)return 'Fecha no indicada';let p=String(s).split('-').map(Number);if(p.length!==3)return s;return new Date(p[0],p[1]-1,p[2],12).toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function appointmentsView(){
+ let all=(db.appointments||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+ let today=agendaISO(),up=all.filter(a=>(a.date||'')>=today&&!['Cancelada','Realizada','No asistió'].includes(a.status)),past=all.filter(a=>(a.date||'')<today||['Realizada','Cancelada','No asistió'].includes(a.status));
+ let count=s=>all.filter(a=>a.status===s).length;
+ let card=a=>`<article class="appointment-card"><div class="appointment-date"><b>${esc(agendaDate(a.date))}</b><strong>${esc(a.time||'Hora por definir')}</strong></div><div class="appointment-info"><b>${esc(clientName(a.clientId))}</b><span>${esc(a.reason||'Cita / control')}</span><small>${esc(a.status||'Pendiente')}</small></div><div class="appointment-actions"><button class="btn secondary small" onclick="openAppointment('${a.id}')">Editar</button><button class="btn danger small" onclick="deleteAppointment('${a.id}')">Eliminar</button></div></article>`;
+ return `${shell('ORGANIZACIÓN','Agenda y controles','Visualiza tus próximas atenciones y conserva el historial de citas.',`<button class="btn" onclick="openAppointment()">＋ Nueva cita</button>`)}
+ <section class="cards section">${metric('Próximas citas',up.length,'Pendientes y confirmadas')}${metric('Confirmadas',count('Confirmada'),'Citas confirmadas')}${metric('Pendientes',count('Pendiente'),'Por confirmar')}${metric('Historial',past.length,'Realizadas, canceladas o anteriores')}</section>
+ <section class="panel section"><div class="panelhead"><div><h2 style="margin:0">Próximas atenciones</h2><small class="subtle">Desde hoy en adelante</small></div></div>${up.length?up.map(card).join(''):'<div class="empty"><b>No tienes citas próximas</b>Cuando registres una cita aparecerá aquí.</div>'}</section>
+ <section class="panel section"><details><summary><b>Historial de citas (${past.length})</b></summary><div class="section-sm">${past.length?past.slice().reverse().map(card).join(''):'<div class="empty">Todavía no hay citas en el historial.</div>'}</div></details></section>`;
+}
+function openAppointment(aid){
+ let a=(db.appointments||[]).find(x=>x.id===aid)||{};
+ let isEdit=!!aid;
+ modal(isEdit?'Editar cita / control':'Nueva cita / control',`<form onsubmit="saveAppointment(event,'${isEdit?aid:''}')"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(a.clientId||'')}</select></div><div class="field"><label>Fecha *</label><input type="date" name="date" value="${esc(a.date||agendaISO())}" required></div><div class="field"><label>Hora</label><input type="time" name="time" value="${esc(a.time||'')}"></div><div class="field"><label>Estado</label><select name="status">${['Pendiente','Confirmada','Realizada','Cancelada','No asistió'].map(s=>`<option ${(a.status||'Pendiente')===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="field full"><label>Motivo / tratamiento</label><input name="reason" value="${esc(a.reason||'')}" placeholder="Ej. Limpieza facial, control, peeling..."></div></div><button class="btn">${isEdit?'Guardar cambios':'Guardar cita'}</button></form>`);
+}
+function saveAppointment(e,aid=''){
+ e.preventDefault();let data=Object.fromEntries(new FormData(e.target));
+ if(aid){let old=(db.appointments||[]).find(x=>x.id===aid);if(!old){alert('No se encontró la cita que intentas editar.');return}Object.assign(old,data,{updated:date()})}
+ else db.appointments.push({id:id(),...data,created:date()});
+ save();closeModal();render();toast(aid?'Cita actualizada':'Cita guardada');
+}
+function deleteAppointment(aid){let a=(db.appointments||[]).find(x=>x.id===aid);if(!a)return;if(!confirm('¿Eliminar la cita de '+clientName(a.clientId)+' del '+agendaDate(a.date)+'? Esta acción no se puede deshacer.'))return;db.appointments=db.appointments.filter(x=>x.id!==aid);save();render();toast('Cita eliminada')}
+
+function saveSettings(e){e.preventDefault();db.settings=Object.fromEntries(new FormData(e.target));save();toast('Configuración guardada')}
+function downloadMonthlyExcel(){
+ if(!window.XLSX){toast('No se pudo cargar el generador Excel. Revisa tu conexión e inténtalo otra vez.');return}
+ const month=agendaISO().slice(0,7),label=new Date(month+'-15T12:00:00').toLocaleDateString('es-CL',{month:'long',year:'numeric'});
+ const payments=(db.payments||[]).filter(x=>String(x.date||'').startsWith(month));
+ const expenses=(db.expenses||[]).filter(x=>String(x.date||'').startsWith(month));
+ const paidExpenses=expenses.filter(x=>(x.paymentStatus||'Pagado')!=='Pendiente'&&String(x.paymentDate||x.date||'').startsWith(month));
+ const pendingExpenses=expenses.filter(x=>x.paymentStatus==='Pendiente');
+ const plans=(db.treatments||[]).filter(p=>String((p.sessions||[])[0]?.date||p.created||'').startsWith(month));
+ const received=payments.reduce((a,x)=>a+Number(x.amount||0),0),paid=paidExpenses.reduce((a,x)=>a+Number(x.amount||0),0),pending=pendingExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ const sessionRows=(db.treatments||[]).flatMap(p=>(p.sessions||[]).filter(se=>String(se.date||'').startsWith(month)).map(se=>({date:se.date,client:clientName(p.clientId),treatment:p.name,number:se.number||'',inventoryCost:Number(se.inventoryCost??inventorySessionCost(se.inventoryUsage||[]))||0,usage:(se.inventoryUsage||[]).map(u=>u.name+' x '+u.quantity+' '+(u.unit||'')).join('; ')})));
+ const moneyCell=n=>Math.round(Number(n)||0);
+ const wb=XLSX.utils.book_new();
+ const addSheet=(name,rows,widths,currencyCols=[],dateCols=[])=>{
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=widths.map(w=>({wch:w}));
+  ws['!freeze']={xSplit:0,ySplit:1};
+  if(rows.length>1)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:rows[0].length-1}})};
+  currencyCols.forEach(col=>{for(let r=1;r<rows.length;r++){let cell=ws[XLSX.utils.encode_cell({r,c:col})];if(cell&&typeof cell.v==='number')cell.z='"$"#,##0';}});
+  dateCols.forEach(col=>{for(let r=1;r<rows.length;r++){let cell=ws[XLSX.utils.encode_cell({r,c:col})];if(cell&&typeof cell.v==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(cell.v)){cell.t='d';cell.v=new Date(cell.v+'T12:00:00');cell.z='dd-mm-yyyy';}}});
+  XLSX.utils.book_append_sheet(wb,ws,name);
+ };
+ addSheet('Resumen',[
+  ['RESUMEN FINANCIERO · '+label],
+  ['Ingresos recibidos: '+money(received)],
+  ['Gastos pagados: '+money(paid)],
+  ['Flujo neto: '+money(received-paid)],
+  ['Gastos pendientes: '+money(pending)],
+  ['Planes iniciados (no efectivo): '+money(plans.reduce((a,p)=>a+planTax(p).gross,0))],
+  ['Cantidad de pagos: '+payments.length],
+  ['Gastos pagados (registros): '+paidExpenses.length],
+  ['Gastos pendientes (registros): '+pendingExpenses.length],
+  ['Sesiones realizadas: '+sessionRows.length],
+  ['Costo de insumos: '+money(sessionRows.reduce((a,x)=>a+x.inventoryCost,0))]
+ ],[42],[ ],[]);
+ addSheet('Ingresos',[
+  ['Fecha','Clienta','Tratamiento','Monto recibido (CLP)','Medio de pago','Referencia'],
+  ...payments.map(x=>{let p=(db.treatments||[]).find(z=>z.id===x.planId);return [x.date||'',p?clientName(p.clientId):'Plan no encontrado',p?.name||'',moneyCell(x.amount),x.method||'',x.reference||'']})
+ ],[14,30,24,22,20,28],[3],[0]);
+ addSheet('Gastos',[
+  ['Fecha del gasto','Fecha de pago','Descripción','Categoría','Tipo','Estado','Monto (CLP)','Medio de pago','Referencia','Notas'],
+  ...expenses.map(x=>[x.date||'',x.paymentDate||'',x.description||'',x.category||'',x.kind||'',x.paymentStatus||'Pagado',moneyCell(x.amount),x.method||'',x.reference||'',x.notes||''])
+ ],[16,16,30,22,14,16,20,18,24,34],[6],[0,1]);
+ addSheet('Planes',[
+  ['Fecha de inicio','Clienta','Tratamiento','Sesiones planificadas','Valor del plan (CLP)','Pagado acumulado (CLP)','Saldo (CLP)','Estado'],
+  ...plans.map(p=>{let total=planTax(p).gross,paidPlan=planPaid(p.id);return [p.sessions?.[0]?.date||p.created||'',clientName(p.clientId),p.name||'',Number(p.plannedSessions)||1,moneyCell(total),moneyCell(paidPlan),moneyCell(Math.max(0,total-paidPlan)),p.archived?'Archivado':'Activo']})
+ ],[16,30,24,20,22,24,18,16],[4,5,6],[0]);
+ addSheet('Sesiones',[
+  ['Fecha','Clienta','Tratamiento','N.º sesión','Costo insumos (CLP)','Productos utilizados'],
+  ...sessionRows.map(x=>[x.date,x.client,x.treatment,x.number,moneyCell(x.inventoryCost),x.usage])
+ ],[16,30,24,14,22,52],[4],[0]);
+ wb.Props={Title:'Informe financiero DEPIELCHILE · '+label,Subject:'Ingresos, gastos, planes y sesiones',Author:'DEPIELCHILE'};
+ XLSX.writeFile(wb,'DEPIELCHILE_informe_mensual_'+month+'.xlsx',{compression:true});
+ toast('Informe Excel descargado · 5 hojas');
+}
+function exportData(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skinlab-pro-respaldo.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.clients||!x.ingredients)throw Error();if(confirm('Esto reemplazará los datos locales actuales. ¿Continuar?')){db=x;save();render();toast('Copia importada')}}catch(err){alert('Archivo no válido')}};r.readAsText(f)}
+function clearData(){if(confirm('¿Eliminar todos los datos locales? Descarga una copia antes si necesitas conservarlos.')){localStorage.removeItem(KEY);db=fresh();save();render();toast('Datos locales eliminados')}}
+
+// ===== SKINLAB PRO 2.3 EXTENSION =====
+function money(n){return '$'+Math.round(Number(n)||0).toLocaleString('es-CL')}
+function ageFromBirth(b){if(!b)return 'No informada';let d=new Date(b+'T12:00:00');if(isNaN(d))return 'No informada';let now=new Date(),a=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))a--;return a+' años'}
+function birthdayInfo(b){if(!b)return null;let p=String(b).split('-').map(Number);if(p.length!==3||!p.every(Number.isFinite))return null;let month=p[1],day=p[2];if(month<1||month>12||day<1||day>31)return null;let n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate()),next=new Date(today.getFullYear(),month-1,day);if(next.getMonth()!==month-1)return null;if(next<today){next=new Date(today.getFullYear()+1,month-1,day);if(next.getMonth()!==month-1)return null}let days=Math.round((next-today)/86400000);return {days:days,formatted:next.toLocaleDateString('es-CL',{day:'numeric',month:'long'}),label:days===0?'Hoy':days===1?'Mañana':'En '+days+' días'}}
+function birthdayReminderPanel(){let list=(db.clients||[]).filter(c=>c.status!=='Archivada').map(c=>({c:c,b:birthdayInfo(c.birth)})).filter(x=>x.b&&x.b.days<=30).sort((a,b)=>a.b.days-b.b.days);let html='<div class="panelhead"><div><h2 style="margin:0">Próximos cumpleaños</h2><small class="subtle">Recordatorios de los próximos 30 días</small></div><span class="pill">'+list.length+'</span></div>';if(!list.length)return html+'<div class="empty"><b>No hay cumpleaños próximos</b>Cuando una clienta cumpla años dentro de los próximos 30 días, aparecerá aquí.</div>';return html+list.map(x=>'<div class="ingredient"><div><b>'+esc(x.c.name)+'</b><small class="muted">Cumpleaños: '+esc(x.b.formatted)+' · '+esc(x.b.label)+'</small></div><button class="btn secondary small" onclick="clientDetail(\''+x.c.id+'\')">Ver ficha</button></div>').join('')}
+function readImage(file,max=1100){return new Promise((resolve,reject)=>{if(!file){resolve('');return}if(!file.type.startsWith('image/')){reject(Error('El archivo debe ser una imagen'));return}let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*scale),h=Math.round(im.height*scale),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);resolve(cv.toDataURL('image/jpeg',.78))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
+
+const photoUrlCache=new Map();
+function photoSrc(path){if(!path)return '';if(path.startsWith('data:')||path.startsWith('blob:')||path.startsWith('https://'))return path;return photoUrlCache.get(path)||''}
+async function uploadClientPhoto(file,clientId,category){
+ if(!file)return '';
+ const dataUrl=await readImage(file),blob=await (await fetch(dataUrl)).blob();
+ const {data:{user},error:userError}=await cloudClient.auth.getUser();
+ if(userError||!user)throw new Error('Debes iniciar sesión antes de subir fotografías.');
+ const ext='jpg',objectPath=user.id+'/'+clientId+'/'+category.replace(/[^a-zA-Z0-9/_-]/g,'-')+'-'+id()+'.'+ext;
+ const {error}=await cloudClient.storage.from('client-photos').upload(objectPath,blob,{contentType:'image/jpeg',upsert:false});
+ if(error)throw error;
+ const {data:signed,error:signedError}=await cloudClient.storage.from('client-photos').createSignedUrl(objectPath,3600);
+ if(signedError){
+  const {error:cleanupError}=await cloudClient.storage.from('client-photos').remove([objectPath]);
+  if(cleanupError)console.error('No se pudo limpiar la fotografía sin URL firmada:',cleanupError);
+  throw signedError;
+ }
+ photoUrlCache.set(objectPath,signed.signedUrl);
+ return objectPath;
+}
+async function uploadClientPhotos(files,clientId,category,dateValue,label){
+ const uploaded=[];
+ try{
+  for(const file of files||[]){
+   const path=await uploadClientPhoto(file,clientId,category);
+   if(path)uploaded.push({data:path,date:dateValue,label});
+  }
+  return uploaded;
+ }catch(error){
+  await removeUploadedClientPhotos(uploaded);
+  throw error;
+ }
+}
+async function removeUploadedClientPhotos(photos){
+ const paths=[...new Set((photos||[]).map(photo=>photo?.data).filter(path=>path&&!path.startsWith('data:')&&!path.startsWith('blob:')&&!path.startsWith('https://')))];
+ if(!paths.length)return;
+ paths.forEach(path=>photoUrlCache.delete(path));
+ try{
+  const {error}=await cloudClient.storage.from('client-photos').remove(paths);
+  if(error)throw error;
+ }catch(error){console.error('No se pudieron limpiar fotografías recién subidas:',error)}
+}
+async function hydratePhotoCache(){
+ const paths=[];
+ (db.clients||[]).forEach(c=>{if(c.photo&&!c.photo.startsWith('data:'))paths.push(c.photo);(c.photos||[]).forEach(p=>{if(p.data&&!p.data.startsWith('data:'))paths.push(p.data)})});
+ (db.treatments||[]).forEach(t=>(t.sessions||[]).forEach(se=>(se.photos||[]).forEach(p=>{if(p.data&&!p.data.startsWith('data:'))paths.push(p.data)})));
+ for(const path of [...new Set(paths)]){
+  if(photoUrlCache.has(path))continue;
+  const {data,error}=await cloudClient.storage.from('client-photos').createSignedUrl(path,3600);
+  if(!error&&data?.signedUrl)photoUrlCache.set(path,data.signedUrl);
+ }
+}
+
+function photoBlock(src,alt='Fotografía'){let url=photoSrc(src);return url?`<img class="photo-thumb" src="${url}" alt="${esc(alt)}">`:''}
+function openClient(cid=''){let c=db.clients.find(x=>x.id===cid)||{};modal(cid?'Editar ficha de clienta':'Nueva ficha de clienta',`<form id="clientform" onsubmit="saveClientV23(event,'${cid}')"><div class="formgrid"><div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(c.name||'')}"></div><div class="field"><label>Fecha de nacimiento</label><input type="date" name="birth" value="${esc(c.birth||'')}"><small class="subtle">Edad calculada automáticamente.</small></div><div class="field"><label>Teléfono</label><input name="phone" value="${esc(c.phone||'')}" placeholder="+56 9..."></div><div class="field"><label>Correo</label><input name="email" type="email" value="${esc(c.email||'')}"></div><div class="field"><label>Ciudad</label><input name="city" value="${esc(c.city||'')}"></div><div class="field"><label>Estado</label><select name="status"><option ${c.status==='Activa'?'selected':''}>Activa</option><option ${c.status==='Archivada'?'selected':''}>Archivada</option></select></div><div class="field full"><label>Fotografía de perfil</label><input type="file" name="profilePhoto" accept="image/*"><small class="subtle">${c.photo?'Ya existe una foto. Selecciona otra solo si deseas reemplazarla.':'Puedes tomar una foto o elegirla desde tu dispositivo.'}</small>${photoBlock(c.photo,'Foto de perfil')}</div><div class="field full"><label>Alergias o sensibilidades declaradas</label><textarea name="allergies">${esc(c.allergies||'')}</textarea></div><div class="field full"><label>Antecedentes / medicamentos informados</label><textarea name="history">${esc(c.history||'')}</textarea></div><div class="field full"><label>Observaciones</label><textarea name="notes">${esc(c.notes||'')}</textarea></div></div><div class="notice">Solicita consentimiento antes de registrar fotografías o información personal. Las fotografías se guardan en almacenamiento privado asociado a tu cuenta.</div><button class="btn">Guardar ficha</button></form>`)}
+async function saveClientV23(e,cid){e.preventDefault();try{let f=Object.fromEntries(new FormData(e.target));let file=e.target.elements.profilePhoto.files[0];delete f.profilePhoto;let old=db.clients.find(c=>c.id===cid),clientId=old?.id||id(),photo=file?await uploadClientPhoto(file,clientId,'profile'):'';if(old){Object.assign(old,f,{updated:date()});if(photo)old.photo=photo;old.photos=old.photos||[]}else db.clients.push({id:clientId,...f,photo,photos:[],created:date()});save();closeModal();render();toast('Ficha guardada')}catch(err){alert('No se pudo guardar la imagen en la nube: '+(err.message||'Intenta con una foto más pequeña.'))}}
+function clientDetail(cid){let c=db.clients.find(x=>x.id===cid);if(!c)return;let as=db.assessments.filter(x=>x.clientId===cid),ts=db.treatments.filter(x=>x.clientId===cid),rs=db.routines.filter(x=>x.clientId===cid),aps=db.appointments.filter(x=>x.clientId===cid);let gallery=[...(c.photos||[]),...ts.flatMap(t=>(t.sessions||[]).flatMap(s=>s.photos||[]))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));modal('Ficha de '+esc(c.name),`<div class="row" style="display:flex;gap:14px;align-items:center">${c.photo?`<img class="photo-thumb" style="width:92px;height:92px;border-radius:50%" src="${photoSrc(c.photo)}">`:'<div class="photo-thumb" style="display:grid;place-items:center">Sin foto</div>'}<div><h2 style="margin:0">${esc(c.name)}</h2><div class="subtle">${ageFromBirth(c.birth)} · ${esc(c.status||'Activa')}</div><div class="subtle">${esc(c.phone||'')} ${c.email?'· '+esc(c.email):''}</div></div></div><hr><div class="formgrid"><div><b>Fecha de nacimiento</b><p>${esc(c.birth||'No informada')} · ${ageFromBirth(c.birth)}</p></div><div><b>Registro</b><p>${esc(c.created||'')}</p></div><div class="full"><b>Alergias / sensibilidades</b><p>${esc(c.allergies||'Sin información')}</p></div><div class="full"><b>Antecedentes informados</b><p>${esc(c.history||'Sin información')}</p></div><div class="full"><b>Observaciones</b><p>${esc(c.notes||'—')}</p></div></div><hr><h3>Galería fotográfica · ${gallery.length}</h3><div class="photo-grid">${gallery.map(ph=>`<div class="photo-card"><img src="${photoSrc(ph.data)}" alt="Foto de tratamiento"><small>${esc(ph.date||'')} · ${esc(ph.label||'Seguimiento')}</small></div>`).join('')||'<p class="subtle">Todavía no hay fotografías de seguimiento.</p>'}</div><hr><p><b>${as.length}</b> evaluaciones · <b>${ts.length}</b> planes de tratamiento · <b>${rs.length}</b> rutinas · <b>${aps.length}</b> citas</p><div class="actions"><button class="btn small" onclick="clientHistory('${cid}')">Ver historial integral</button><button class="btn small" onclick="closeModal();openAssessment('${cid}')">＋ Evaluación</button><button class="btn small" onclick="closeModal();openTreatment('${cid}')">＋ Plan de tratamiento</button><button class="btn secondary small" onclick="closeModal();openRoutine('${cid}')">＋ Rutina</button><button class="btn secondary small" onclick="closeModal();openAppointmentFor('${cid}')">＋ Cita</button><button class="btn secondary small" onclick="closeModal();openClient('${cid}')">Editar ficha</button><button class="btn danger small" onclick="deleteClient('${cid}')">Eliminar ficha</button></div>`)}
+function openTreatment(cid=''){let c=cid?db.clients.find(x=>x.id===cid):null;modal('Crear plan de tratamiento',`<form onsubmit="savePlanV23(event)"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(cid)}</select></div><div class="field"><label>Tratamiento *</label><input name="name" required placeholder="Ej. Peeling" oninput="refreshTreatmentRecipeUsage(this.value)"></div><div class="field"><label>Número de sesiones planificadas *</label><input name="plannedSessions" type="number" min="1" max="50" value="1" required></div><div class="field"><label>Valor total del plan ($)</label><input name="total" type="number" min="0" step="1" value="0"></div><div class="field"><label>Tratamiento tributario</label><select name="vatMode"><option value="included">Precio incluye IVA</option><option value="plus">Precio + IVA</option><option value="exempt">Exento / no aplica</option></select></div><div class="field"><label>Fecha primera sesión *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Duración primera sesión (minutos) *</label><input name="durationMinutes" type="number" min="1" max="600" step="1" required placeholder="Ej. 60"></div><div class="field"><label>Próximo control</label><input name="control" type="date"></div><div class="field"><label>Duración / frecuencia</label><input name="frequency" placeholder="Ej. cada 15 días"></div><div class="field full"><label>Productos utilizados (detalle libre)</label><textarea name="products"></textarea></div>${inventoryUsageFields()}${equipmentPicker()}<div class="field full"><label>Observaciones de la primera sesión</label><textarea name="notes"></textarea></div><div class="field full"><label>Cuidados posteriores</label><textarea name="aftercare"></textarea></div><div class="field full"><label>Fotografías de esta sesión</label><input type="file" name="photos" accept="image/*" multiple><small class="subtle">Puedes seleccionar más de una foto.</small></div></div><div class="notice">El precio y el tratamiento tributario se registran para control interno. Confirma la afectación de IVA de cada servicio con tu asesor tributario.</div><button class="btn">Crear plan y registrar sesión 1</button></form>`)}
+function updateInventoryCostPreview(form){
+let ids=[...form.querySelectorAll('input[name="inventoryProduct"]:checked')],lines=[],total=0;
+for(let box of ids){let p=(db.inventory||[]).find(x=>x.id===box.value),q=Number(form.querySelector('[name="usage_qty_'+box.value+'"]')?.value||0);if(!p||q<=0)continue;let saved=form.querySelector('[name="usage_cost_'+box.value+'"]'),unit=Number(saved?.value??p.cost)||0,sub=q*unit;total+=sub;lines.push(esc(p.name)+': '+q+' × '+money(unit)+' = '+money(sub));}
+let el=form.querySelector('[data-inventory-cost-preview]');if(el)el.innerHTML='<b>Costo estimado de insumos: '+money(total)+'</b>'+(lines.length?'<div class="subtle" style="margin-top:6px">'+lines.join('<br>')+'</div>':'<div class="subtle">Selecciona productos e ingresa cantidades para calcular.</div>');
+}
+function treatmentRecipeKey(name){return String(name||'').trim().toLocaleLowerCase('es');}
+function treatmentRecipeFor(name){return (db.treatmentRecipes||[]).find(r=>treatmentRecipeKey(r.name)===treatmentRecipeKey(name));}
+function inventoryUsageFieldsForTreatment(name,previousUsage=[]){
+ let recipe=treatmentRecipeFor(name),recipeItems=recipe?.items||[],ids=new Set(recipeItems.map(x=>x.productId));
+ let missingRecipeItems=recipeItems.filter(x=>!(db.inventory||[]).some(p=>p.id===x.productId));
+ let items=(db.inventory||[]).filter(p=>recipe?(ids.has(p.id)||(previousUsage||[]).some(u=>u.productId===p.id)):(Number(p.stock||0)>0||(previousUsage||[]).some(u=>u.productId===p.id)));
+ let quantities=new Map(recipeItems.map(x=>[x.productId,Number(x.quantity)||0]));
+ if(!items.length&&!((db.inventory||[]).some(p=>Number(p.stock||0)>0))&&!missingRecipeItems.length)return '<div class="notice">No hay productos con stock disponible. Puedes crear la receta en Inventario → Recetas por tratamiento.</div>';
+ let main=items.map(p=>{let old=(previousUsage||[]).find(u=>u.productId===p.id),qty=old?Number(old.quantity):Number(quantities.get(p.id)||0),checked=old||quantities.has(p.id);return '<div class="ingredient" style="display:grid;grid-template-columns:auto 1fr 100px;align-items:center;gap:10px"><input type="checkbox" name="inventoryProduct" value="'+esc(p.id)+'" '+(checked?'checked':'')+' onchange="updateInventoryCostPreview(this.form)" aria-label="Usar '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><small>Disponible: '+Number(p.stock||0)+' '+esc(p.unit||'unidad')+' · Costo unitario: '+money(Number(p.cost)||0)+'</small></span><input type="number" name="usage_qty_'+esc(p.id)+'" min="0.01" step="0.01" value="'+(qty||'')+'" placeholder="Cantidad" oninput="updateInventoryCostPreview(this.form)" aria-label="Cantidad de '+esc(p.name)+'"></div>'}).join('');
+ let extras=(db.inventory||[]).filter(p=>!ids.has(p.id)&&Number(p.stock||0)>0);
+ let extraHtml=extras.length?'<details style="margin-top:12px"><summary style="cursor:pointer;padding:9px 0;font-weight:600">＋ Agregar otro insumo a esta sesión ('+extras.length+')</summary>'+extras.map(p=>'<div class="ingredient" style="display:grid;grid-template-columns:auto 1fr 100px;align-items:center;gap:10px"><input type="checkbox" name="inventoryProduct" value="'+esc(p.id)+'" onchange="updateInventoryCostPreview(this.form)" aria-label="Agregar '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><small>Disponible: '+Number(p.stock||0)+' '+esc(p.unit||'unidad')+' · Costo unitario: '+money(Number(p.cost)||0)+'</small></span><input type="number" name="usage_qty_'+esc(p.id)+'" min="0.01" step="0.01" placeholder="Cantidad" oninput="updateInventoryCostPreview(this.form)" aria-label="Cantidad de '+esc(p.name)+'"></div>').join('')+'</details>':'';
+ let missingNotice=missingRecipeItems.length?'<input type="hidden" name="missingRecipeProducts" value="'+esc(missingRecipeItems.map(x=>x.productId).join(','))+'"><div class="notice dangertext">La receta incluye '+missingRecipeItems.length+' insumo(s) que ya no existen en el inventario. Edita la receta y reemplaza esos productos antes de registrar la sesión.</div>':'';
+ return '<div class="field full">'+missingNotice+'<details open><summary style="cursor:pointer;font-weight:600;padding:8px 0">Insumos de '+esc(name||'la sesión')+' · '+(recipe?'receta cargada':'selección manual')+'</summary><p class="subtle">Las cantidades se pueden modificar para esta sesión. El consumo se descuenta del inventario general.</p>'+main+extraHtml+'<div data-inventory-cost-preview class="notice" style="margin-top:12px"><b>Costo estimado de insumos: '+money(recipeItems.reduce((a,x)=>a+Number(x.quantity||0)*Number(db.inventory.find(z=>z.id===x.productId)?.cost||0),0))+'</b><div class="subtle">Se recalculará al cambiar productos o cantidades.</div></div></details></div>';
+}
+function inventoryUsageFields(){
+let items=(db.inventory||[]).filter(p=>Number(p.stock)>0);
+if(!items.length)return '<div class="notice">No hay productos con stock disponible para descontar. Puedes registrar el uso en el campo de texto habitual.</div>';
+return '<div class="field full"><details><summary style="cursor:pointer;font-weight:600;padding:8px 0">Descontar productos del inventario</summary><p class="subtle">Marca cada producto utilizado e indica la cantidad. El stock se descontará al guardar la sesión.</p>'+items.map(p=>'<div class="ingredient" style="display:grid;grid-template-columns:auto 1fr 100px;align-items:center;gap:10px"><input type="checkbox" name="inventoryProduct" value="'+esc(p.id)+'" onchange="updateInventoryCostPreview(this.form)" aria-label="Usar '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><small>Disponible: '+Number(p.stock||0)+' '+esc(p.unit||'unidad')+' · Costo unitario: '+money(Number(p.cost)||0)+'</small></span><input type="number" name="usage_qty_'+esc(p.id)+'" min="0.01" step="0.01" placeholder="Cantidad" oninput="updateInventoryCostPreview(this.form)" aria-label="Cantidad de '+esc(p.name)+'"></div>').join('')+'<div data-inventory-cost-preview class="notice" style="margin-top:12px"><b>Costo estimado de insumos: '+money(0)+'</b><div class="subtle">Selecciona productos e ingresa cantidades para calcular.</div></div></details></div>'
+}
+function collectInventoryUsage(form){
+let fd=new FormData(form),ids=[...new Set(fd.getAll('inventoryProduct'))],usage=[];if(String(fd.get('missingRecipeProducts')||'').trim())throw new Error('La receta contiene insumos que ya no existen en el inventario. Edita la receta antes de registrar esta sesión.');
+for(let pid of ids){let p=(db.inventory||[]).find(x=>x.id===pid),qty=Number(fd.get('usage_qty_'+pid));
+if(!p)throw new Error('Uno de los productos seleccionados ya no existe en el inventario.');
+if(!Number.isFinite(qty)||qty<=0)throw new Error('Indica una cantidad válida para '+p.name+'.');
+if(qty>Number(p.stock||0))throw new Error('Stock insuficiente de '+p.name+'. Disponible: '+p.stock+' '+(p.unit||'unidad')+'.');
+let unitCost=Number(p.cost)||0;usage.push({productId:pid,name:p.name,quantity:qty,unit:p.unit||'unidad',unitCost,cost:Number((qty*unitCost).toFixed(2))});}
+return usage}
+function applyInventoryUsage(usage,plan,sessionNumber,dateValue,sessionId){
+ if(!usage||!usage.length)return;
+ db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
+ // Validar todos los productos antes de modificar cualquiera: evita descuentos parciales.
+ const checked=usage.map(u=>{
+  let p=db.inventory.find(x=>x.id===u.productId),qty=Number(u.quantity);
+  if(!p)throw new Error('El producto '+u.name+' ya no existe en el inventario. No se descontó ningún producto.');
+  if(!Number.isFinite(qty)||qty<=0)throw new Error('La cantidad de '+u.name+' no es válida. No se descontó ningún producto.');
+  if(Number(p.stock||0)<qty)throw new Error('Stock insuficiente de '+u.name+'. Disponible: '+p.stock+' '+(p.unit||'unidad')+'. No se descontó ningún producto.');
+  return {product:p,quantity:qty};
+ });
+ const reason='Uso en tratamiento · '+clientName(plan.clientId)+' · '+plan.name+' · Sesión '+sessionNumber;
+ for(const item of checked){
+  const p=item.product;p.stock=Number((Number(p.stock||0)-item.quantity).toFixed(2));
+  db.inventoryMovements.push({id:id(),productId:p.id,type:'Salida',quantity:item.quantity,date:dateValue||new Date().toISOString().slice(0,10),reason,stockAfter:p.stock,planId:plan.id,sessionId:sessionId||null});
+ }
+}
+function sessionLaborCost(session){let minutes=Number(session?.durationMinutes||0),rate=Number(db.settings?.hourlyRate||0);return Number((minutes/60*rate).toFixed(2))}
+function nextControlFromFrequency(start,frequency){
+ let m=String(frequency||'').toLowerCase().match(/cada\\s+(\\d+)\\s*(d[ií]as?|semanas?|meses?)/i);if(!m)return '';
+ let n=Math.max(1,Number(m[1])||1),unit=m[2].toLowerCase(),d=new Date(start+'T12:00:00');if(isNaN(d))return '';
+ if(unit.startsWith('d'))d.setDate(d.getDate()+n);else if(unit.startsWith('sem'))d.setDate(d.getDate()+7*n);else{let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last))}
+ return agendaISO(d);
+}
+function scheduleTreatmentControl(plan,sessionDate,sessionNumber,explicitDate=''){
+ let next=explicitDate||nextControlFromFrequency(sessionDate,plan.frequency);if(!next)return '';
+ plan.control=next;db.appointments=db.appointments||[];
+ let exists=db.appointments.some(a=>a.planId===plan.id&&Number(a.afterSessionNumber)===Number(sessionNumber));
+ if(!exists)db.appointments.push({id:id(),clientId:plan.clientId,date:next,time:'',status:'Pendiente',reason:'Control · '+plan.name,planId:plan.id,afterSessionNumber:Number(sessionNumber),created:date(),autoGenerated:true});
+ return next;
+}
+function inventorySessionCost(usage){return Number((usage||[]).reduce((sum,u)=>{let p=(db.inventory||[]).find(x=>x.id===u.productId);let unit=u.unitCost??Number(p?.cost||0);return sum+Number(u.cost??(Number(u.quantity||0)*Number(unit||0)))},0).toFixed(2))}
+const TREATMENT_EQUIPMENT_OPTIONS=['Paleta ultrasónica','Radiofrecuencia','Ultrasonido','Microdermoabrasión','Dermapen / microneedling','Cabina LED','Alta frecuencia'];
+function equipmentPicker(current=''){
+ let source=String(current||''),raw=source.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),compact=source.toLocaleLowerCase('es').replace(/[^a-záéíóúñ0-9]/g,''),known=raw.filter(x=>TREATMENT_EQUIPMENT_OPTIONS.includes(x));
+ // Recupera nombres fragmentados por la versión anterior del separador.
+ if(compact.includes('cabi')&&compact.includes('led'))known.push('Cabina LED');
+ if(compact.includes('altafrecuencia'))known.push('Alta frecuencia');
+ known=[...new Set(known)];
+ let legacyBroken=(compact.includes('cabi')&&compact.includes('led'))||compact.includes('altafrecuencia');
+ let other=legacyBroken?'':raw.filter(x=>!TREATMENT_EQUIPMENT_OPTIONS.includes(x)).join(', ');
+ return '<div class="field full"><label>Aparatología utilizada</label><div class="equipment-grid">'+TREATMENT_EQUIPMENT_OPTIONS.map(x=>'<label class="equipment-option"><input type="checkbox" name="equipmentItem" value="'+esc(x)+'" '+(known.includes(x)?'checked':'')+'><span>'+esc(x)+'</span></label>').join('')+'</div><label class="equipment-other-label">Otra aparatología (opcional)</label><input name="equipmentOther" value="'+esc(other)+'" placeholder="Especificar otra"></div>';
+}
+function readEquipmentSelection(form){
+ let fd=new FormData(form),selected=fd.getAll('equipmentItem'),other=String(fd.get('equipmentOther')||'').trim();
+ return [...selected,...(other?[other]:[])].join(', ');
+}
+async function savePlanV23(e){
+ e.preventDefault();let photos=[];
+ try{
+  const baseDb=db,baseState=JSON.stringify(db);
+  let f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsage(e.target);f.equipment=readEquipmentSelection(e.target);
+  let files=[...e.target.elements.photos.files],planId=id();
+  photos=await uploadClientPhotos(files,f.clientId,'treatments/'+planId+'/session-1',f.date,'Sesión 1');
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardó la operación; vuelve a abrir el formulario e inténtalo nuevamente.');
+  delete f.photos;
+  let n=Number(f.plannedSessions)||1,firstSessionId=id();
+  let plan={id:planId,clientId:f.clientId,name:f.name,plannedSessions:n,total:Number(f.total)||0,vatMode:f.vatMode,frequency:f.frequency,control:f.control,sessions:[{id:firstSessionId,number:1,date:f.date,durationMinutes:f.durationMinutes,products:f.products,equipment:f.equipment,notes:f.notes,aftercare:f.aftercare,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})}],created:date()};
+  applyInventoryUsage(usage,plan,1,f.date,firstSessionId);db.treatments.push(plan);scheduleTreatmentControl(plan,f.date,1,f.control||'');save();closeModal();render();toast('Plan creado · Sesión 1 de '+n+(usage.length?' · Inventario actualizado':''));
+ }catch(err){await removeUploadedClientPhotos(photos);alert('No se pudo guardar el plan: '+(err.message||'Intenta nuevamente.'))}
+}
+function addSession(pid){let p=db.treatments.find(x=>x.id===pid);if(!p)return;let next=(p.sessions||[]).length+1;if(next>p.plannedSessions){if(!confirm('Este plan ya tiene todas las sesiones planificadas. ¿Registrar una sesión adicional?'))return}modal('Registrar sesión '+next,`<form onsubmit="saveSessionV23(event,'${pid}',${next})"><div class="field"><label>Fecha *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Duración de la sesión (minutos) *</label><input name="durationMinutes" type="number" min="1" max="600" step="1" required placeholder="Ej. 60"></div><div class="field"><label>Productos utilizados (detalle libre)</label><textarea name="products"></textarea></div>${inventoryUsageFieldsForTreatment(p.name)}${equipmentPicker()}<div class="field"><label>Evolución / observaciones</label><textarea name="notes"></textarea></div><div class="field"><label>Cuidados posteriores</label><textarea name="aftercare"></textarea></div><div class="field"><label>Fotografías de la sesión</label><input type="file" name="photos" accept="image/*" multiple></div><button class="btn">Guardar sesión ${next}</button></form>`)}
+async function saveSessionV23(e,pid,num){
+ e.preventDefault();let photos=[];
+ try{
+  const baseDb=db,baseState=JSON.stringify(db);
+  let p=db.treatments.find(x=>x.id===pid);if(!p)throw new Error('No se encontró el plan de tratamiento.');
+  let f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsage(e.target);f.equipment=readEquipmentSelection(e.target);
+  let files=[...e.target.elements.photos.files];photos=await uploadClientPhotos(files,p.clientId,'treatments/'+pid+'/session-'+num,f.date,'Sesión '+num);
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardó la sesión; vuelve a abrir el formulario e inténtalo nuevamente.');
+  delete f.photos;
+  p.sessions=p.sessions||[];let sessionId=id();
+  applyInventoryUsage(usage,p,num,f.date,sessionId);
+  p.sessions.push({id:sessionId,number:num,...f,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})});
+  scheduleTreatmentControl(p,f.date,num);save();closeModal();render();toast('Sesión '+num+' guardada'+(usage.length?' · Inventario actualizado':''));
+ }catch(err){await removeUploadedClientPhotos(photos);alert('No se pudo guardar la sesión: '+(err.message||'Error'))}
+}
+function previousUsageQuantity(previousUsage,pid){return (previousUsage||[]).filter(u=>u.productId===pid).reduce((sum,u)=>sum+Number(u.quantity||0),0);}
+function inventoryUsageFieldsForEdit(previousUsage=[],treatmentName=''){
+ let recipe=treatmentRecipeFor(treatmentName),recipeIds=new Set((recipe?.items||[]).map(x=>x.productId));
+ let items=(db.inventory||[]).filter(p=>recipe?(recipeIds.has(p.id)||(previousUsage||[]).some(u=>u.productId===p.id)):(Number(p.stock||0)>0||(previousUsage||[]).some(u=>u.productId===p.id)));
+ let itemIds=new Set(items.map(p=>p.id));
+ let extra=(db.inventory||[]).filter(p=>!itemIds.has(p.id)&&!recipeIds.has(p.id)&&(Number(p.stock||0)>0||(previousUsage||[]).some(u=>u.productId===p.id)));
+ if(!items.length&&!extra.length)return '<div class="notice">No hay productos registrados con stock disponible.</div>';
+ let row=p=>{let old=(previousUsage||[]).find(u=>u.productId===p.id),oldCost=(previousUsage||[]).find(u=>u.productId===p.id&&u.unitCost!=null)?.unitCost,unitCost=Number(oldCost!=null?oldCost:p.cost)||0,oldQuantity=previousUsageQuantity(previousUsage,p.id),available=Number(p.stock||0)+oldQuantity;return '<div class="ingredient" style="display:grid;grid-template-columns:auto 1fr 100px;align-items:center;gap:10px"><input type="checkbox" name="inventoryProduct" value="'+esc(p.id)+'" '+(old?'checked':'')+' onchange="updateInventoryCostPreview(this.form)" aria-label="Usar '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><small>Disponible para esta corrección: '+available+' '+esc(p.unit||'unidad')+' · Costo unitario histórico: '+money(unitCost)+'</small></span><input type="hidden" name="usage_cost_'+esc(p.id)+'" value="'+unitCost+'"><input type="number" name="usage_qty_'+esc(p.id)+'" min="0.01" max="'+available+'" step="0.01" value="'+(old?oldQuantity:'')+'" placeholder="Cantidad" oninput="updateInventoryCostPreview(this.form)" aria-label="Cantidad de '+esc(p.name)+'"></div>'};
+ return '<div class="field full"><details open><summary style="cursor:pointer;font-weight:600;padding:8px 0">Corregir productos descontados del inventario</summary><p class="subtle">Al guardar, se reemplazará el consumo anterior de esta sesión. Las cantidades previas se devolverán al stock antes de aplicar las nuevas.</p>'+items.map(row).join('')+(extra.length?'<details style="margin-top:12px"><summary style="cursor:pointer;padding:9px 0;font-weight:600">＋ Agregar otro insumo a esta sesión ('+extra.length+')</summary>'+extra.map(row).join('')+'</details>':'')+'<div data-inventory-cost-preview class="notice" style="margin-top:12px"><b>Costo estimado de insumos: '+money((previousUsage||[]).reduce((a,u)=>a+Number(u.cost||0),0))+'</b><div class="subtle">Se recalculará al cambiar productos o cantidades.</div></div></details></div>';
+}
+function editTreatmentSession(pid,sid){
+ let p=db.treatments.find(x=>x.id===pid),s=p?.sessions?.find(x=>x.id===sid);if(!p||!s)return;
+ let old=s.inventoryUsage||[];
+ modal('Editar sesión '+(s.number||1),'<form onsubmit="saveEditedTreatmentSession(event,\''+pid+'\',\''+sid+'\')"><div class="field"><label>Fecha *</label><input name="date" type="date" required value="'+esc(s.date||'')+'"></div><div class="field"><label>Duración de la sesión (minutos) *</label><input name="durationMinutes" type="number" min="1" max="600" step="1" required value="'+esc(s.durationMinutes||'60')+'"></div><div class="field"><label>Productos utilizados (detalle libre)</label><textarea name="products">'+esc(s.products||'')+'</textarea></div>'+inventoryUsageFieldsForEdit(old,p.name)+''+equipmentPicker(s.equipment)+'<div class="field"><label>Evolución / observaciones</label><textarea name="notes">'+esc(s.notes||'')+'</textarea></div><div class="field"><label>Cuidados posteriores</label><textarea name="aftercare">'+esc(s.aftercare||'')+'</textarea></div><div class="field"><label>Agregar fotografías</label><input type="file" name="photos" accept="image/*" multiple><small class="subtle">Las fotografías anteriores se conservarán.</small></div><button class="btn">Guardar correcciones</button></form>');
+ updateInventoryCostPreview(document.querySelector('#modalroot form'));
+}
+async function saveEditedTreatmentSession(e,pid,sid){
+ e.preventDefault();let newPhotos=[];
+ try{
+  const baseDb=db,baseState=JSON.stringify(db);
+  let p=db.treatments.find(x=>x.id===pid),s=p?.sessions?.find(x=>x.id===sid);if(!p||!s)throw new Error('No se encontró la sesión.');
+  let oldUsage=s.inventoryUsage||[],f=Object.fromEntries(new FormData(e.target)),usage=collectInventoryUsageForEdit(e.target,oldUsage);f.equipment=readEquipmentSelection(e.target);
+  // Preparar y validar el cambio completo antes de subir fotografías o modificar inventario.
+  db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
+  let reason='Uso en tratamiento · '+clientName(p.clientId)+' · '+p.name+' · Sesión '+(s.number||1);
+  let nextStock=new Map(),oldQuantities=new Map();
+  for(let u of oldUsage)oldQuantities.set(u.productId,(oldQuantities.get(u.productId)||0)+Number(u.quantity||0));
+  for(let [productId,quantity] of oldQuantities){
+   let product=db.inventory.find(x=>x.id===productId);
+   if(!product)throw new Error('No se encontró el producto consumido anteriormente ('+productId+'). No se modificó el inventario.');
+   let restored=Number(product.stock||0)+quantity;
+   if(!Number.isFinite(restored)||restored<0)throw new Error('No se pudo validar la reposición de '+product.name+'. No se modificó el inventario.');
+   nextStock.set(product.id,restored);
+  }
+  for(let u of usage){
+   let product=db.inventory.find(x=>x.id===u.productId);
+   if(!product)throw new Error('El producto '+u.name+' ya no existe. No se modificó el inventario.');
+   let available=nextStock.has(product.id)?nextStock.get(product.id):Number(product.stock||0),qty=Number(u.quantity);
+   if(!Number.isFinite(qty)||qty<=0||qty>available)throw new Error('Stock insuficiente de '+u.name+'. Disponible: '+available+' '+(product.unit||'unidad')+'. No se modificó el inventario.');
+   nextStock.set(product.id,Number((available-qty).toFixed(2)));
+  }
+  let nextMovements=[...db.inventoryMovements],movementDate=f.date||new Date().toISOString().slice(0,10);
+  const priorSessionMovements=nextMovements.filter(m=>m.planId===pid&&m.sessionId===sid),priorMovementIds=priorSessionMovements.map(m=>m.id);
+  for(let [productId,quantity] of oldQuantities){
+   let product=db.inventory.find(x=>x.id===productId);
+   nextMovements.push({id:id(),productId,type:'Entrada',quantity:Number(quantity),date:movementDate,reason:'Reverso de edición · '+reason,stockAfter:Number(product.stock||0)+quantity,planId:pid,sessionId:sid,relatedMovementIds:priorMovementIds});
+  }
+  for(let u of usage)nextMovements.push({id:id(),productId:u.productId,type:'Salida',quantity:Number(u.quantity),date:movementDate,reason,stockAfter:nextStock.get(u.productId),planId:pid,sessionId:sid});
+  let files=[...e.target.elements.photos.files];
+  newPhotos=await uploadClientPhotos(files,p.clientId,'treatments/'+pid+'/session-'+(s.number||1),f.date,'Sesión '+(s.number||1));
+  if(db!==baseDb||JSON.stringify(db)!==baseState)throw new Error('La información cambió mientras se subían las fotografías. No se guardaron las correcciones; vuelve a abrir el formulario e inténtalo nuevamente.');
+  // Aplicar en bloque una vez superadas todas las validaciones y las subidas.
+  for(let [productId,stock] of nextStock){let product=db.inventory.find(x=>x.id===productId);product.stock=stock;}
+  db.inventoryMovements=nextMovements;
+  Object.assign(s,{date:f.date,durationMinutes:f.durationMinutes,products:f.products||'',equipment:f.equipment||'',notes:f.notes||'',aftercare:f.aftercare||'',inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes}),photos:[...(s.photos||[]),...newPhotos]});
+  db.appointments=(db.appointments||[]).filter(a=>!(a.planId===pid&&Number(a.afterSessionNumber)===Number(s.number||1)&&a.autoGenerated));
+  scheduleTreatmentControl(p,f.date,s.number||1);
+  save();closeModal();render();toast('Sesión actualizada · Inventario corregido');
+ }catch(err){await removeUploadedClientPhotos(newPhotos);alert('No se pudieron guardar las correcciones: '+(err.message||'Error'))}
+}
+function collectInventoryUsageForEdit(form,previousUsage=[]){
+ let fd=new FormData(form),ids=fd.getAll('inventoryProduct'),usage=[];
+ for(let pid of ids){
+  let p=(db.inventory||[]).find(x=>x.id===pid),oldQuantity=previousUsageQuantity(previousUsage,pid),qty=Number(fd.get('usage_qty_'+pid));
+  if(!p)throw new Error('Uno de los productos seleccionados ya no existe.');
+  if(!Number.isFinite(qty)||qty<=0)throw new Error('Indica una cantidad válida para '+p.name+'.');
+  let available=Number(p.stock||0)+oldQuantity;
+  if(qty>available)throw new Error('Stock insuficiente de '+p.name+'. Disponible para esta corrección: '+available+' '+(p.unit||'unidad')+'.');
+  let previous=(previousUsage||[]).find(u=>u.productId===pid&&u.unitCost!=null),savedCost=fd.get('usage_cost_'+pid);
+  let unitCost=Number(savedCost!=null?savedCost:(previous?previous.unitCost:p.cost))||0;
+  usage.push({productId:pid,name:p.name,quantity:qty,unit:p.unit||'unidad',unitCost,cost:Number((qty*unitCost).toFixed(2))});
+ }
+ return usage;
+}
+function deleteTreatment(pid){
+let p=db.treatments.find(x=>x.id===pid);if(!p)return;
+let payments=(db.payments||[]).filter(x=>x.planId===pid),paid=payments.reduce((sum,x)=>sum+Number(x.amount||0),0);
+let usages=(p.sessions||[]).flatMap(s=>s.inventoryUsage||[]),units=usages.reduce((sum,u)=>sum+Number(u.quantity||0),0);
+let linkedAppointments=(db.appointments||[]).filter(a=>a.planId===pid);
+let detail='Se eliminará el plan \"'+p.name+'\", sus '+(p.sessions||[]).length+' sesiones, '+payments.length+' registros de pago y '+linkedAppointments.length+' controles automáticos de Agenda'+(paid?' por '+money(paid):'')+'.';
+if(usages.length)detail+=' Se devolverán al inventario '+units+' unidades o unidades equivalentes de los productos consumidos.';
+detail+=' Esta acción no se puede deshacer. ¿Deseas continuar?';
+if(!confirm(detail))return;
+db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
+for(let u of usages){let product=db.inventory.find(x=>x.id===u.productId);if(product)product.stock=Number((Number(product.stock||0)+Number(u.quantity||0)).toFixed(2));}
+// Los movimientos nuevos se identifican por IDs estables. Los registros antiguos sin planId
+// se conservan como historial: no se eliminan por coincidencia de nombres, que puede ser ambigua.
+db.inventoryMovements=db.inventoryMovements.filter(m=>m.planId!==pid);
+db.payments=(db.payments||[]).filter(x=>x.planId!==pid);
+db.appointments=(db.appointments||[]).filter(a=>a.planId!==pid);
+db.treatments=db.treatments.filter(x=>x.id!==pid);
+save();render();toast('Plan eliminado'+(usages.length?' · Stock restaurado':''));
+}
+function addPayment(pid){let p=db.treatments.find(x=>x.id===pid);if(!p)return;let paid=planPaid(pid),gross=planTax(p).gross,balance=Math.max(0,gross-paid);modal('Registrar abono / pago',`<div class="notice">Plan: ${esc(p.name)} · Total a cobrar: ${money(gross)} · Pagado: ${money(paid)} · Saldo: ${money(balance)}</div><form onsubmit="savePaymentV23(event,'${pid}')"><div class="formgrid"><div class="field"><label>Monto recibido ($) *</label><input type="number" name="amount" min="1" max="${balance}" required></div><div class="field"><label>Fecha *</label><input type="date" name="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Medio de pago</label><select name="method"><option>Transferencia</option><option>Efectivo</option><option>Débito</option><option>Crédito</option><option>Otro</option></select></div><div class="field"><label>Referencia / comprobante</label><input name="reference"></div></div><button class="btn">Guardar pago</button></form>`)}
+function savePaymentV23(e,pid){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));db.payments.push({id:id(),planId:pid,...f,amount:Number(f.amount)});save();closeModal();render();toast('Pago registrado')}
+function planPaid(pid){return db.payments.filter(x=>x.planId===pid).reduce((a,x)=>a+Number(x.amount||0),0)}
+function planTax(p){let rate=(Number(db.settings?.vatRate??19))/100,total=Number(p.total)||0;if(p.vatMode==='exempt')return {net:total,tax:0,gross:total};if(p.vatMode==='plus')return {net:total,tax:total*rate,gross:total*(1+rate)};return {net:total/(1+rate),tax:total-total/(1+rate),gross:total}}
+function toggleTreatmentArchive(pid){let p=db.treatments.find(x=>x.id===pid);if(!p)return;let count=(p.sessions||[]).length,total=Number(p.plannedSessions)||1;if(!p.archived&&count<total){alert('Este plan todavía tiene sesiones pendientes ('+count+'/'+total+'). Registra las sesiones restantes antes de archivarlo.');return;}p.archived=!p.archived;p.archivedAt=p.archived?new Date().toISOString():null;save();render();toast(p.archived?'Plan archivado en el historial':'Plan reactivado');}
+function treatmentGroupCards(items,archived=false){let groups={};items.forEach(p=>{let key=p.clientId||'sin-cliente';(groups[key]||(groups[key]=[])).push(p)});return Object.entries(groups).map(([cid,plans])=>{let name=cid==='sin-cliente'?'Sin clienta':clientName(cid);return '<div class="section"><h3 style="margin:8px 0 14px">'+esc(name)+' <span class="subtle">· '+plans.length+' '+(plans.length===1?'plan':'planes')+'</span></h3>'+plans.map(p=>{let count=(p.sessions||[]).length,planned=Number(p.plannedSessions)||1,done=count>=planned,paid=planPaid(p.id),tax=planTax(p);return '<div class="sessionline"><div class="panelhead"><div><h3>'+esc(p.name)+'</h3><div class="subtle">'+count+'/'+planned+' sesiones · '+(done?'Tratamiento completado':'En seguimiento')+'</div></div><span class="pill">'+(paid>=tax.gross?'Pagado':'Saldo pendiente')+'</span></div><div class="statgrid"><div class="statbox"><small>Valor total</small><b>'+money(tax.gross)+'</b></div><div class="statbox"><small>Pagado</small><b>'+money(paid)+'</b></div><div class="statbox"><small>Saldo</small><b>'+money(Math.max(0,tax.gross-paid))+'</b></div><div class="statbox"><small>Sesiones</small><b>'+count+'/'+planned+'</b></div></div><div class="actions" style="margin-top:10px">'+(!archived?'<button class="btn small" onclick="addSession(\''+p.id+'\')">＋ Registrar sesión</button>':'')+'<button class="btn secondary small" onclick="addPayment(\''+p.id+'\')">＋ Registrar pago</button>'+(done&&!archived?'<button class="btn secondary small" onclick="toggleTreatmentArchive(\''+p.id+'\')">Archivar</button>':'')+(archived?'<button class="btn secondary small" onclick="toggleTreatmentArchive(\''+p.id+'\')">Reactivar</button>':'')+'<button class="btn secondary small" onclick="deleteTreatment(\''+p.id+'\')">Eliminar plan</button></div>'+(p.sessions||[]).map(s=>'<div class="subtle" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">Sesión '+(s.number||1)+' · '+esc(s.date||'')+' · '+esc(s.notes||'Sin observaciones')+' · '+(s.photos||[]).length+' fotos'+((s.inventoryUsage||[]).length?' · Inventario: '+s.inventoryUsage.map(u=>esc(u.name)+' '+u.quantity+' '+esc(u.unit)).join(', ')+' · Costo de insumos: '+money(s.inventoryCost??inventorySessionCost(s.inventoryUsage)):(s.inventoryCost?' · Costo de insumos: '+money(s.inventoryCost):''))+'<div class="actions" style="margin-top:6px"><button class="btn secondary small" onclick="editTreatmentSession(\''+p.id+'\',\''+s.id+'\')">Editar sesión</button></div></div>').join('')+'</div>'}).join('')+'</div>'}).join('')}
+views.treatments=()=>{let active=db.treatments.filter(p=>!p.archived),archived=db.treatments.filter(p=>p.archived);return `${shell('SEGUIMIENTO CLÍNICO-ESTÉTICO','Tratamientos activos','Planes organizados por clienta. Al completar las sesiones podrás archivarlos sin perder su historial.',`<button class="btn" onclick="openTreatment()">＋ Nuevo plan</button>`)}<section class="panel">${active.length?treatmentGroupCards(active):'<div class="empty"><b>No hay tratamientos activos</b>Los planes nuevos aparecerán aquí agrupados por clienta.</div>'}</section><section class="panel section"><details ${archived.length?'':'open'}><summary style="cursor:pointer;font-family:var(--serif);font-size:1.45rem">Historial archivado (${archived.length})</summary><p class="subtle">Los planes archivados se conservan con sus sesiones, fotografías, pagos y costos. Puedes reactivarlos cuando necesites continuar.</p>${archived.length?treatmentGroupCards(archived,true):'<div class="empty">Todavía no hay tratamientos archivados.</div>'}</details></section>`};
+
+views.reports=()=>{
+ let now=new Date(),month=now.toISOString().slice(0,7),year=String(now.getFullYear()),period=document.getElementById('salesperiod')?.value||'month',selected=period==='year'?year:month;
+ const inPeriod=d=>String(d||'').startsWith(selected);
+ let plans=(db.treatments||[]).filter(p=>inPeriod((p.sessions||[])[0]?.date||p.created||''));
+ let sales=plans.reduce((a,p)=>a+planTax(p).gross,0);
+ let received=(db.payments||[]).filter(x=>inPeriod(x.date)).reduce((a,x)=>a+Number(x.amount||0),0);
+ let pending=plans.reduce((a,p)=>a+Math.max(0,planTax(p).gross-planPaid(p.id)),0);
+ let expenses=(db.expenses||[]).filter(x=>inPeriod(x.date));
+ let expenseTotal=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ let inventoryPurchases=expenses.filter(x=>x.category==='Insumos y materiales').reduce((a,x)=>a+Number(x.amount||0),0);
+ let operatingExpenses=expenseTotal-inventoryPurchases;
+ let deliveredSessions=(db.treatments||[]).flatMap(p=>(p.sessions||[]).filter(s=>inPeriod(s.date)).map(s=>({plan:p,session:s})));
+ let sessionCount=deliveredSessions.length;
+ let consumed=deliveredSessions.reduce((a,x)=>a+Number(x.session.inventoryCost??inventorySessionCost(x.session.inventoryUsage||[]))||0,0);
+ let deliveredRevenue=deliveredSessions.reduce((a,x)=>a+planTax(x.plan).gross/Math.max(1,Number(x.plan.plannedSessions)||1),0);
+ let estimatedProfit=deliveredRevenue-operatingExpenses-consumed;
+ let costPerSession=sessionCount?(operatingExpenses+consumed)/sessionCount:0;
+ let inputsPerSession=sessionCount?consumed/sessionCount:0;
+ let overheadPerSession=sessionCount?operatingExpenses/sessionCount:0;
+ let serviceGroups={};
+ deliveredSessions.forEach(({plan,session})=>{
+  let key=String(plan.name||'Tratamiento sin nombre').trim().toLowerCase();
+  let g=serviceGroups[key]||(serviceGroups[key]={name:String(plan.name||'Tratamiento sin nombre').trim(),sessions:0,revenue:0,directCost:0,laborCost:0,minutes:0});
+  g.sessions++;
+  g.revenue+=planTax(plan).gross/Math.max(1,Number(plan.plannedSessions)||1);
+  g.directCost+=Number(session.inventoryCost??inventorySessionCost(session.inventoryUsage||[]))||0;
+  g.laborCost+=Number(session.laborCost??sessionLaborCost(session))||0;
+  g.minutes+=Number(session.durationMinutes||0);
+ });
+ let serviceProfitability=Object.values(serviceGroups).map(g=>({...g,totalDirectCost:g.directCost+g.laborCost,contribution:g.revenue-g.directCost-g.laborCost,margin:g.revenue>0?(g.revenue-g.directCost-g.laborCost)/g.revenue*100:0})).sort((a,b)=>b.contribution-a.contribution);
+ let paidExpenses=(db.expenses||[]).filter(x=>(x.paymentStatus||'Pagado')!=='Pendiente'&&inPeriod(x.paymentDate||x.date));
+ let paidExpenseTotal=paidExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ let unpaidExpenses=expenses.filter(x=>x.paymentStatus==='Pendiente');
+ let unpaidExpenseTotal=unpaidExpenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ let cashNet=received-paidExpenseTotal;
+ return `${shell('GESTIÓN COMERCIAL','Ventas, gastos y rentabilidad','Analiza lo vendido, lo efectivamente cobrado y el costo de operar DEPIELCHILE.','')}<section class="panel"><div class="toolbar"><label class="subtle">Período</label><select id="salesperiod" onchange="render()"><option value="month" ${period==='month'?'selected':''}>Mes actual</option><option value="year" ${period==='year'?'selected':''}>Año actual</option></select><span class="subtle">${selected}</span></div><div class="statgrid"><div class="statbox"><small>Valor de planes iniciados</small><b>${money(sales)}</b></div><div class="statbox"><small>Pagos efectivamente recibidos</small><b>${money(received)}</b></div><div class="statbox"><small>Saldo pendiente de esos planes</small><b>${money(pending)}</b></div><div class="statbox"><small>Sesiones realizadas</small><b>${sessionCount}</b></div></div></section>
+ <section class="panel section"><h2>Rentabilidad estimada</h2><div class="statgrid"><div class="statbox"><small>Valor de sesiones realizadas</small><b>${money(deliveredRevenue)}</b></div><div class="statbox"><small>Gastos operativos</small><b>${money(operatingExpenses)}</b></div><div class="statbox"><small>Insumos consumidos</small><b>${money(consumed)}</b></div><div class="statbox"><small>Resultado operativo estimado</small><b style="color:${estimatedProfit>=0?'#47765d':'#a34f49'}">${money(estimatedProfit)}</b></div></div><h3 style="margin-top:20px">Costo promedio por sesión</h3><div class="statgrid"><div class="statbox"><small>Gasto operativo asignado</small><b>${money(overheadPerSession)}</b></div><div class="statbox"><small>Insumos por sesión</small><b>${money(inputsPerSession)}</b></div><div class="statbox"><small>Costo promedio estimado</small><b>${money(costPerSession)}</b></div></div><p class="subtle" style="margin-top:12px">Para no contar como ganancia todo el valor de un plan antes de realizar sus sesiones, el valor del plan se distribuye proporcionalmente entre las sesiones registradas. Los gastos operativos del período se distribuyen entre las sesiones realizadas. Es una estimación de gestión, no un cálculo contable o tributario. No incluye remuneración de la propietaria ni otros ajustes.</p></section>
+ <section class="panel section"><h2>Rentabilidad por tratamiento</h2><p class="subtle">Comparación de los tratamientos con sesiones realizadas durante el período seleccionado.</p>${serviceProfitability.length?serviceProfitability.map(g=>'<div class="ingredient" style="display:block;padding:14px 0;border-bottom:1px solid var(--line)"><div class="panelhead"><b>'+esc(g.name)+'</b><span class="pill">'+g.sessions+' '+(g.sessions===1?'sesión':'sesiones')+'</span></div><div class="statgrid" style="margin-top:10px"><div class="statbox"><small>Ingreso asignado</small><b>'+money(g.revenue)+'</b></div><div class="statbox"><small>Insumos directos registrados</small><b>'+money(g.directCost)+'</b></div><div class="statbox"><small>Mano de obra estimada</small><b>'+money(g.laborCost)+'</b></div><div class="statbox"><small>Margen antes de gastos fijos</small><b style="color:'+ (g.contribution>=0?'#47765d':'#a34f49') +'">'+money(g.contribution)+'</b></div><div class="statbox"><small>Margen porcentual</small><b>'+g.margin.toFixed(1).replace('.',',')+'%</b></div></div></div>').join(''):'<div class="empty">Todavía no hay sesiones realizadas en este período.</div>'}<p class="subtle" style="margin-top:12px">El ingreso se distribuye proporcionalmente entre las sesiones planificadas. El cálculo descuenta insumos registrados y mano de obra estimada según los minutos informados y el valor hora configurado. Las sesiones históricas sin duración registrada no incorporan costo laboral. Aún no descuenta arriendo, servicios ni otros gastos indirectos; no equivale a utilidad neta.</p></section>
+ <section class="panel section"><h2>Flujo de caja del período</h2><div class="statgrid"><div class="statbox"><small>Ingresos efectivamente recibidos</small><b>${money(received)}</b></div><div class="statbox"><small>Gastos efectivamente pagados</small><b>${money(paidExpenseTotal)}</b></div><div class="statbox"><small>Gastos pendientes de pago</small><b>${money(unpaidExpenseTotal)}</b></div><div class="statbox"><small>Flujo neto de caja</small><b style="color:${cashNet>=0?'#47765d':'#a34f49'}">${money(cashNet)}</b></div></div><p class="subtle" style="margin-top:12px">El flujo neto considera únicamente pagos de clientas registrados y gastos marcados como pagados en el período. Los planes vendidos con saldo pendiente y los gastos aún no pagados no se cuentan como efectivo disponible. Los gastos antiguos sin estado se consideran pagados.</p></section>
+ <section class="panel section"><h2>Planes y cobranza</h2>${db.treatments.length?db.treatments.map(p=>{let t=planTax(p),paid=planPaid(p.id);return `<div class="ingredient"><div><b>${esc(clientName(p.clientId))} · ${esc(p.name)}</b><small class="muted">Total ${money(t.gross)} · Pagado ${money(paid)} · Saldo ${money(Math.max(0,t.gross-paid))}</small></div><button class="btn secondary small" onclick="addPayment('${p.id}')">Registrar pago</button></div>`}).join(''):'<div class="empty">Todavía no hay planes.</div>'}</section>
+ <section class="panel section"><h2>Exportación y respaldo</h2><div class="actions"><button class="btn" onclick="exportData()">Descargar copia de seguridad</button><button class="btn secondary" onclick="window.print()">Imprimir / PDF</button><label class="btn secondary">Importar copia JSON<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label></div></section>`;
+};
+function openAppointment(){openAppointmentFor('')}
+function openAppointmentFor(cid=''){modal('Nueva cita / invitación',`<form onsubmit="saveAppointmentV23(event)"><div class="formgrid"><div class="field"><label>Clienta *</label><select name="clientId" required>${optsClients(cid)}</select></div><div class="field"><label>Fecha *</label><input type="date" name="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Hora de inicio *</label><input type="time" name="time" required value="11:00"></div><div class="field"><label>Duración (minutos)</label><input type="number" name="duration" value="60" min="15" step="15"></div><div class="field"><label>Estado</label><select name="status"><option>Pendiente</option><option>Confirmada</option><option>Realizada</option><option>Cancelada</option><option>No asistió</option></select></div><div class="field"><label>Correo de invitación</label><input type="email" name="guestEmail" placeholder="correo@ejemplo.cl"></div><div class="field full"><label>Motivo / tratamiento</label><input name="reason" placeholder="Ej. Limpieza facial / control"></div><div class="field full"><label>Ubicación</label><input name="location" value="${esc(db.settings?.business||'DEPIELCHILE')}"></div><div class="field"><label>Repetición</label><select name="repeatRule" id="appointmentRepeat" onchange="toggleAppointmentRepeat()"><option value="none">No repetir</option><option value="daily">Todos los días</option><option value="weekly">Cada semana</option><option value="biweekly">Cada 2 semanas</option><option value="monthly">Cada mes</option></select></div><div class="field" id="repeatUntilField" style="display:none"><label>Repetir hasta *</label><input type="date" name="repeatUntil" id="repeatUntil"></div></div><div class="notice">Si eliges una repetición, se crearán las citas hasta la fecha final indicada. Cada cita quedará como registro independiente en Agenda.</div><div class="notice">Al guardar se generará un enlace para agregar la primera cita a Google Calendar y compartirlo por WhatsApp. La invitación formal por correo requiere conectar una cuenta Google mediante autorización.</div><button class="btn">Guardar y generar enlace</button></form>`)}
+function toggleAppointmentRepeat(){let rule=document.getElementById('appointmentRepeat')?.value||'none',field=document.getElementById('repeatUntilField'),input=document.getElementById('repeatUntil');if(field)field.style.display=rule==='none'?'none':'block';if(input)input.required=rule!=='none'}
+function appointmentNextDate(dateStr,rule,baseDay){let d=new Date(dateStr+'T12:00:00');if(isNaN(d))return '';if(rule==='daily')d.setDate(d.getDate()+1);else if(rule==='weekly')d.setDate(d.getDate()+7);else if(rule==='biweekly')d.setDate(d.getDate()+14);else if(rule==='monthly'){let day=baseDay||d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function saveAppointmentV23(e){
+ e.preventDefault();let data=Object.fromEntries(new FormData(e.target)),rule=data.repeatRule||'none',until=data.repeatUntil||'',first=data.date;
+ if(rule!=='none'&&(!until||until<=first)){alert('La fecha «Repetir hasta» debe ser posterior a la fecha de la primera cita.');return}
+ let dates=[first];
+ if(rule!=='none'){let cursor=first,day=Number(first.slice(8,10));while(true){cursor=appointmentNextDate(cursor,rule,day);if(!cursor||cursor>until)break;dates.push(cursor);if(dates.length>52){alert('La repetición supera el máximo de 52 citas por serie. Acorta el período.');return}}}
+ let group=rule==='none'?'':id(),label=({daily:'Diaria',weekly:'Semanal',biweekly:'Cada 2 semanas',monthly:'Mensual'})[rule]||'';
+ let created=[];
+ dates.forEach((d,i)=>{
+  let existing=rule!=='none'?(db.appointments||[]).find(a=>a.clientId===data.clientId&&a.date===d&&(a.time||'')===(data.time||'')&&!a.recurrenceGroupId):null;
+  if(existing){
+   Object.assign(existing,{...data,reason:data.reason||existing.reason||'',date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,updated:date()});
+   created.push(existing);
+  }else{
+   let item={id:id(),...data,date:d,repeatRule:rule,repeatUntil:until,recurrenceGroupId:group,recurrenceLabel:label,occurrenceIndex:i+1,created:date()};
+   db.appointments.push(item);created.push(item);
+  }
+ });
+ save();closeModal();render();setTimeout(()=>shareAppointment(created[0].id),100);
+ toast(rule!=='none'?'Serie guardada: '+created.length+' citas (sin duplicar las existentes)':'Cita guardada');
+}
+function googleEventUrl(a){let start=new Date(a.date+'T'+(a.time||'09:00')+':00'),end=new Date(start.getTime()+(Number(a.duration)||60)*60000),fmt=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';let title=(a.reason||'Cita')+' · '+(db.settings?.business||'DEPIELCHILE'),details='Cita de '+clientName(a.clientId)+'. Reservado con '+(db.settings?.professional||'')+'.';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+fmt(start)+'/'+fmt(end)+'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(a.location||db.settings?.business||'')}
+function shareAppointment(aid){let a=db.appointments.find(x=>x.id===aid);if(!a)return;let url=googleEventUrl(a);modal('Cita guardada · compartir invitación',`<div class="notice">La cita quedó registrada en la agenda de SKINLAB PRO. El enlace permite que la clienta agregue el evento a su Google Calendar.</div><div class="actions"><button class="btn" onclick="window.open('${url}','_blank')">Agregar a Google Calendar</button><button class="btn secondary" onclick="shareAppointmentWhatsApp('${aid}')">Compartir por WhatsApp</button><button class="btn secondary" onclick="copyAppointmentLink('${aid}')">Copiar enlace</button></div><p class="subtle">El enlace no sincroniza cambios posteriores ni envía una invitación formal. Para eso conectaremos Google Calendar con autorización.</p>`)}
+function shareAppointmentWhatsApp(aid){let a=db.appointments.find(x=>x.id===aid);if(!a)return;let msg='Hola '+clientName(a.clientId)+', te comparto los datos de tu próxima cita: '+(a.reason||'')+' el '+a.date+' a las '+(a.time||'')+'. Puedes agregarla a tu calendario aquí: '+googleEventUrl(a);let wa='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);window.location.href=wa}
+function copyAppointmentLink(aid){let a=db.appointments.find(x=>x.id===aid);if(!a)return;let url=googleEventUrl(a);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast('Enlace copiado')).catch(()=>prompt('Copia este enlace:',url))}else prompt('Copia este enlace:',url)}
+views.appointments=()=>`${shell('ORGANIZACIÓN','Agenda y controles','Registra próximas citas y comparte invitaciones de calendario.',`<button class="btn" onclick="openAppointment()">＋ Nueva cita</button>`)}<section class="panel">${db.appointments.length?db.appointments.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(a=>`<article class="appointment-card"><div class="appointment-date"><strong>${esc(a.date)}</strong><b>${esc(a.time||'Hora no indicada')}</b></div><div class="appointment-info"><b>${esc(clientName(a.clientId))}</b><span>${esc(a.reason||'Sin motivo indicado')}${a.recurrenceLabel?' · Recurrente · '+esc(a.recurrenceLabel)+' · '+(a.occurrenceIndex||1):''}</span><small><span class="pill">${esc(a.status||'Pendiente')}</span></small></div><div class="appointment-actions"><button class="btn secondary small" onclick="shareAppointment('${a.id}')">Enviar enlace</button><button class="btn danger small" onclick="deleteAppointment('${a.id}')">Eliminar</button></div></article>`).join(''):'<div class="empty"><b>Agenda vacía</b>Agrega una cita y comparte el enlace de calendario.</div>'}</section>`;
+views.settings=()=>`${shell('PREFERENCIAS','Configuración','Personaliza la identidad comercial, el IVA de referencia y tus datos.', '')}<section class="panel"><form onsubmit="saveSettingsV23(event)"><div class="formgrid"><div class="field"><label>Nombre profesional</label><input name="professional" value="${esc(db.settings?.professional||'Carolina')}"></div><div class="field"><label>Nombre del centro</label><input name="business" value="${esc(db.settings?.business||'DEPIELCHILE')}"></div><div class="field"><label>Correo de contacto</label><input name="email" type="email" value="${esc(db.settings?.email||'depielcl@gmail.com')}"></div><div class="field"><label>Teléfono</label><input name="phone" value="${esc(db.settings?.phone||'')}"></div><div class="field"><label>Tasa IVA de referencia (%)</label><input name="vatRate" type="number" min="0" max="100" step="0.1" value="${Number(db.settings?.vatRate??19)}"></div><div class="field"><label>Valor hora de trabajo profesional ($)</label><input name="hourlyRate" type="number" min="0" step="100" value="${Number(db.settings?.hourlyRate||0)}" placeholder="Ej. 15000"></div><div class="field"><label>Moneda</label><input value="CLP ($)" disabled></div><div class="field full"><label>Eslogan o firma</label><input name="signature" value="${esc(db.settings?.signature||'La ciencia de la piel, en tus manos.')}"></div></div><div class="notice">La tasa indicada es una referencia para cálculos internos. Cada servicio puede marcarse como IVA incluido, más IVA o exento/no aplica. La aplicación no determina la afectación tributaria legal de cada prestación.</div><button class="btn">Guardar configuración</button></form></section><section class="panel section"><h2>Datos y privacidad</h2><p class="muted">Los datos se sincronizan mediante tu cuenta privada. Las fotografías se guardan en un espacio privado de almacenamiento. Verifica siempre que la sesión esté iniciada antes de trabajar.</p><button class="btn danger" onclick="clearData()">Eliminar todos los datos locales</button></section>`;
+function saveSettingsV23(e){e.preventDefault();db.settings={...db.settings,...Object.fromEntries(new FormData(e.target)),vatRate:Number(e.target.elements.vatRate.value)||0,hourlyRate:Number(e.target.elements.hourlyRate.value)||0};save();render();toast('Configuración guardada')}
+// Eliminar protocolo con confirmación y opción de edición básica
+function protocolsRenderV23(){return `${shell('DISEÑO PROFESIONAL','Protocolos faciales','Administra tus plantillas de trabajo.',`<button class="btn" onclick="openProtocol()">＋ Crear protocolo</button>`)}<section class="panel">${db.protocols.length?db.protocols.slice().reverse().map(p=>`<div class="ingredient"><div><b>${esc(p.name)}</b><small class="muted">${esc(p.objective||'Sin objetivo')} · ${esc(p.duration||'Duración no indicada')}</small></div><div class="actions"><button class="btn secondary small" onclick="printProtocol('${p.id}')">Ver / imprimir</button><button class="btn secondary small" onclick="openProtocol('${p.id}')">Editar</button><button class="btn danger small" onclick="deleteProtocolV23('${p.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty"><b>Tu biblioteca comienza aquí</b>Guarda protocolos para reutilizarlos.</div>'}</section>`}
+views.protocols=protocolsRenderV23;
+// ===== INVENTARIO DE DEPIELCHILE =====
+db.inventory=db.inventory||[];db.inventoryMovements=db.inventoryMovements||[];
+views.inventory=()=>`${shell('CONTROL DE EXISTENCIAS','Inventario','Un solo stock general, organizado por tratamiento.',`<div class="actions"><button class="btn secondary" onclick="go('recipes')">Recetas por tratamiento</button><button class="btn" onclick="openInventoryItem()">＋ Nuevo producto</button></div>`)}<div class="statgrid"><div class="statbox"><small>Productos registrados</small><b>${(db.inventory||[]).length}</b></div><div class="statbox"><small>Stock bajo</small><b>${(db.inventory||[]).filter(p=>Number(p.stock||0)<=Number(p.minStock||0)).length}</b></div><div class="statbox"><small>Unidades disponibles</small><b>${(db.inventory||[]).reduce((n,p)=>n+Number(p.stock||0),0).toLocaleString('es-CL')}</b></div><div class="statbox"><small>Valor referencial del stock</small><b>${money((db.inventory||[]).reduce((n,p)=>n+Number(p.stock||0)*Number(p.cost||0),0))}</b></div></div><div class="toolbar"><select id="inventoryTreatmentFilter" onchange="drawInventory()"><option value="">Todos los productos</option>${[...new Set((db.treatmentRecipes||[]).map(r=>r.name))].sort().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('')}</select><input class="search" id="inventorysearch" placeholder="Buscar por producto, marca o categoría..." oninput="drawInventory()"></div><section class="panel"><div class="tablewrap" id="inventorytable"></div></section><section class="panel section"><div class="panelhead"><h2>Movimientos recientes</h2><small class="subtle">Entradas, salidas y ajustes de stock</small></div>${(db.inventoryMovements||[]).slice().reverse().slice(0,8).map(m=>`<div class="ingredient"><div><b>${esc(db.inventory.find(p=>p.id===m.productId)?.name||'Producto eliminado')}</b><small class="muted">${esc(m.date||'')} · ${esc(m.type||'')} · ${esc(m.reason||'Sin detalle')}</small></div><span class="pill">${m.type==='Salida'?'-':m.type.startsWith('Ajuste')?'=':'+'}${esc(m.quantity)}</span></div>`).join('')||'<div class="empty">Aún no hay movimientos registrados.</div>'}</section>`;
+function drawInventory(){let q=(document.getElementById('inventorysearch')?.value||'').toLowerCase(),treatment=document.getElementById('inventoryTreatmentFilter')?.value||'',el=document.getElementById('inventorytable');if(!el)return;let recipe=(db.treatmentRecipes||[]).find(r=>r.name===treatment),linked=new Set((recipe?.items||[]).map(x=>x.productId));let arr=(db.inventory||[]).filter(p=>(!treatment||linked.has(p.id))&&(p.name+' '+(p.brand||'')+' '+(p.category||'')).toLowerCase().includes(q));el.innerHTML=arr.length?'<table><thead><tr><th>Producto</th><th>Stock</th><th>Stock mínimo</th><th>Costo unitario</th><th>Vencimiento</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>'+arr.map(p=>{let low=Number(p.stock||0)<=Number(p.minStock||0),expired=p.expiry&&p.expiry<new Date().toISOString().slice(0,10);return '<tr><td><b>'+esc(p.name)+'</b><small>'+esc([p.brand,p.category,p.unit].filter(Boolean).join(' · '))+'</small></td><td>'+Number(p.stock||0).toLocaleString('es-CL')+' '+esc(p.unit||'un.')+'</td><td>'+Number(p.minStock||0).toLocaleString('es-CL')+'</td><td>'+money(p.cost||0)+'</td><td>'+esc(p.expiry||'—')+'</td><td><span class="pill">'+(expired?'Vencido':low?'Stock bajo':'Disponible')+'</span></td><td><div class="actions"><button class="btn secondary small" onclick="adjustInventory(\''+p.id+'\')">Movimiento</button><button class="btn secondary small" onclick="openInventoryItem(\''+p.id+'\')">Editar</button><button class="btn danger small" onclick="deleteInventoryItem(\''+p.id+'\')">Eliminar</button></div></td></tr>'}).join('')+'</tbody></table>':'<div class="empty"><b>No hay productos registrados</b>Agrega productos para comenzar a controlar tus existencias.</div>'}
+function openInventoryItem(pid=''){let p=(db.inventory||[]).find(x=>x.id===pid)||{};modal(pid?'Editar producto':'Nuevo producto',`<form onsubmit="saveInventoryItem(event,'${pid}')"><div class="formgrid"><div class="field"><label>Nombre del producto *</label><input name="name" required value="${esc(p.name||'')}"></div><div class="field"><label>Marca</label><input name="brand" value="${esc(p.brand||'')}"></div><div class="field"><label>Categoría</label><select name="category"><option ${p.category==='Cosmético'?'selected':''}>Cosmético</option><option ${p.category==='Insumo'?'selected':''}>Insumo</option><option ${p.category==='Desechable'?'selected':''}>Desechable</option><option ${p.category==='Aparatología'?'selected':''}>Aparatología</option><option ${p.category==='Venta'?'selected':''}>Producto para venta</option><option ${p.category==='Otro'?'selected':''}>Otro</option></select></div><div class="field"><label>Unidad de control</label><select name="unit">${['unidad','ml','L','g','kg','ampolla','sobre','caja','par','rollo'].map(u=>'<option '+((p.unit||'unidad')===u?'selected':'')+'>'+u+'</option>').join('')}</select></div><div class="field"><label>Stock actual *</label><input name="stock" type="number" min="0" step="0.01" required value="${Number(p.stock||0)}"></div><div class="field"><label>Stock mínimo de alerta</label><input name="minStock" type="number" min="0" step="0.01" value="${Number(p.minStock||0)}"></div><div class="field"><label>Costo unitario ($)</label><input name="cost" type="number" min="0" step="1" value="${Number(p.cost||0)}"></div><div class="field"><label>Precio de venta ($), si aplica</label><input name="salePrice" type="number" min="0" step="1" value="${Number(p.salePrice||0)}"></div><div class="field"><label>Fecha de vencimiento</label><input name="expiry" type="date" value="${esc(p.expiry||'')}"></div><div class="field"><label>Proveedor</label><input name="supplier" value="${esc(p.supplier||'')}"></div><div class="field full"><label>Notas</label><textarea name="notes">${esc(p.notes||'')}</textarea></div></div><button class="btn">Guardar producto</button></form>`)}
+function saveInventoryItem(e,pid=''){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));f.stock=Number(f.stock)||0;f.minStock=Number(f.minStock)||0;f.cost=Number(f.cost)||0;f.salePrice=Number(f.salePrice)||0;if(pid){let p=db.inventory.find(x=>x.id===pid);if(!p)return;Object.assign(p,f,{updated:date()})}else db.inventory.push({id:id(),...f,created:date()});save();closeModal();render();toast(pid?'Producto actualizado':'Producto agregado al inventario')}
+function adjustInventory(pid){let p=db.inventory.find(x=>x.id===pid);if(!p)return;modal('Movimiento de inventario · '+esc(p.name),`<div class="notice">Stock actual: <b>${Number(p.stock||0)} ${esc(p.unit||'unidad')}</b></div><form onsubmit="saveInventoryMovement(event,'${pid}')"><div class="formgrid"><div class="field"><label>Tipo de movimiento *</label><select name="type"><option>Entrada</option><option>Salida</option><option>Ajuste (stock final)</option></select></div><div class="field"><label>Cantidad *</label><input name="quantity" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Fecha *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field full"><label>Motivo / referencia</label><input name="reason" placeholder="Compra, uso en tratamiento, merma, corrección..."></div></div><button class="btn">Guardar movimiento</button></form>`)}
+function saveInventoryMovement(e,pid){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),p=db.inventory.find(x=>x.id===pid),qty=Number(f.quantity);if(!p||!Number.isFinite(qty)||qty<=0)return;let current=Number(p.stock)||0,next=f.type==='Entrada'?current+qty:f.type==='Salida'?current-qty:qty;if(next<0){toast('No hay stock suficiente para registrar esa salida');return}p.stock=Number(next.toFixed(2));db.inventoryMovements=db.inventoryMovements||[];db.inventoryMovements.push({id:id(),productId:pid,type:f.type,quantity:qty,date:f.date,reason:f.reason||'',stockAfter:p.stock});save();closeModal();render();toast('Movimiento de stock registrado')}
+function deleteInventoryItem(pid){let p=db.inventory.find(x=>x.id===pid);if(!p||!confirm('¿Eliminar '+p.name+' del inventario? Se conservará el historial de movimientos.'))return;db.inventory=db.inventory.filter(x=>x.id!==pid);save();render();toast('Producto eliminado')}
+function recipeTreatmentNames(){return [...new Set([...(db.treatments||[]).map(p=>String(p.name||'').trim()),...(db.treatmentRecipes||[]).map(r=>String(r.name||'').trim())].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));}
+views.recipes=()=>{db.treatmentRecipes=db.treatmentRecipes||[];let recipes=db.treatmentRecipes;return `${shell('COSTOS Y CONSUMOS','Recetas por tratamiento','Define los insumos y cantidades habituales de cada sesión. El stock sigue siendo único y compartido.',`<button class="btn" onclick="openTreatmentRecipe()">＋ Nueva receta</button>`)}<section class="panel">${recipes.length?recipes.map(r=>{let cost=(r.items||[]).reduce((sum,x)=>sum+Number(x.quantity||0)*Number(db.inventory.find(z=>z.id===x.productId)?.cost||0),0);return '<div class="sessionline"><div class="panelhead"><div><h3>'+esc(r.name)+'</h3><div class="subtle">'+(r.items||[]).length+' insumos · Costo estimado por sesión: '+money(cost)+'</div></div><button class="btn secondary small" onclick="openTreatmentRecipe(\''+r.id+'\')">Editar receta</button></div>'+(r.items||[]).map(x=>{let p=db.inventory.find(z=>z.id===x.productId);return '<div class="ingredient"><div><b>'+esc(p?.name||x.name||'Producto eliminado')+'</b><small>'+Number(x.quantity||0)+' '+esc(p?.unit||x.unit||'unidad')+' · '+money(Number(p?.cost||0)*Number(x.quantity||0))+'</small></div></div>'}).join('')+'</div>'}).join(''):'<div class="empty"><b>Aún no hay recetas</b>Crea una receta para que los insumos se carguen automáticamente al registrar cada sesión.</div>'}</section>`};
+function openTreatmentRecipe(recipeId=''){db.treatmentRecipes=db.treatmentRecipes||[];let r=db.treatmentRecipes.find(x=>x.id===recipeId)||{},items=r.items||[],selected=new Map(items.map(x=>[x.productId,Number(x.quantity)||0]));modal(r.id?'Editar receta':'Nueva receta por tratamiento',`<form onsubmit="saveTreatmentRecipe(event,'${recipeId}')"><div class="field"><label>Nombre del tratamiento *</label><input name="name" required value="${esc(r.name||'')}" placeholder="Ej. Limpieza facial"></div><div class="field"><label>Buscar insumos</label><input type="search" id="recipeProductSearch" placeholder="Filtrar por nombre, marca o categoría" oninput="filterRecipeProducts()"></div><div id="recipeProductList" class="field full">${(db.inventory||[]).map(p=>'<div class="ingredient recipe-product" data-search="'+esc((p.name+' '+(p.brand||'')+' '+(p.category||'')).toLowerCase())+'" style="display:grid;grid-template-columns:auto 1fr 100px;align-items:center;gap:10px"><input type="checkbox" name="recipeProduct" value="'+esc(p.id)+'" '+(selected.has(p.id)?'checked':'')+'><span><b>'+esc(p.name)+'</b><small>Stock: '+Number(p.stock||0)+' '+esc(p.unit||'unidad')+' · Costo: '+money(Number(p.cost)||0)+'</small></span><input type="number" name="recipe_qty_'+esc(p.id)+'" min="0.01" step="0.01" value="'+(selected.get(p.id)||'')+'" placeholder="Cantidad"></div>').join('')||'<div class="notice">Primero registra productos en el inventario general.</div>'}</div><button class="btn">Guardar receta</button></form>`);}
+function filterRecipeProducts(){let q=(document.getElementById('recipeProductSearch')?.value||'').toLowerCase();document.querySelectorAll('.recipe-product').forEach(el=>el.style.display=el.dataset.search.includes(q)?'grid':'none');}
+function saveTreatmentRecipe(e,recipeId=''){e.preventDefault();let fd=new FormData(e.target),name=String(fd.get('name')||'').trim(),ids=fd.getAll('recipeProduct'),items=[];if(!name){toast('Indica el nombre del tratamiento');return}for(let pid of ids){let p=db.inventory.find(x=>x.id===pid),quantity=Number(fd.get('recipe_qty_'+pid));if(!p||!Number.isFinite(quantity)||quantity<=0){alert('Revisa la cantidad indicada para cada insumo seleccionado.');return}items.push({productId:pid,quantity,unit:p.unit||'unidad'});}if(!items.length){alert('Selecciona al menos un insumo para la receta.');return}db.treatmentRecipes=db.treatmentRecipes||[];let existing=db.treatmentRecipes.find(x=>x.id===recipeId)||db.treatmentRecipes.find(x=>treatmentRecipeKey(x.name)===treatmentRecipeKey(name));if(existing){existing.name=name;existing.items=items;existing.updated=date()}else db.treatmentRecipes.push({id:id(),name,items,created:date()});save();closeModal();render();toast('Receta guardada');}
+drawClients=function(){let q=(document.getElementById('clientsearch')?.value||'').toLowerCase(),arr=db.clients.filter(c=>(c.name+' '+c.phone+' '+c.email).toLowerCase().includes(q)),el=document.getElementById('clienttable');if(!el)return;el.innerHTML=arr.length?'<table><thead><tr><th>Clienta</th><th>Edad</th><th>Cumpleaños</th><th>Contacto</th><th>Acciones</th></tr></thead><tbody>'+arr.slice().reverse().map(c=>{let b=birthdayInfo(c.birth);return '<tr><td><div style="display:flex;align-items:center;gap:9px">'+(c.photo?'<img src="'+photoSrc(c.photo)+'" style="width:38px;height:38px;object-fit:cover;border-radius:50%">':'<span class="photo-thumb" style="width:38px;height:38px"></span>')+'<span><b>'+esc(c.name)+'</b><small>'+esc(c.city||'')+'</small></span></div></td><td>'+ageFromBirth(c.birth)+'</td><td>'+(b?esc(b.formatted)+'<small>'+esc(b.label)+'</small>':'No informada')+'</td><td>'+esc(c.phone||'—')+'<small>'+esc(c.email||'')+'</small></td><td><div class="actions"><button class="btn secondary small" onclick="clientDetail(\''+c.id+'\')">Ver ficha</button><button class="btn secondary small" onclick="openClient(\''+c.id+'\')">Editar</button></div></td></tr>'}).join('')+'</tbody></table>':'<div class="empty"><b>No se encontraron clientas</b>Prueba otra búsqueda o registra una nueva.</div>'};
+function deleteProtocolV23(pid){if(!confirm('¿Eliminar este protocolo? Esta acción no se puede deshacer.'))return;db.protocols=db.protocols.filter(p=>p.id!==pid);save();render();toast('Protocolo eliminado')}
+
+
+// VISTA PREVIA AISLADA: almacenamiento local exclusivo, sin conexión a Supabase.
+window.cloudReady=false;
+function showCloudGate(){return}
+function hideCloudGate(){return}
+render();
+</script>
+</body></html>
