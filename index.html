@@ -676,7 +676,7 @@ function editTreatmentSession(pid,sid){
  modal('Editar sesión '+(s.number||1),'<form onsubmit="saveEditedTreatmentSession(event,\''+pid+'\',\''+sid+'\')"><div class="field"><label>Fecha *</label><input name="date" type="date" required value="'+esc(s.date||'')+'"></div><div class="field"><label>Duración de la sesión (minutos) *</label><input name="durationMinutes" type="number" min="1" max="600" step="1" required value="'+esc(s.durationMinutes||'60')+'"></div><div class="field"><label>Productos utilizados (detalle libre)</label><textarea name="products">'+esc(s.products||'')+'</textarea></div>'+inventoryUsageFieldsForEdit(old)+''+equipmentPicker(s.equipment)+'<div class="field"><label>Evolución / observaciones</label><textarea name="notes">'+esc(s.notes||'')+'</textarea></div><div class="field"><label>Cuidados posteriores</label><textarea name="aftercare">'+esc(s.aftercare||'')+'</textarea></div><div class="field"><label>Agregar fotografías</label><input type="file" name="photos" accept="image/*" multiple><small class="subtle">Las fotografías anteriores se conservarán.</small></div><button class="btn">Guardar correcciones</button></form>');
  updateInventoryCostPreview(document.querySelector('#modalroot form'));
 }
-async function saveEditedTreatmentSession(e,pid,sid){
+async async function saveEditedTreatmentSession(e,pid,sid){
  e.preventDefault();
  try{
   let p=db.treatments.find(x=>x.id===pid),s=p?.sessions?.find(x=>x.id===sid);if(!p||!s)throw new Error('No se encontró la sesión.');
