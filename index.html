@@ -710,7 +710,7 @@ async function savePlanV23(e){
   let files=[...e.target.elements.photos.files],planId=id();
   photos=await uploadClientPhotos(files,f.clientId,'treatments/'+planId+'/session-1',f.date,'Sesión 1');delete f.photos;
   let n=Number(f.plannedSessions)||1,firstSessionId=id();
-  let plan={id:planId,clientId:f.clientId,name:f.name,plannedSessions:n,total:Number(f.total)||0,vatMode:f.vatMode,frequency:f.frequency,control:f.control,sessions:[{id:firstSessionId,number:1,date:f.date,products:f.products,equipment:f.equipment,notes:f.notes,aftercare:f.aftercare,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})}],created:date()};
+  let plan={id:planId,clientId:f.clientId,name:f.name,plannedSessions:n,total:Number(f.total)||0,vatMode:f.vatMode,frequency:f.frequency,control:f.control,sessions:[{id:firstSessionId,number:1,date:f.date,durationMinutes:f.durationMinutes,products:f.products,equipment:f.equipment,notes:f.notes,aftercare:f.aftercare,photos,inventoryUsage:usage,inventoryCost:inventorySessionCost(usage),laborCost:sessionLaborCost({durationMinutes:f.durationMinutes})}],created:date()};
   applyInventoryUsage(usage,plan,1,f.date,firstSessionId);db.treatments.push(plan);scheduleTreatmentControl(plan,f.date,1,f.control||'');save();closeModal();render();toast('Plan creado · Sesión 1 de '+n+(usage.length?' · Inventario actualizado':''));
  }catch(err){await removeUploadedClientPhotos(photos);alert('No se pudo guardar el plan: '+(err.message||'Intenta nuevamente.'))}
 }
